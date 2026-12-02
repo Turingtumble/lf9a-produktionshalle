@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testtraining Block 1 · Übung</title>
+<style>
+:root{--blue:#1F4E79;--ink:#1F2937;--grey:#595959;--lblue:#EEF4FA;--green:#1B5E20;--lgreen:#EAF4EA;--orange:#B45309;--lorange:#FDF1E3;--lgrey:#F2F2F2;--bg:#FFFFFF;--card:#FFFFFF;--line:#D1D5DB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5}
+header{background:var(--blue);color:#fff;padding:12px 16px}
+header h1{font-size:1.25em;margin:0}
+header p{margin:2px 0 0;font-size:.85em;opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.modus{display:flex;gap:6px;margin:10px 0}
+.modus button,.nav button,.btn{font:inherit;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
+.modus button[aria-pressed=true],.nav button[aria-current=true]{background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.nav button{font-size:.9em;padding:6px 10px}
+.btn.primary{background:var(--blue);color:#fff}
+section{display:none}
+section.aktiv{display:block}
+.card{background:var(--lblue);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.card h2{font-size:1.1em;color:var(--blue);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vor{font:inherit;font-size:.8em;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:16px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.aufg{background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0}
+label{display:block;margin:8px 0 2px;font-weight:bold}
+input[type=text]{font:inherit;width:9em;padding:8px;border:2px solid var(--line);border-radius:6px}
+input.ok{border-color:#2E7D32;background:#F1F8F1}
+input.falsch{border-color:var(--orange);background:#FFF7ED}
+.fb{min-height:1.4em;margin:4px 0;font-weight:bold}
+.fb.ok{color:var(--green)} .fb.falsch{color:var(--orange)}
+details{background:var(--lorange);border-radius:8px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;color:var(--orange);font-weight:bold}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.wahl button{font:inherit;min-height:44px;min-width:56px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.wahl button.ok{border-color:#2E7D32;background:var(--lgreen)}
+.wahl button.falsch{border-color:var(--orange);background:var(--lorange)}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+table.t10{border-collapse:collapse;font-size:.85em;width:100%;background:#fff}
+table.t10 th{background:var(--blue);color:#fff;padding:4px}
+table.t10 td{border:1px solid var(--line);padding:4px;text-align:center}
+table.t10 td.spalte{background:#FFF3E0}
+table.t10 td.wahlbar{cursor:pointer}
+table.t10 td.ok{background:var(--lgreen);font-weight:bold}
+table.t10 td.falsch{background:var(--lorange)}
+.tabwrap{overflow-x:auto}
+input[type=range]{width:100%;height:36px}
+.gross{font-size:1.3em;font-weight:bold;color:var(--blue)}
+.punkte{background:var(--lgreen);color:var(--green);border-radius:8px;padding:6px 10px;display:inline-block;margin-top:6px}
+footer{font-size:.8em;color:var(--grey);margin-top:24px}
+/* Leicht lesen */
+body.b{font-size:21px;line-height:1.75;letter-spacing:.02em}
+body.b .wrap{max-width:640px}
+body.b .nur-std{display:none}
+body.b .vor{font-size:.9em;padding:6px 14px}
+body:not(.b) .nur-b{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){--bg:#111827;--ink:#E5E7EB;--lblue:#1E293B;--card:#1F2937;--lgrey:#374151;--line:#4B5563;--grey:#9CA3AF}
+  :root:not([data-theme=light]) .aufg,:root:not([data-theme=light]) .wahl button,:root:not([data-theme=light]) .modus button,:root:not([data-theme=light]) .nav button,:root:not([data-theme=light]) .btn,:root:not([data-theme=light]) input[type=text],:root:not([data-theme=light]) table.t10,:root:not([data-theme=light]) .vor{background:#1F2937;color:var(--ink)}
+  :root:not([data-theme=light]) svg.zeichnung{background:#fff;border-radius:8px}
+}
+</style></head>
+<body>
+<header>
+  <h1>Fit für den Test: Block 1 · Übung</h1>
+  <p>Neue Produktionshalle · Teil 1 · Metallbau Sauerland GmbH</p>
+</header>
+<div class="wrap">
+  <div class="modus" role="group" aria-label="Darstellung">
+    <button id="mStd" aria-pressed="true">Standard</button>
+    <button id="mB" aria-pressed="false">Leicht lesen</button>
+  </div>
+  <p class="nur-b">Tipp: Drück auf <b>🔊 Vorlesen</b>. Dann hörst du die Aufgabe. Jede Übung hat neue Zahlen, sooft du willst.</p>
+  <nav class="nav" aria-label="Übungen">
+    <button data-s="s1" aria-current="true">1 Weg der Last</button>
+    <button data-s="s2">2 Lasten</button>
+    <button data-s="s3">3 Pressung</button>
+    <button data-s="s4">4 Masse</button>
+    <button data-s="s5">5 Zuschnitt</button>
+    <button data-s="s6">6 Drehzahl</button>
+    <button data-s="s7">7 Kehlnaht</button>
+    <button data-s="s8">8 Schrauben</button>
+    <button data-s="s9">9 Schraubenlänge</button>
+    <button data-s="s10">10 Quiz</button>
+  </nav>
+
+  <section id="s1" class="aktiv">
+    <div class="card">
+      <h2><span>1 Der Weg der Last</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p>Schnee liegt auf dem Dach. Wohin geht die Last? Tippe die Bauteile in der richtigen Reihenfolge an. Fang oben an.</p></div>
+      <div class="wahl" id="lwWahl"></div>
+      <p class="gross" id="lwKette"></p>
+      <div class="fb" id="lwFb" aria-live="polite"></div>
+      <details class="auto"><summary>Schritt-für-Schritt-Hilfe</summary><p>Frag immer: <b>Worauf liegt dieses Bauteil?</b> Das nächste Bauteil ist das, worauf es liegt. Ganz oben liegt die Dachhaut. Ganz unten ist der Boden.</p></details>
+      <details><summary>Lösung zeigen</summary><svg class="zeichnung" viewBox="0 0 560 120" role="img" aria-label="Weg der Last">
+        <g font-family="Arial" font-size="15" text-anchor="middle">
+        <rect x="5" y="40" width="80" height="40" rx="8" fill="#EAF4EA" stroke="#1B5E20"/><text x="45" y="65">Dachhaut</text>
+        <rect x="100" y="40" width="80" height="40" rx="8" fill="#EAF4EA" stroke="#1B5E20"/><text x="140" y="65">Pfette</text>
+        <rect x="195" y="40" width="80" height="40" rx="8" fill="#EAF4EA" stroke="#1B5E20"/><text x="235" y="65">Binder</text>
+        <rect x="290" y="40" width="80" height="40" rx="8" fill="#EAF4EA" stroke="#1B5E20"/><text x="330" y="65">Stütze</text>
+        <rect x="385" y="40" width="80" height="40" rx="8" fill="#EAF4EA" stroke="#1B5E20"/><text x="425" y="65">Fundament</text>
+        <rect x="480" y="40" width="75" height="40" rx="8" fill="#EAF4EA" stroke="#1B5E20"/><text x="517" y="65">Baugrund</text>
+        <text x="280" y="25" fill="#1F4E79" font-weight="bold">Schnee ↓</text></g>
+        <g stroke="#1B5E20" stroke-width="2"><line x1="85" y1="60" x2="100" y2="60"/><line x1="180" y1="60" x2="195" y2="60"/><line x1="275" y1="60" x2="290" y2="60"/><line x1="370" y1="60" x2="385" y2="60"/><line x1="465" y1="60" x2="480" y2="60"/></g></svg></details>
+      <button class="btn primary" id="lwNeu">Noch einmal</button>
+      <div class="punkte" id="lwPunkte">Richtig: 0 von 0</div>
+    </div>
+    <div class="card">
+      <h2><span>Was macht das Bauteil?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p class="gross" id="baFrage"></p></div>
+      <div class="wahl" id="baWahl"></div>
+      <div class="fb" id="baFb" aria-live="polite"></div>
+      <button class="btn primary" id="baNeu">Nächste Frage</button>
+      <div class="punkte" id="baPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <div class="card">
+      <h2><span>2 Lasten auf eine Stütze</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="laText"></p></div>
+      <svg class="zeichnung" id="laSvg" viewBox="0 0 560 250" role="img" aria-label="Halle von oben mit Einzugsfläche"></svg>
+      <div id="laAufg"></div>
+      <button class="btn" id="laNeu">Neue Halle</button>
+    </div>
+  </section>
+
+  <section id="s3">
+    <div class="card">
+      <h2><span>3 Hält das Fundament?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="prText"></p></div>
+      <div id="prAufg"></div>
+      <button class="btn" id="prNeu">Neue Aufgabe</button>
+    </div>
+  </section>
+
+  <section id="s4">
+    <div class="card">
+      <h2><span>4 Wie schwer ist das Teil?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="maText"></p></div>
+      <div id="maAufg"></div>
+      <button class="btn" id="maNeu">Neue Aufgabe</button>
+    </div>
+  </section>
+
+  <section id="s5">
+    <div class="card">
+      <h2><span>5 Zuschnitt und Brenndauer</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="zuText"></p></div>
+      <svg class="zeichnung" id="zuSvg" viewBox="0 0 560 90" role="img" aria-label="Stab mit Teilen und Schnittfugen"></svg>
+      <div id="zuAufg"></div>
+      <button class="btn" id="zuNeu">Neue Aufgabe</button>
+    </div>
+  </section>
+
+  <section id="s6">
+    <div class="card">
+      <h2><span>6 Drehzahl einstellen</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="drText"></p></div>
+      <div id="drAufg"></div>
+      <p><b>Welche Stufe stellst du ein?</b> <span class="nur-b">Nimm die nächstkleinere Stufe.</span></p>
+      <div class="wahl" id="drWahl"></div>
+      <div class="fb" id="drFb" aria-live="polite"></div>
+      <button class="btn" id="drNeu">Neue Aufgabe</button>
+      <div class="punkte" id="drPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <section id="s7">
+    <div class="card">
+      <h2><span>7a Wie dick darf die Kehlnaht sein?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="k1Text"></p></div>
+      <div id="k1Aufg"></div>
+      <button class="btn" id="k1Neu">Neue Aufgabe</button>
+    </div>
+    <div class="card">
+      <h2><span>7b Hält die Kehlnaht?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="k2Text"></p></div>
+      <div id="k2Aufg"></div>
+      <button class="btn" id="k2Neu">Neue Aufgabe</button>
+    </div>
+  </section>
+
+  <section id="s8">
+    <div class="card">
+      <h2><span>8a Festigkeitsklasse lesen</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="s1Text"></p></div>
+      <div id="s1Aufg"></div>
+      <button class="btn" id="s1Neu">Neue Schraube</button>
+    </div>
+    <div class="card">
+      <h2><span>8b Halten die Schrauben?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="s2Text"></p></div>
+      <div id="s2Aufg"></div>
+      <button class="btn" id="s2Neu">Neue Aufgabe</button>
+    </div>
+  </section>
+
+  <section id="s9">
+    <div class="card">
+      <h2><span>9 Wie lang muss die Schraube sein?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="slText"></p></div>
+      <div id="slAufg"></div>
+      <p><b>Welche lieferbare Länge wählst du?</b></p>
+      <div class="wahl" id="slWahl"></div>
+      <div class="fb" id="slFb" aria-live="polite"></div>
+      <button class="btn" id="slNeu">Neue Aufgabe</button>
+      <div class="punkte" id="slPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <section id="s10">
+    <div class="card">
+      <h2><span>10 Kreuz und Quer</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p class="nur-std" id="qNr"></p><p class="gross" id="qFrage"></p></div>
+      <div class="wahl" id="qWahl"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <div class="aufg" id="qErkl" hidden></div>
+      <button class="btn primary" id="qWeiter">Nächste Frage</button>
+      <div class="punkte" id="qPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <footer>
+    Übungsseite zum Testtraining Block 1 (Arbeitsheft „Neue Produktionshalle“, Teil 1, Woche 1–4) · v1.0 · Werte wie in den Tabellen T1 bis T9 des Hefts (vereinfacht).<br>
+    Diese Seite speichert nur deine Einstellung „Standard / Leicht lesen“ in deinem Browser. Es werden keine Daten gesendet.
+  </footer>
+</div>
+
+<script>
+"use strict";
+// ---------- Hilfen ----------
+const $ = id => document.getElementById(id);
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+const fmt = (x, d = 1) => x.toLocaleString("de-DE", {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/\./g, "\u202F");
+const g = v => v.toLocaleString("de-DE", {maximumFractionDigits: 1}).replace(/\./g, "\u202F");
+const zahl = s => { s = String(s).trim().replace(/[\s\u202F\u00A0]/g, ""); if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, ""); return s === "" ? NaN : Number(s); };
+const frac = (a, b) => `<span class="frac" data-say="${a} geteilt durch ${b}"><span>${a}</span><span>${b}</span></span>`;
+const zaehler = {};
+function punkte(id, ok) { const z = zaehler[id] = zaehler[id] || {r: 0, n: 0}; z.n++; if (ok) z.r++; $(id).textContent = `Richtig: ${z.r} von ${z.n}`; }
+
+// ---------- Modus ----------
+function setModus(b) {
+  document.body.classList.toggle("b", b);
+  $("mB").setAttribute("aria-pressed", b); $("mStd").setAttribute("aria-pressed", !b);
+  try { localStorage.setItem("lf9a-modus", b ? "b" : "std"); } catch (e) {}
+  document.querySelectorAll("details.auto").forEach(d => d.open = b);
+}
+$("mStd").onclick = () => setModus(false);
+$("mB").onclick = () => setModus(true);
+(function () {
+  const u = new URLSearchParams(location.search).get("fassung");
+  let m = null; try { m = localStorage.getItem("lf9a-modus"); } catch (e) {}
+  setModus(u ? u.toLowerCase() === "b" : m === "b");
+})();
+
+// ---------- Navigation ----------
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".nav button").forEach(x => x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current", "true");
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("aktiv", s.id === b.dataset.s));
+  if (window.speechSynthesis) speechSynthesis.cancel();
+});
+
+// ---------- Vorlesen ----------
+function sprechText(el) {
+  const c = el.cloneNode(true);
+  c.querySelectorAll(".frac").forEach(f => f.replaceWith(" " + f.dataset.say + " "));
+  c.querySelectorAll("button").forEach(b => b.remove());
+  return c.textContent.replace(/·/g, " mal ").replace(/²/g, " hoch 2 ").replace(/≥/g, " größer oder gleich ").replace(/</g, " kleiner als ").replace(/α/g, " Alpha ").replace(/\s+/g, " ").trim();
+}
+document.querySelectorAll(".vor").forEach(b => {
+  if (!("speechSynthesis" in window)) { b.hidden = true; return; }
+  b.onclick = () => {
+    const card = b.closest(".card"); speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(sprechText(card.querySelector(".lese")));
+    u.lang = "de-DE"; u.rate = document.body.classList.contains("b") ? 0.85 : 1;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de")); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+});
+
+
+// ---------- Bausteine ----------
+const istB = () => document.body.classList.contains("b");
+const r2 = (x, d = 2) => Math.round(x * 10 ** d) / 10 ** d;
+const ganz = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+function rechnen(cont, A) {
+  const box = $(cont); box.innerHTML = "";
+  A.forEach((a, i) => {
+    const d = document.createElement("div"); d.className = "aufg";
+    const id = cont + "_" + i, dez = a.d === undefined ? 1 : a.d;
+    d.innerHTML = `<label for="${id}">${a.l}</label><input type="text" inputmode="decimal" id="${id}" autocomplete="off"> <button class="btn">Prüfen</button><div class="fb" aria-live="polite"></div>` +
+      (a.h ? `<details class="auto"><summary>Schritt-für-Schritt-Hilfe</summary><p>${a.h}</p></details>` : "") +
+      `<details><summary>Lösung zeigen</summary><p>${a.s}</p></details>`;
+    const inp = d.querySelector("input"), fb = d.querySelector(".fb");
+    const tol = a.tol !== undefined ? a.tol : Math.max(0.5 * 10 ** -dez, Math.abs(a.w) * 0.005);
+    const pr = () => {
+      const v = zahl(inp.value);
+      if (isNaN(v)) { fb.textContent = "Gib eine Zahl ein."; fb.className = "fb falsch"; return; }
+      const ok = Math.abs(v - a.w) <= tol; inp.className = ok ? "ok" : "falsch";
+      let t = ok ? `Richtig: ${fmt(a.w, dez)}` : "Noch nicht. Schau in die Hilfe.";
+      if (!ok && a.w !== 0 && Math.abs(v / a.w - 1000) < 1) t = "Das ist 1 000-mal zu groß. Prüfe die Einheit (mm oder m, N oder kN).";
+      else if (!ok && a.w !== 0 && Math.abs(v * 1000 / a.w - 1) < 0.01) t = "Das ist 1 000-mal zu klein. Prüfe die Einheit (kN in N?).";
+      else if (!ok && Math.abs(v - a.w) / Math.abs(a.w || 1) < 0.03) t = "Fast. Prüfe das Runden.";
+      else if (!ok && a.tipp) t = a.tipp(v) || t;
+      fb.textContent = t; fb.className = "fb " + (ok ? "ok" : "falsch");
+    };
+    d.querySelector("button").onclick = pr; inp.onkeydown = e => { if (e.key === "Enter") pr(); };
+    const au = d.querySelector("details.auto"); if (au) au.open = istB();
+    box.appendChild(d);
+  });
+}
+function entscheiden(cont, frage, opts, richtig, erkl, zid) {
+  const d = document.createElement("div"); d.className = "aufg";
+  d.innerHTML = `<p><b>${frage}</b></p><div class="wahl"></div><div class="fb" aria-live="polite"></div>`;
+  let fertig = false;
+  opts.forEach((o, i) => { const b = document.createElement("button"); b.innerHTML = o; b.onclick = () => {
+    const ok = i === richtig; b.className = ok ? "ok" : "falsch";
+    if (!fertig && zid) punkte(zid, ok); if (ok) fertig = true;
+    const fb = d.querySelector(".fb"); fb.innerHTML = (ok ? "Richtig! " : "Noch nicht. ") + erkl; fb.className = "fb " + (ok ? "ok" : "falsch"); };
+    d.querySelector(".wahl").appendChild(b); });
+  $(cont).appendChild(d);
+}
+function stufenWahl(cont, werte, richtig, erkl, zid, fbId) {
+  $(cont).innerHTML = ""; let fertig = false;
+  werte.forEach(w => { const b = document.createElement("button"); b.textContent = g(w); b.onclick = () => {
+    const ok = w === richtig; b.className = ok ? "ok" : "falsch"; if (!fertig) punkte(zid, ok); if (ok) fertig = true;
+    $(fbId).innerHTML = ok ? "Richtig! " + erkl : "Noch nicht. " + erkl.split(".")[0] + "."; $(fbId).className = "fb " + (ok ? "ok" : "falsch"); };
+    $(cont).appendChild(b); });
+  $(fbId).textContent = ""; $(fbId).className = "fb";
+}
+
+// ---------- Tabellen (wie T1 bis T9 im Heft) ----------
+const T1 = {"HEA 120": {h: 114, b: 120, A: 25.3, m: 19.9}, "HEA 140": {h: 133, b: 140, A: 31.4, m: 24.7}, "HEA 160": {h: 152, b: 160, A: 38.8, m: 30.4}, "HEA 200": {h: 190, b: 200, A: 53.8, m: 42.3}};
+const T2 = {"FL 120 × 10": 9.42, "FL 100 × 10": 7.85, "FL 250 × 25": 49.06, "FL 200 × 20": 31.40};
+const G = 0.60, S = 0.52;                       // T3
+const T4 = {"C20/25": 11.3, "C25/30": 14.2};    // T4
+const T5 = {10: 600, 15: 520, 20: 460, 25: 400, 30: 360}, VC = 25;  // T5
+const T6 = {M12: 13, M16: 18, M20: 22, M24: 26};
+const T7 = {3: 0.62, 4: 0.83, 5: 1.04, 6: 1.25};
+const T8 = {"4.6": {M12: 16.2, M16: 30.1, M20: 47.0, M24: 67.8}, "5.6": {M12: 20.2, M16: 37.7, M20: 58.8, M24: 84.7}, "8.8": {M12: 32.4, M16: 60.3, M20: 94.1, M24: 135.6}};
+const LL = {M12: 3.6, M16: 4.8, M20: 6.0, M24: 7.2};
+const T9 = {M16: {m: 15, s: 3, u: 4}, M20: {m: 18, s: 3, u: 5}}, LAENGEN = [30, 35, 40, 45, 50, 55, 60, 65, 70, 80];
+const STUFEN = [180, 250, 355, 500, 710, 1000];
+
+// ---------- 1 Weg der Last ----------
+const LW = ["Dachhaut", "Pfette", "Binder", "Stütze", "Fundament", "Baugrund"];
+let lwPos = 0, lwFehler = false;
+function lwNeu() {
+  lwPos = 0; lwFehler = false; $("lwKette").textContent = "Schnee →"; $("lwFb").textContent = ""; $("lwFb").className = "fb";
+  $("lwWahl").innerHTML = "";
+  LW.slice().sort(() => Math.random() - 0.5).forEach(t => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => {
+    if (b.classList.contains("ok")) return;
+    if (t === LW[lwPos]) { b.className = "ok"; lwPos++; $("lwKette").textContent += " " + t + (lwPos < LW.length ? " →" : "");
+      $("lwFb").textContent = lwPos < LW.length ? "Richtig. Worauf liegt " + (t === "Dachhaut" ? "die Dachhaut" : t === "Stütze" ? "die Stütze" : t === "Pfette" ? "die Pfette" : t === "Binder" ? "der Binder" : "das Fundament") + "?" : "Geschafft! So läuft die Last durch die Halle.";
+      $("lwFb").className = "fb ok"; if (lwPos === LW.length) punkte("lwPunkte", !lwFehler); }
+    else { lwFehler = true; b.className = "falsch"; setTimeout(() => b.className = "", 700); $("lwFb").textContent = `Noch nicht. ${t} kommt später oder früher.`; $("lwFb").className = "fb falsch"; } };
+    $("lwWahl").appendChild(b); });
+}
+$("lwNeu").onclick = lwNeu; lwNeu();
+const BA = [
+  {f: "Was macht die Pfette?", a: ["Sie trägt die Dachhaut und gibt die Last an die Binder weiter.", "Sie steift die Halle gegen Wind aus.", "Sie gibt die Last an den Baugrund.", "Sie hält die Wandplatten."], r: 0},
+  {f: "Was macht der Binder?", a: ["Er überspannt die Halle und trägt die Pfetten.", "Er steht senkrecht auf dem Fundament.", "Er hält die Wandplatten.", "Er verteilt die Last im Boden."], r: 0},
+  {f: "Was macht der Verband?", a: ["Er trägt das Dach.", "Er steift die Halle aus, zum Beispiel gegen Wind.", "Er gibt die Last an den Baugrund.", "Er hält die Fußplatte."], r: 1},
+  {f: "Was macht das Fundament?", a: ["Es hält die Wandplatten.", "Es trägt die Pfetten.", "Es verteilt die Kräfte auf den Baugrund.", "Es steift das Dach aus."], r: 2},
+  {f: "Was macht der Wandriegel?", a: ["Er trägt die Binder.", "Er liegt waagerecht in der Wand. Die Wandplatten werden daran befestigt.", "Er gibt die Last an den Boden.", "Er verbindet zwei Fundamente."], r: 1},
+  {f: "Was macht die Fußplatte?", a: ["Sie verteilt die Kraft der Stütze auf eine große Fläche Beton.", "Sie trägt die Dachhaut.", "Sie steift die Halle aus.", "Sie hält die Pfetten."], r: 0},
+  {f: "Was macht der Traufriegel?", a: ["Er liegt im Fundament.", "Er läuft oben an der Wand und verbindet die Stützenköpfe.", "Er trägt den Schnee direkt.", "Er ist ein Teil der Schraube."], r: 1}];
+let baAkt = null;
+function baNeu() {
+  let n; do { n = rnd(BA); } while (n === baAkt); baAkt = n; let fertig = false;
+  $("baFrage").textContent = n.f; $("baFb").textContent = ""; $("baFb").className = "fb"; $("baWahl").innerHTML = "";
+  n.a.map((t, i) => ({t, i})).sort(() => Math.random() - 0.5).forEach(o => { const b = document.createElement("button"); b.textContent = o.t; b.style.textAlign = "left"; b.onclick = () => {
+    const ok = o.i === n.r; b.className = ok ? "ok" : "falsch"; if (!fertig) punkte("baPunkte", ok); if (ok) fertig = true;
+    $("baFb").textContent = ok ? "Richtig!" : "Noch nicht. Versuch es noch einmal."; $("baFb").className = "fb " + (ok ? "ok" : "falsch"); }; $("baWahl").appendChild(b); });
+}
+$("baNeu").onclick = baNeu; baNeu();
+
+// ---------- 2 Lasten ----------
+function laNeu() {
+  let a, B; do { a = rnd([4, 4.5, 5, 6, 7.5]); B = rnd([12, 14, 16, 18, 20, 24]); } while ((B === 12 && (a === 5 || a === 6.25)) || (B === 20 && a === 5));
+  const hb = B / 2, A = a * hb, Gk = G * A, Qk = S * A, Fd = 1.35 * Gk + 1.5 * Qk;
+  $("laText").innerHTML = `Eine Halle ist <b>${g(B)} m</b> breit. Der Achsabstand ist <b>${g(a)} m</b>. Die grüne Stütze steht in der Längswand. Dach wie bei unserer Halle: g = 0,60 kN/m², s = 0,52 kN/m² (T3).`;
+  const x0 = 80, w = 400, y0 = 20, h = 180, n = 6, dx = w / n;
+  let s = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="none" stroke="#1F2937" stroke-width="2.5"/>`;
+  s += `<rect x="${x0 + 2.5 * dx}" y="${y0 + h / 2}" width="${dx}" height="${h / 2}" fill="#C8E6C9" stroke="#1B5E20" stroke-width="2.5"/>`;
+  s += `<line x1="${x0}" y1="${y0 + h / 2}" x2="${x0 + w}" y2="${y0 + h / 2}" stroke="#6B7280" stroke-dasharray="8 6"/>`;
+  for (let i = 0; i <= n; i++) for (const y of [y0, y0 + h]) { const gr = i === 3 && y === y0 + h; s += `<rect x="${x0 + i * dx - (gr ? 7 : 5)}" y="${y - (gr ? 7 : 5)}" width="${gr ? 14 : 10}" height="${gr ? 14 : 10}" fill="${gr ? "#1B5E20" : "#1F2937"}"/>`; }
+  s += `<text x="${x0 + w + 8}" y="${y0 + h / 2 + 5}" font-family="Arial" font-size="18" fill="#6B7280">Mitte</text>`;
+  s += `<text x="${x0 + 3 * dx}" y="${y0 + h + 30}" font-family="Arial" font-size="22" font-weight="bold" fill="#1B5E20" text-anchor="middle">${g(a)} m</text>`;
+  s += `<text x="${x0 + 2.5 * dx - 6}" y="${y0 + h * 0.75 + 5}" font-family="Arial" font-size="24" font-weight="bold" fill="#1B5E20" text-anchor="end">?</text>`;
+  s += `<text x="${x0 - 8}" y="${y0 + h / 2 + 5}" font-family="Arial" font-size="22" font-weight="bold" fill="#1F2937" text-anchor="end">${g(B)} m</text>`;
+  $("laSvg").innerHTML = s;
+  rechnen("laAufg", [
+    {l: "a) halbe Hallenbreite in m", w: hb, h: `Die Fläche reicht bis zur Hallenmitte: ${frac(g(B) + " m", 2)}`, s: `${frac(g(B) + " m", 2)} = ${g(hb)} m`, tipp: v => Math.abs(v - B) < 0.01 ? "Das ist die ganze Breite. Nimm die Hälfte." : null},
+    {l: "b) Einzugsfläche A in m²", w: A, h: "A = Achsabstand · halbe Hallenbreite", s: `A = ${g(a)} m · ${g(hb)} m = ${fmt(A)} m²`},
+    {l: "c) ständige Last G<sub>k</sub> in kN", w: Gk, d: 2, h: "G<sub>k</sub> = g · A = 0,60 kN/m² · A", s: `G<sub>k</sub> = 0,60 · ${fmt(A)} = ${fmt(Gk, 2)} kN`},
+    {l: "d) Schneelast Q<sub>k</sub> in kN", w: Qk, d: 2, h: "Q<sub>k</sub> = s · A = 0,52 kN/m² · A", s: `Q<sub>k</sub> = 0,52 · ${fmt(A)} = ${fmt(Qk, 2)} kN`},
+    {l: "e) Bemessungswert F<sub>d</sub> in kN", w: Fd, d: 2, h: "F<sub>d</sub> = 1,35 · G<sub>k</sub> + 1,5 · Q<sub>k</sub>. Erst malnehmen, dann zusammenzählen.", s: `F<sub>d</sub> = 1,35 · ${fmt(Gk, 2)} + 1,5 · ${fmt(Qk, 2)} = ${fmt(Fd, 2)} kN`,
+     tipp: v => Math.abs(v - 1.35 * Qk - 1.5 * Gk) < 0.05 ? "1,35 gehört zu G, 1,5 gehört zu Q." : null}]);
+}
+$("laNeu").onclick = laNeu; laNeu();
+
+// ---------- 3 Pressung ----------
+function prNeu() {
+  const ohne = Math.random() < 0.35, beton = rnd(Object.keys(T4)), zul = T4[beton];
+  let F, A, txt, aH, aS;
+  if (ohne) {
+    const p = rnd(Object.keys(T1)); F = rnd([45, 60, 72, 85, 96]); A = T1[p].A * 100;
+    txt = `Eine Stütze ${p} steht <b>ohne Fußplatte</b> direkt auf Beton ${beton}. F<sub>d</sub> = <b>${g(F)} kN</b>. Die Querschnittsfläche steht in T1: A = ${fmt(T1[p].A)} cm².`;
+    aH = `1 cm² = 100 mm². Also A = ${fmt(T1[p].A)} · 100`; aS = `A = ${fmt(T1[p].A)} · 100 = ${g(A)} mm²`;
+  } else {
+    let l, b; do { F = rnd([40, 55, 63, 75, 88, 110, 125]); l = rnd([200, 220, 250, 270, 300]); b = rnd([200, 250, 300]); } while (F === 48 && l === 300 && b === 250);
+    A = l * b; txt = `Eine Stütze drückt mit F<sub>d</sub> = <b>${g(F)} kN</b> auf eine Fußplatte <b>${l} mm × ${b} mm</b>. Darunter ist Beton ${beton}.`;
+    aH = "A = Länge · Breite"; aS = `A = ${l} mm · ${b} mm = ${g(A)} mm²`;
+  }
+  const N = F * 1000, p = N / A;
+  $("prText").innerHTML = txt;
+  rechnen("prAufg", [
+    {l: "a) Kraft F in N", w: N, d: 0, h: "1 kN = 1 000 N. Nimm die kN mal 1 000.", s: `${g(F)} kN = ${g(N)} N`},
+    {l: "b) Fläche A in mm²", w: A, d: 0, h: aH, s: aS},
+    {l: "c) Pressung p in N/mm²", w: p, d: 2, h: `p = ${frac("F", "A")} = ${frac(g(N) + " N", g(A) + " mm²")}`, s: `p = ${frac(g(N), g(A))} = ${fmt(p, 2)} N/mm²`}]);
+  const ok = p <= zul;
+  entscheiden("prAufg", `d) Vergleiche mit T4 (${beton}: ${fmt(zul)} N/mm²). Der Nachweis ist …`, ["erfüllt", "nicht erfüllt"], ok ? 0 : 1,
+    `Der Nachweis ist ${ok ? "erfüllt" : "nicht erfüllt"}, weil ${fmt(p, 2)} N/mm² ${ok ? "≤" : ">"} ${fmt(zul)} N/mm² ist.`);
+}
+$("prNeu").onclick = prNeu; prNeu();
+
+// ---------- 4 Masse ----------
+function maNeu() {
+  const profil = Math.random() < 0.5, name = profil ? rnd(Object.keys(T1)) : rnd(Object.keys(T2)), mm = profil ? T1[name].m : T2[name];
+  const L = rnd([350, 480, 850, 1250, 2400, 3650, 4280, 5120]), n = rnd([1, 2, 4, 6, 8, 12]), l = L / 1000, m1 = mm * l, mg = m1 * n;
+  $("maText").innerHTML = `Du brauchst <b>${n} Stück ${name}</b>, jedes <b>${g(L)} mm</b> lang. m′ findest du in ${profil ? "T1" : "T2"}.`;
+  rechnen("maAufg", [
+    {l: "a) m′ in kg/m (aus der Tabelle)", w: mm, d: 2, h: `Such in ${profil ? "T1" : "T2"} die Zeile ${name}. Lies m′ ab.`, s: `m′ = ${fmt(mm, 2)} kg/m`},
+    {l: "b) Länge l in m", w: l, d: 3, tol: 0.0005, h: `Teile die mm durch 1 000: ${frac(g(L) + " mm", "1 000")}`, s: `l = ${frac(g(L), "1 000")} = ${fmt(l, 3)} m`},
+    {l: "c) Masse von einem Stück in kg", w: m1, d: 2, h: "m = m′ · l", s: `m = ${fmt(mm, 2)} kg/m · ${fmt(l, 3)} m = ${fmt(m1, 2)} kg`},
+    {l: `d) Masse von ${n} Stück in kg`, w: mg, d: 1, h: `Nimm mal ${n}.`, s: `${n} · ${fmt(m1, 2)} kg = ${fmt(mg, 1)} kg`}]);
+}
+$("maNeu").onclick = maNeu; maNeu();
+
+// ---------- 5 Zuschnitt ----------
+function zuNeu() {
+  const L = 6000, t = rnd([150, 180, 200, 220, 240, 300, 320, 350]), f = 3, q = L / (t + f), n = Math.floor(q);
+  const dicke = rnd(Object.keys(T5)), v = T5[dicke], sl = rnd([200, 250, 300, 400, 500]), dauer = sl / v;
+  $("zuText").innerHTML = `Ein Stab ist <b>6 000 mm</b> lang. Du schneidest Teile von <b>${t} mm</b>. Jede Schnittfuge kostet <b>3 mm</b>. Dann brennst du einen Schnitt von <b>${sl} mm</b> in <b>${dicke} mm</b> Blech.`;
+  let s = "", x = 20; const sc = 520 / L;
+  for (let i = 0; i < n; i++) { s += `<rect x="${x}" y="20" width="${t * sc}" height="30" fill="${i % 2 ? "#A5D6A7" : "#C8E6C9"}" stroke="#1B5E20"/>`; x += t * sc; s += `<rect x="${x}" y="15" width="2" height="40" fill="#1F2937"/>`; x += f * sc; }
+  s += `<rect x="${x}" y="20" width="${540 - x}" height="30" fill="#E5E7EB" stroke="#6B7280"/><text x="20" y="75" font-family="Arial" font-size="17" fill="#6B7280">grün: Teile · schwarz: Fugen · grau: Rest</text>`;
+  $("zuSvg").innerHTML = s;
+  rechnen("zuAufg", [
+    {l: "a) Teil + Fuge in mm", w: t + f, d: 0, h: "Zähl die Teillänge und die Fuge zusammen.", s: `${t} mm + 3 mm = ${t + f} mm`, tipp: v => v === t ? "Die Fuge fehlt noch." : null},
+    {l: "b) Stückzahl (ganze Teile)", w: n, d: 0, tol: 0, h: `Stückzahl = ${frac("Stablänge", "Teillänge + Fuge")} = ${frac("6 000 mm", (t + f) + " mm")}. Dann <b>abrunden</b>.`, s: `${frac("6 000", t + f)} = ${fmt(q, 2)} → ${n} Teile`,
+     tipp: v => v === n + 1 ? "Immer abrunden! Ein halbes Teil ist kein Teil." : null},
+    {l: `c) Schneidgeschwindigkeit v in mm/min (T5, ${dicke} mm)`, w: v, d: 0, tol: 0, h: `Such in T5 die Spalte ${dicke} mm.`, s: `v = ${v} mm/min`},
+    {l: "d) Brenndauer t in min", w: dauer, d: 2, tol: 0.006, h: `t = ${frac("Schnittlänge", "v")} = ${frac(sl + " mm", v + " mm/min")}`, s: `t = ${frac(sl, v)} = ${fmt(dauer, 2)} min`}]);
+}
+$("zuNeu").onclick = zuNeu; zuNeu();
+
+// ---------- 6 Drehzahl ----------
+function drNeu() {
+  const schr = Math.random() < 0.6; let d, txt, A = [];
+  if (schr) { const M = rnd(["M12", "M16", "M20"]); d = T6[M]; txt = `Du bohrst Löcher für Schrauben <b>${M}</b>. HSS-Bohrer in S235: v<sub>c</sub> = 25 m/min (T5).`;
+    A.push({l: "a) Lochdurchmesser d<sub>0</sub> in mm (T6)", w: d, d: 0, tol: 0, h: `Such in T6 die Spalte ${M}. Das Loch ist größer als die Schraube.`, s: `${M} → d<sub>0</sub> = ${d} mm`,
+      tipp: v => v === Number(M.slice(1)) ? "Das ist die Schraube. Das Loch ist größer: Lochspiel!" : null}); }
+  else { d = rnd([8, 10, 12, 14, 16, 20]); txt = `Du bohrst mit einem Bohrer <b>Ø ${d} mm</b>. HSS-Bohrer in S235: v<sub>c</sub> = 25 m/min (T5).`; }
+  const n = VC * 1000 / (Math.PI * d), st = STUFEN.filter(s => s <= n).pop();
+  A.push({l: (schr ? "b" : "a") + ") Drehzahl n in 1/min", w: n, d: 0, tol: 1.5, h: `n = ${frac("v<sub>c</sub> · 1 000", "π · d")} = ${frac("25 · 1 000", "π · " + d)}. Am Rechner: 25000 ÷ (π × ${d})`, s: `n = ${frac("25 000", fmt(Math.PI * d, 2))} = ${g(Math.round(n))} 1/min`});
+  $("drText").innerHTML = txt; rechnen("drAufg", A);
+  stufenWahl("drWahl", STUFEN, st, `Gerechnet ${g(Math.round(n))} 1/min. Die nächstkleinere Stufe ist ${g(st)} 1/min. So wird der Bohrer nicht zu heiß.`, "drPunkte", "drFb");
+}
+$("drNeu").onclick = drNeu; drNeu();
+
+// ---------- 7 Kehlnaht ----------
+function k1Neu() {
+  let t1, t2; do { t1 = rnd([5, 6, 8, 9, 10, 12, 15, 20]); t2 = rnd([5, 6, 8, 9, 10, 12, 15, 20]); } while (t1 === t2);
+  const t = Math.min(t1, t2), amax = 0.7 * t, a = Math.floor(amax + 1e-9);
+  $("k1Text").innerHTML = `Ein T-Stoß aus zwei Blechen: <b>${t1} mm</b> und <b>${t2} mm</b>. Wie dick darf die Kehlnaht höchstens sein?`;
+  rechnen("k1Aufg", [
+    {l: "a) t = Dicke des dünneren Blechs in mm", w: t, d: 0, tol: 0, h: "Nimm das dünnere Blech.", s: `t = ${t} mm`, tipp: v => v === Math.max(t1, t2) ? "Das ist das dickere Blech." : null},
+    {l: "b) 0,7 · t in mm", w: amax, d: 1, h: `0,7 · ${t} mm`, s: `0,7 · ${t} mm = ${fmt(amax)} mm`},
+    {l: "c) a höchstens in ganzen mm", w: a, d: 0, tol: 0, h: "Auf ganze mm <b>abrunden</b>. Und a muss mindestens 3 mm sein.", s: `${fmt(amax)} mm → a = ${a} mm`, tipp: v => v === a + 1 ? "Nicht aufrunden!" : null}]);
+}
+$("k1Neu").onclick = k1Neu; k1Neu();
+function k2Neu() {
+  const a = rnd([3, 4, 5, 6]), n = rnd([1, 2]), lN = rnd([80, 100, 120, 150, 180, 200]), Fk = rnd([40, 60, 75, 90, 110, 130]);
+  const Fd = 1.5 * Fk, l = n * (lN - 2 * a), T = l * T7[a], ok = Fd <= T;
+  $("k2Text").innerHTML = `Eine Lasche ist mit <b>${n === 2 ? "zwei Kehlnähten" : "einer Kehlnaht"}</b> angeschweißt: a = <b>${a} mm</b>, Nahtlänge je <b>${lN} mm</b>. Der Wind zieht mit F<sub>k</sub> = <b>${Fk} kN</b>.`;
+  rechnen("k2Aufg", [
+    {l: "a) F<sub>d</sub> in kN", w: Fd, d: 1, h: "Wind ist veränderlich: F<sub>d</sub> = 1,5 · F<sub>k</sub>", s: `F<sub>d</sub> = 1,5 · ${Fk} kN = ${fmt(Fd)} kN`},
+    {l: "b) wirksame Länge l in mm (alle Nähte)", w: l, d: 0, h: `Eine Naht: Nahtlänge − 2 · a = ${lN} − 2 · ${a}.${n === 2 ? " Zwei Nähte: mal 2." : ""}`, s: n === 2 ? `l = 2 · (${lN} − 2 · ${a}) = ${l} mm` : `l = ${lN} − 2 · ${a} = ${l} mm`,
+     tipp: v => v === n * (lN - a) ? "Zieh 2 · a ab, nicht nur 1 · a." : (n === 2 && v === lN - 2 * a ? "Es sind zwei Nähte: mal 2." : null)},
+    {l: "c) Tragfähigkeit in kN", w: T, d: 1, h: `Tragfähigkeit = l · Wert aus T7 (a = ${a} mm: ${fmt(T7[a], 2)} kN/mm)`, s: `${l} mm · ${fmt(T7[a], 2)} kN/mm = ${fmt(T)} kN`}]);
+  entscheiden("k2Aufg", "d) Der Nachweis ist …", ["erfüllt", "nicht erfüllt"], ok ? 0 : 1, `Der Nachweis ist ${ok ? "erfüllt" : "nicht erfüllt"}, weil ${fmt(Fd)} kN ${ok ? "≤" : ">"} ${fmt(T)} kN ist.`);
+}
+$("k2Neu").onclick = k2Neu; k2Neu();
+
+// ---------- 8 Schrauben ----------
+function s1Neu() {
+  const k = rnd(["4.6", "5.6", "8.8", "10.9"]), [a, b] = k.split(".").map(Number);
+  $("s1Text").innerHTML = `Auf dem Schraubenkopf steht <b>${k}</b>.`;
+  rechnen("s1Aufg", [
+    {l: "a) Zugfestigkeit R<sub>m</sub> in N/mm²", w: a * 100, d: 0, tol: 0, h: `R<sub>m</sub> = a · 100 = ${a} · 100`, s: `R<sub>m</sub> = ${a} · 100 = ${a * 100} N/mm²`},
+    {l: "b) Streckgrenze R<sub>e</sub> in N/mm²", w: a * b * 10, d: 0, tol: 0, h: `R<sub>e</sub> = a · b · 10 = ${a} · ${b} · 10`, s: `R<sub>e</sub> = ${a} · ${b} · 10 = ${a * b * 10} N/mm²`,
+     tipp: v => v === a * b * 100 ? "Mit 10 malnehmen, nicht mit 100." : null}]);
+}
+$("s1Neu").onclick = s1Neu; s1Neu();
+function s2Neu() {
+  const n = rnd([2, 3, 4]), M = rnd(["M16", "M20", "M24"]), k = rnd(Object.keys(T8)); let t1, t2; do { t1 = rnd([6, 8, 10, 12]); t2 = rnd([8, 10, 12, 15]); } while (t1 === t2);
+  const t = Math.min(t1, t2), Fd = rnd([70, 90, 110, 130, 150, 180]), Ab = n * T8[k][M], Lo = n * LL[M] * t, ok = Fd <= Ab && Fd <= Lo;
+  $("s2Text").innerHTML = `Ein Anschluss mit <b>${n} Schrauben ${M} ${k}</b>, einschnittig. Bleche <b>${t1} mm</b> und <b>${t2} mm</b>. F<sub>d</sub> = <b>${Fd} kN</b>.`;
+  rechnen("s2Aufg", [
+    {l: "a) Abscheren in kN", w: Ab, d: 1, h: `Abscheren = Anzahl · Wert aus T8 (${M}, ${k}) = ${n} · ${fmt(T8[k][M])} kN`, s: `${n} · ${fmt(T8[k][M])} kN = ${fmt(Ab)} kN`},
+    {l: "b) Lochleibung in kN", w: Lo, d: 1, h: `Lochleibung = Anzahl · Wert aus T8 · t. Nimm das dünnere Blech: t = ${t} mm.`, s: `${n} · ${fmt(LL[M])} kN/mm · ${t} mm = ${fmt(Lo)} kN`,
+     tipp: v => Math.abs(v - n * LL[M] * Math.max(t1, t2)) < 0.1 ? "Nimm das dünnere Blech." : null}]);
+  entscheiden("s2Aufg", "c) Der Nachweis ist …", ["erfüllt", "nicht erfüllt"], ok ? 0 : 1,
+    ok ? `Beide Werte sind mindestens ${Fd} kN.` : `Mindestens ein Wert ist kleiner als ${Fd} kN. ${Ab < Fd ? "Abscheren reicht nicht." : ""} ${Lo < Fd ? "Lochleibung reicht nicht." : ""}`);
+}
+$("s2Neu").onclick = s2Neu; s2Neu();
+
+// ---------- 9 Schraubenlänge ----------
+function slNeu() {
+  const M = rnd(["M16", "M20"]), w = T9[M]; let t1, t2, K, lmin; do { t1 = rnd([6, 8, 10, 12, 15, 20]); t2 = rnd([5, 8, 10, 12, 13, 15]); K = t1 + t2; lmin = K + w.s + w.m + w.u; } while (lmin > 80 || (M === "M16" && K === 22) || (M === "M20" && K === 18));
+  const wahl = LAENGEN.find(x => x >= lmin);
+  $("slText").innerHTML = `Schraube <b>${M}</b> mit einer Scheibe und einer Mutter. Bleche <b>${t1} mm</b> und <b>${t2} mm</b>. Werte aus T9: Scheibe s = ${w.s} mm, Mutter m = ${w.m} mm, Überstand ü = ${w.u} mm.`;
+  rechnen("slAufg", [
+    {l: "a) Klemmlänge in mm", w: K, d: 0, tol: 0, h: "Zähl die Blechdicken zusammen.", s: `${t1} mm + ${t2} mm = ${K} mm`},
+    {l: "b) Mindestlänge l in mm", w: lmin, d: 0, tol: 0, h: "l ≥ Klemmlänge + s + m + ü", s: `l ≥ ${K} + ${w.s} + ${w.m} + ${w.u} = ${lmin} mm`}]);
+  stufenWahl("slWahl", LAENGEN, wahl, `Mindestens ${lmin} mm. Die nächstgrößere lieferbare Länge ist ${wahl} mm. Bezeichnung: ISO 4017 – ${M} × ${wahl} – Klasse.`, "slPunkte", "slFb");
+}
+$("slNeu").onclick = slNeu; slNeu();
+
+// ---------- 10 Quiz ----------
+const Q = [
+  {f: "Welches Bauteil trägt die Dachhaut direkt?", a: ["Pfette", "Stütze", "Fundament", "Wandriegel"], r: 0, e: "Die Dachhaut liegt auf den Pfetten."},
+  {f: "Welche Last ist veränderlich?", a: ["Schnee", "Trapezblech", "Pfette", "Binder"], r: 0, e: "Schnee kommt und geht. Das Eigengewicht wirkt immer."},
+  {f: "Eine Halle ist 40 m lang. Der Achsabstand ist 5 m. Wie viele Binder?", a: ["9", "8", "10", "16"], r: 0, e: `${frac("40 m", "5 m")} = 8 Felder. 8 Felder haben 9 Achsen, also 9 Binder.`},
+  {f: "Was bedeutet „+N“ bei S235JR+N?", a: ["normalgeglüht", "nicht schweißbar", "nur für Normteile", "Nennmaß"], r: 0, e: "+N heißt normalgeglüht: gleichmäßiges Gefüge."},
+  {f: "Wie berechnest du die Masse eines Profils?", a: ["m = m′ · l", "m = A · l", `m = ${frac("l", "m′")}`, `m = ${frac("m′", "l")}`], r: 0, e: "Masse = Masse je Meter · Länge in m."},
+  {f: "Wofür steht die Position PB?", a: ["horizontal-vertikal", "Wanne", "Überkopf", "steigend"], r: 0, e: "PB: Kehlnaht an einer senkrechten Wand. PA ist die Wannenlage."},
+  {f: "Welches Verfahren ist 135?", a: ["MAG-Schweißen", "Lichtbogenhandschweißen", "WIG-Schweißen", "Gasschmelzschweißen"], r: 0, e: "135 = MAG. 111 = Lichtbogenhand."},
+  {f: "Was bedeutet Lochspiel?", a: ["Unterschied zwischen Loch und Schraube", "Das Loch ist kleiner als die Schraube.", "Abstand zweier Löcher", "Gewindesteigung"], r: 0, e: "Das Loch ist etwas größer als die Schraube, zum Beispiel M20 → 22 mm."},
+  {f: "Was bedeutet die 4 in der Festigkeitsklasse 4.6?", a: ["R<sub>m</sub> = 400 N/mm²", "R<sub>e</sub> = 400 N/mm²", "Länge 40 mm", "4 Gewindegänge"], r: 0, e: "R<sub>m</sub> = 4 · 100 = 400 N/mm²."},
+  {f: "Wie viele Scherfugen hat eine einschnittige Verbindung?", a: ["1", "0", "2", "3"], r: 0, e: "Einschnittig: eine Scherfuge. Zweischnittig: zwei."},
+  {f: "Mit welchem Beiwert nimmst du die Schneelast mal?", a: ["1,5", "1,35", "1,0", "0,7"], r: 0, e: "Veränderliche Last mal 1,5. Ständige Last mal 1,35."},
+  {f: "Wie dick darf eine Kehlnaht höchstens sein?", a: ["0,7 · t (dünneres Blech)", "0,7 · t (dickeres Blech)", "t", "3 mm"], r: 0, e: "a ≤ 0,7 · t, t ist das dünnere Blech. Und a ≥ 3 mm."},
+  {f: "Gerechnet sind 612 1/min. Welche Stufe stellst du ein?", a: ["500", "710", "612", "1 000"], r: 0, e: "Immer die nächstkleinere Stufe."},
+  {f: "Wovon hängt die Lochleibung ab?", a: ["von der Dicke des dünneren Blechs", "nur von der Festigkeitsklasse", "von der Schraubenlänge", "von der Mutterhöhe"], r: 0, e: "Lochleibung = Anzahl · Wert aus T8 · Dicke des dünneren Blechs."},
+  {f: "Wie rechnest du die Pressung?", a: [`p = ${frac("F", "A")}`, "p = F · A", `p = ${frac("A", "F")}`, "p = F + A"], r: 0, e: "Kraft geteilt durch Fläche. Große Fläche → kleiner Druck."}];
+let qListe = [], qI = -1, qFertig = false;
+function qWeiter() {
+  if (qI < 0 || qI >= qListe.length - 1) { qListe = Q.slice().sort(() => Math.random() - 0.5); qI = -1; }
+  qI++; qFertig = false; const q = qListe[qI];
+  $("qNr").textContent = `Frage ${qI + 1} von ${qListe.length}`; $("qFrage").innerHTML = q.f; $("qFb").textContent = ""; $("qErkl").hidden = true;
+  $("qWahl").innerHTML = ""; q.a.map((t, i) => ({t, i})).sort(() => Math.random() - 0.5).forEach(o => { const b = document.createElement("button"); b.innerHTML = o.t; b.onclick = () => {
+    const ok = o.i === q.r; b.className = ok ? "ok" : "falsch"; if (!qFertig) punkte("qPunkte", ok);
+    if (ok) { qFertig = true; $("qFb").textContent = "Richtig!"; $("qFb").className = "fb ok"; } else { $("qFb").textContent = "Leider nicht. Lies die Erklärung."; $("qFb").className = "fb falsch"; }
+    $("qErkl").innerHTML = q.e; $("qErkl").hidden = false; }; $("qWahl").appendChild(b); });
+}
+$("qWeiter").onclick = qWeiter; qWeiter();
+</script>
+</body>
+</html>
