@@ -62,6 +62,7 @@ body:not(.b) .nur-b{display:none}
   :root:not([data-theme=light]){--bg:#111827;--ink:#E5E7EB;--lblue:#1E293B;--card:#1F2937;--lgrey:#374151;--line:#4B5563;--grey:#9CA3AF}
   :root:not([data-theme=light]) .aufg,:root:not([data-theme=light]) .wahl button,:root:not([data-theme=light]) .modus button,:root:not([data-theme=light]) .nav button,:root:not([data-theme=light]) .btn,:root:not([data-theme=light]) input[type=text],:root:not([data-theme=light]) table.t10,:root:not([data-theme=light]) .vor{background:#1F2937;color:var(--ink)}
   :root:not([data-theme=light]) svg.zeichnung{background:#fff;border-radius:8px}
+  :root:not([data-theme=light]) .card h2{color:#93C5FD}
 }
 </style></head>
 <body>
@@ -172,9 +173,11 @@ body:not(.b) .nur-b{display:none}
 
   <section id="s7">
     <div class="card">
-      <h2><span>7a Wie dick darf die Kehlnaht sein?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <h2><span>7a Das Nahtsymbol lesen</span><button class="vor">🔊 Vorlesen</button></h2>
       <div class="lese"><p id="k1Text"></p></div>
+      <div id="k1Bild" style="max-width:520px"></div>
       <div id="k1Aufg"></div>
+      <div class="punkte" id="k1Punkte">Richtig: 0 von 0</div>
       <button class="btn" id="k1Neu">Neue Aufgabe</button>
     </div>
     <div class="card">
@@ -226,7 +229,7 @@ body:not(.b) .nur-b{display:none}
   </section>
 
   <footer>
-    Übungsseite zum Testtraining Block 1 (Arbeitsheft „Neue Produktionshalle“, Teil 1, Woche 1–4) · v1.0 · Werte wie in den Tabellen T1 bis T9 des Hefts (vereinfacht).<br>
+    Übungsseite zum Testtraining Block 1 (Arbeitsheft „Neue Produktionshalle“, Teil 1, Woche 1–4) · v1.1 · Werte wie in den Tabellen T1 bis T9 des Hefts (vereinfacht).<br>
     Diese Seite speichert nur deine Einstellung „Standard / Leicht lesen“ in deinem Browser. Es werden keine Daten gesendet.
   </footer>
 </div>
@@ -477,14 +480,43 @@ function drNeu() {
 $("drNeu").onclick = drNeu; drNeu();
 
 // ---------- 7 Kehlnaht ----------
+const mischen = arr => { const r = arr.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+function frageMisch(cont, frage, richtig, falsch, erkl) {
+  const opts = mischen([richtig, ...falsch]);
+  entscheiden(cont, frage, opts, opts.indexOf(richtig), erkl, "k1Punkte");
+}
+function nahtSvg(a, oben, platte, teil) {
+  const C = "#1F2937", F = "#D7DEE6";
+  const py = oben ? 20 : 200, sy0 = oben ? 60 : 10, sy1 = oben ? 250 : 200, cy = oben ? 60 : 200, dy = oben ? 16 : -16;
+  const kx = 260, ky = oben ? 150 : 110, t0 = kx + 110, ax = 206, ay = cy + dy / 2;
+  const ang = Math.atan2(ay - ky, ax - kx), L = 16, p1 = [ax - L * Math.cos(ang - 0.4), ay - L * Math.sin(ang - 0.4)], p2 = [ax - L * Math.cos(ang + 0.4), ay - L * Math.sin(ang + 0.4)];
+  return `<svg class="zeichnung" viewBox="0 0 540 260" role="img" aria-label="Skizze: ${platte} am ${teil}, Nahtsymbol a${a} mit Dreieck und Kreis am Knick" style="width:100%;height:auto">
+  <g stroke="${C}" stroke-width="2.5" fill="none">
+    <rect x="40" y="${py}" width="190" height="40" fill="${F}"/>
+    <rect x="70" y="${sy0}" width="130" height="${sy1 - sy0}" fill="${F}"/>
+    <polygon points="70,${cy} 54,${cy} 70,${cy + dy}" fill="#6B7280"/><polygon points="200,${cy} 216,${cy} 200,${cy + dy}" fill="#6B7280"/>
+    <line x1="${kx - 7}" y1="${ky + (oben ? -5 : 5)}" x2="${ax}" y2="${ay}"/><polyline points="${p1[0]},${p1[1]} ${ax},${ay} ${p2[0]},${p2[1]}"/>
+    <circle cx="${kx}" cy="${ky}" r="9"/><line x1="${kx + 9}" y1="${ky}" x2="530" y2="${ky}"/>
+    <polygon points="${t0},${ky} ${t0 + 30},${ky} ${t0},${ky - 30}"/>
+  </g>
+  <text x="${t0 - 10}" y="${ky - 10}" text-anchor="end" font-size="30" font-family="Arial, sans-serif" fill="${C}">a${a}</text>
+  <text x="240" y="${py + 28}" font-size="22" font-family="Arial, sans-serif" fill="#4B5563">${platte}</text>
+  <text x="135" y="${(sy0 + sy1) / 2 + 8}" text-anchor="middle" font-size="22" font-family="Arial, sans-serif" fill="#4B5563">${teil}</text>
+</svg>`;
+}
 function k1Neu() {
-  let t1, t2; do { t1 = rnd([5, 6, 8, 9, 10, 12, 15, 20]); t2 = rnd([5, 6, 8, 9, 10, 12, 15, 20]); } while (t1 === t2);
-  const t = Math.min(t1, t2), amax = 0.7 * t, a = Math.floor(amax + 1e-9);
-  $("k1Text").innerHTML = `Ein T-Stoß aus zwei Blechen: <b>${t1} mm</b> und <b>${t2} mm</b>. Wie dick darf die Kehlnaht höchstens sein?`;
-  rechnen("k1Aufg", [
-    {l: "a) t = Dicke des dünneren Blechs in mm", w: t, d: 0, tol: 0, h: "Nimm das dünnere Blech.", s: `t = ${t} mm`, tipp: v => v === Math.max(t1, t2) ? "Das ist das dickere Blech." : null},
-    {l: "b) 0,7 · t in mm", w: amax, d: 1, h: `0,7 · ${t} mm`, s: `0,7 · ${t} mm = ${fmt(amax)} mm`},
-    {l: "c) a höchstens in ganzen mm", w: a, d: 0, tol: 0, h: "Auf ganze mm <b>abrunden</b>. Und a muss mindestens 3 mm sein.", s: `${fmt(amax)} mm → a = ${a} mm`, tipp: v => v === a + 1 ? "Nicht aufrunden!" : null}]);
+  const fall = rnd([{p: "Fußplatte", t: "Stütze", an: "an die Stütze", o: false}, {p: "Kopfplatte", t: "Rohrstütze", an: "an die Rohrstütze", o: true}, {p: "Ankerplatte", t: "Pfosten", an: "an den Pfosten", o: false}, {p: "Kopfplatte", t: "Pfosten", an: "an den Pfosten", o: true}]);
+  const a = rnd([3, 4, 6, 7, 8]), ort = rnd(["Werkstatt", "Baustelle"]);
+  $("k1Text").innerHTML = `Die ${fall.p} wird ${fall.an} geschweißt. Geschweißt wird ${ort === "Werkstatt" ? "in der" : "auf der"} <b>${ort}</b>. Lies das Nahtsymbol.`;
+  $("k1Bild").innerHTML = nahtSvg(a, fall.o, fall.p, fall.t);
+  $("k1Aufg").innerHTML = "";
+  frageMisch("k1Aufg", "a) Was bedeutet das Dreieck?", "Kehlnaht", ["Stumpfnaht", "Punktnaht", "Lochnaht"], "Das Dreieck heißt Kehlnaht. Die Naht liegt in der Ecke.");
+  frageMisch("k1Aufg", `b) Was bedeutet „a${a}“?`, `Nahtdicke a = ${a} mm`, [`${a} Nähte`, `Nahtlänge ${a} mm`, `${a} Lagen`], `a${a} ist die Nahtdicke: a = ${a} mm. Nicht die Länge.`);
+  frageMisch("k1Aufg", "c) Was bedeutet der Kreis am Knick der Pfeillinie?", "ringsum schweißen", ["ein Loch bohren", "Punktnaht", "Naht schleifen"], "Der Kreis heißt ringsum. Die Naht läuft einmal ganz um das Teil herum.");
+  frageMisch("k1Aufg", "d) Welche Stoßart ist das?", "T-Stoß", ["Stumpfstoß", "Überlappstoß", "Eckstoß"], `T-Stoß: ${fall.t === "Pfosten" ? "Der Pfosten" : "Die " + fall.t} steht senkrecht auf der ${fall.p}.`);
+  frageMisch("k1Aufg", "e) In welcher Position schweißt du?", "PB", ["PA ohne Drehen", "PF", "PE"], "PB: Kehlnaht an einer senkrechten Wand. PA geht nur, wenn das Bauteil dafür gedreht wird.");
+  if (ort === "Werkstatt") frageMisch("k1Aufg", "f) Welches Verfahren nimmst du in der Werkstatt?", "135 (MAG), weil es schnell und wirtschaftlich ist", ["111, weil es schnell ist", "135, weil der Wind nicht stört", "111, weil Schutzgas nötig ist"], "In der Werkstatt: 135 (MAG). Es ist schnell und wirtschaftlich.");
+  else frageMisch("k1Aufg", "f) Welches Verfahren nimmst du auf der Baustelle?", "111 (Lichtbogenhand), weil kein Schutzgas nötig ist und Wind kaum stört", ["135, weil es schnell ist", "135, weil Wind das Schutzgas nicht stört", "111, weil es am schnellsten ist"], "Auf der Baustelle: 111. Es braucht kein Schutzgas, darum stört der Wind kaum.");
 }
 $("k1Neu").onclick = k1Neu; k1Neu();
 function k2Neu() {
@@ -548,7 +580,7 @@ const Q = [
   {f: "Was bedeutet die 4 in der Festigkeitsklasse 4.6?", a: ["R<sub>m</sub> = 400 N/mm²", "R<sub>e</sub> = 400 N/mm²", "Länge 40 mm", "4 Gewindegänge"], r: 0, e: "R<sub>m</sub> = 4 · 100 = 400 N/mm²."},
   {f: "Wie viele Scherfugen hat eine einschnittige Verbindung?", a: ["1", "0", "2", "3"], r: 0, e: "Einschnittig: eine Scherfuge. Zweischnittig: zwei."},
   {f: "Mit welchem Beiwert nimmst du die Schneelast mal?", a: ["1,5", "1,35", "1,0", "0,7"], r: 0, e: "Veränderliche Last mal 1,5. Ständige Last mal 1,35."},
-  {f: "Wie dick darf eine Kehlnaht höchstens sein?", a: ["0,7 · t (dünneres Blech)", "0,7 · t (dickeres Blech)", "t", "3 mm"], r: 0, e: "a ≤ 0,7 · t, t ist das dünnere Blech. Und a ≥ 3 mm."},
+  {f: "Was bedeutet der Kreis am Knick der Pfeillinie im Nahtsymbol?", a: ["ringsum schweißen", "ein Loch bohren", "Punktnaht", "Naht schleifen"], r: 0, e: "Der Kreis heißt ringsum: Die Naht läuft einmal ganz um das Teil herum."},
   {f: "Gerechnet sind 612 1/min. Welche Stufe stellst du ein?", a: ["500", "710", "612", "1 000"], r: 0, e: "Immer die nächstkleinere Stufe."},
   {f: "Wovon hängt die Lochleibung ab?", a: ["von der Dicke des dünneren Blechs", "nur von der Festigkeitsklasse", "von der Schraubenlänge", "von der Mutterhöhe"], r: 0, e: "Lochleibung = Anzahl · Wert aus T8 · Dicke des dünneren Blechs."},
   {f: "Wie rechnest du die Pressung?", a: [`p = ${frac("F", "A")}`, "p = F · A", `p = ${frac("A", "F")}`, "p = F + A"], r: 0, e: "Kraft geteilt durch Fläche. Große Fläche → kleiner Druck."}];
