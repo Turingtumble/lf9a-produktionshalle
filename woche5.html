@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woche 5: Die Träger · Übung</title>
+<style>
+:root{--blue:#1F4E79;--ink:#1F2937;--grey:#595959;--lblue:#EEF4FA;--green:#1B5E20;--lgreen:#EAF4EA;--orange:#B45309;--lorange:#FDF1E3;--lgrey:#F2F2F2;--bg:#FFFFFF;--card:#FFFFFF;--line:#D1D5DB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5}
+header{background:var(--blue);color:#fff;padding:12px 16px}
+header h1{font-size:1.25em;margin:0}
+header p{margin:2px 0 0;font-size:.85em;opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.modus{display:flex;gap:6px;margin:10px 0}
+.modus button,.nav button,.btn{font:inherit;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
+.modus button[aria-pressed=true],.nav button[aria-current=true]{background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.nav button{font-size:.9em;padding:6px 10px}
+.btn.primary{background:var(--blue);color:#fff}
+section{display:none}
+section.aktiv{display:block}
+.card{background:var(--lblue);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.card h2{font-size:1.1em;color:var(--blue);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vor{font:inherit;font-size:.8em;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:16px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.aufg{background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0}
+label{display:block;margin:8px 0 2px;font-weight:bold}
+input[type=text]{font:inherit;width:9em;padding:8px;border:2px solid var(--line);border-radius:6px}
+input.ok{border-color:#2E7D32;background:#F1F8F1}
+input.falsch{border-color:var(--orange);background:#FFF7ED}
+.fb{min-height:1.4em;margin:4px 0;font-weight:bold}
+.fb.ok{color:var(--green)} .fb.falsch{color:var(--orange)}
+details{background:var(--lorange);border-radius:8px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;color:var(--orange);font-weight:bold}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.wahl button{font:inherit;min-height:44px;min-width:56px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.wahl button.ok{border-color:#2E7D32;background:var(--lgreen)}
+.wahl button.falsch{border-color:var(--orange);background:var(--lorange)}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+table.t10{border-collapse:collapse;font-size:.85em;width:100%;background:#fff}
+table.t10 th{background:var(--blue);color:#fff;padding:4px}
+table.t10 td{border:1px solid var(--line);padding:4px;text-align:center}
+table.t10 td.spalte{background:#FFF3E0}
+table.t10 td.wahlbar{cursor:pointer}
+table.t10 td.ok{background:var(--lgreen);font-weight:bold}
+table.t10 td.falsch{background:var(--lorange)}
+.tabwrap{overflow-x:auto}
+input[type=range]{width:100%;height:36px}
+.gross{font-size:1.3em;font-weight:bold;color:var(--blue)}
+.punkte{background:var(--lgreen);color:var(--green);border-radius:8px;padding:6px 10px;display:inline-block;margin-top:6px}
+footer{font-size:.8em;color:var(--grey);margin-top:24px}
+/* Leicht lesen */
+body.b{font-size:21px;line-height:1.75;letter-spacing:.02em}
+body.b .wrap{max-width:640px}
+body.b .nur-std{display:none}
+body.b .vor{font-size:.9em;padding:6px 14px}
+body:not(.b) .nur-b{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){--bg:#111827;--ink:#E5E7EB;--lblue:#1E293B;--card:#1F2937;--lgrey:#374151;--line:#4B5563;--grey:#9CA3AF}
+  :root:not([data-theme=light]) .aufg,:root:not([data-theme=light]) .wahl button,:root:not([data-theme=light]) .modus button,:root:not([data-theme=light]) .nav button,:root:not([data-theme=light]) .btn,:root:not([data-theme=light]) input[type=text],:root:not([data-theme=light]) table.t10,:root:not([data-theme=light]) .vor{background:#1F2937;color:var(--ink)}
+  :root:not([data-theme=light]) svg.zeichnung{background:#fff;border-radius:8px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Woche 5: Die Träger · Übung</h1>
+  <p>Neue Produktionshalle · Teil 2 · Metallbau Sauerland GmbH</p>
+</header>
+<div class="wrap">
+  <div class="modus" role="group" aria-label="Darstellung">
+    <button id="mStd" aria-pressed="true">Standard</button>
+    <button id="mB" aria-pressed="false">Leicht lesen</button>
+  </div>
+  <p class="nur-b">Tipp: Drück auf <b>🔊 Vorlesen</b>. Dann hörst du die Aufgabe.</p>
+  <nav class="nav" aria-label="Übungen">
+    <button data-s="s1" aria-current="true">1 Bauteile</button>
+    <button data-s="s2">2 Fachwerk</button>
+    <button data-s="s3">3 Trägertabelle</button>
+    <button data-s="s4">4 Stoß</button>
+    <button data-s="s5">5 Quiz</button>
+  </nav>
+
+  <!-- 1 Bauteile -->
+  <section id="s1" class="aktiv">
+    <div class="card">
+      <h2><span>1 Wo ist das Bauteil?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese">
+        <p>Schau dir die Halle an. Tippe auf den richtigen Buchstaben.</p>
+        <p class="gross" id="bFrage"></p>
+      </div>
+      <svg class="zeichnung" viewBox="0 0 567 345" role="img" aria-label="Halle mit Buchstaben A bis D"><rect x="20" y="270" width="527" height="40" fill="#E7E2D6"/><rect x="48" y="270" width="44" height="34" fill="#C9C3B5" stroke="#1F2937" stroke-width="1.5"/><rect x="61" y="120" width="18" height="150" fill="#1F4E79" stroke="#1F2937" stroke-width="1.5"/><rect x="475" y="270" width="44" height="34" fill="#C9C3B5" stroke="#1F2937" stroke-width="1.5"/><rect x="488" y="120" width="18" height="150" fill="#1F4E79" stroke="#1F2937" stroke-width="1.5"/><line x1="70.0" y1="120.0" x2="497.0" y2="120.0" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/><line x1="70.0" y1="120.0" x2="283.5" y2="62.0" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/><line x1="283.5" y1="62.0" x2="497.0" y2="120.0" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/><line x1="123.4" y1="120.0" x2="123.4" y2="105.5" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><line x1="176.8" y1="120.0" x2="176.8" y2="91.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><line x1="230.1" y1="120.0" x2="230.1" y2="76.5" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><line x1="283.5" y1="120.0" x2="283.5" y2="62.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><line x1="336.9" y1="120.0" x2="336.9" y2="76.5" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><line x1="390.2" y1="120.0" x2="390.2" y2="91.0" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><line x1="443.6" y1="120.0" x2="443.6" y2="105.5" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><line x1="123.4" y1="105.5" x2="176.8" y2="120.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round"/><line x1="443.6" y1="105.5" x2="390.2" y2="120.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round"/><line x1="176.8" y1="91.0" x2="230.1" y2="120.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round"/><line x1="390.2" y1="91.0" x2="336.9" y2="120.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round"/><line x1="230.1" y1="76.5" x2="283.5" y2="120.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round"/><line x1="336.9" y1="76.5" x2="283.5" y2="120.0" stroke="#1F2937" stroke-width="1.4" stroke-linecap="round"/><rect x="64.0" y="107.0" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="117.375" y="92.5" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="170.75" y="78.0" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="224.125" y="63.5" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="277.5" y="49.0" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="330.875" y="63.5" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="384.25" y="78.0" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="437.625" y="92.5" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="491.0" y="107.0" width="12" height="12" fill="#C2410C" stroke="#1F2937" stroke-width="1"/><rect x="51" y="158" width="10" height="14" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/><rect x="506" y="158" width="10" height="14" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/><rect x="51" y="208" width="10" height="14" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/><rect x="506" y="208" width="10" height="14" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/><rect x="353.36" y="124" width="14" height="14" fill="#9CA3AF" stroke="#1F2937" stroke-width="1"/><rect x="348.36" y="139" width="24" height="12" rx="3" fill="white" stroke="#1F2937" stroke-width="1.5"/><line x1="360.4" y1="151.0" x2="360.4" y2="198.0" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round"/><path d="M360.36 198 q 8 0 8 8 q 0 8 -8 8" fill="none" stroke="#1F2937" stroke-width="2"/><line x1="70.0" y1="337.0" x2="497.0" y2="337.0" stroke="#6B7280" stroke-width="1.2" stroke-linecap="round"/><line x1="70.0" y1="331.0" x2="70.0" y2="343.0" stroke="#6B7280" stroke-width="1.2" stroke-linecap="round"/><line x1="497.0" y1="331.0" x2="497.0" y2="343.0" stroke="#6B7280" stroke-width="1.2" stroke-linecap="round"/><text x="283.5" y="332" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#6B7280" font-weight="normal">Spannweite 20 m</text><circle cx="100" cy="210" r="13" fill="white" stroke="#1F4E79" stroke-width="2.5"/><text x="100" y="215" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1F4E79" font-weight="bold">A</text><line x1="87.0" y1="210.0" x2="79.0" y2="210.0" stroke="#1F4E79" stroke-width="1.5" stroke-linecap="round"/><circle cx="170.75" cy="55.0" r="13" fill="white" stroke="#1F4E79" stroke-width="2.5"/><text x="170.75" y="60.0" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1F4E79" font-weight="bold">B</text><line x1="172.8" y1="68.0" x2="176.8" y2="78.0" stroke="#1F4E79" stroke-width="1.5" stroke-linecap="round"/><circle cx="539" cy="165" r="13" fill="white" stroke="#1F4E79" stroke-width="2.5"/><text x="539" y="170" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1F4E79" font-weight="bold">C</text><line x1="526.0" y1="165.0" x2="516.0" y2="165.0" stroke="#1F4E79" stroke-width="1.5" stroke-linecap="round"/><circle cx="353.5" cy="98" r="13" fill="white" stroke="#1F4E79" stroke-width="2.5"/><text x="353.5" y="103" font-family="Arial, Helvetica, sans-serif" font-size="15" text-anchor="middle" fill="#1F4E79" font-weight="bold">D</text><line x1="340.5" y1="103.0" x2="323.5" y2="112.0" stroke="#1F4E79" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="wahl" id="bWahl"></div>
+      <div class="fb" id="bFb" aria-live="polite"></div>
+      <div id="bInfo" class="aufg" hidden></div>
+      <button class="btn primary" id="bWeiter">Nächste Frage</button>
+      <div class="punkte" id="bPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <!-- 2 Fachwerk -->
+  <section id="s2">
+    <div class="card">
+      <h2><span>2 Längen am Fachwerk</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="fText"></p></div>
+      <svg class="zeichnung" id="fSvg" viewBox="0 0 560 230" role="img" aria-label="Fachwerkbinder"></svg>
+      <div id="fAufg"></div>
+      <button class="btn" id="fNeu">Neuer Binder</button>
+    </div>
+  </section>
+
+  <!-- 3 Trägertabelle -->
+  <section id="s3">
+    <div class="card">
+      <h2><span>3 Träger mit Tabelle T10 wählen</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="tText"></p></div>
+      <div id="tRech"></div>
+      <p class="nur-std">Tippe in der Tabelle auf das richtige Feld.</p>
+      <p class="nur-b">Tippe in der Tabelle auf <b>ein</b> Feld. Lies in der orangen Spalte von oben nach unten.</p>
+      <div class="tabwrap"><table class="t10" id="tTab"></table></div>
+      <div class="fb" id="tFb" aria-live="polite"></div>
+      <details id="tHilfe"><summary>Hilfe: So gehst du vor</summary><div id="tHilfeText"></div></details>
+      <button class="btn primary" id="tNeu">Neue Aufgabe</button>
+      <div class="punkte" id="tPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <!-- 4 Stoß -->
+  <section id="s4">
+    <div class="card">
+      <h2><span>4 Wo kommt der Stoß hin?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="sText"></p></div>
+      <svg class="zeichnung" id="sSvg" viewBox="0 0 560 230" role="img" aria-label="Träger mit Momentenlinie"></svg>
+      <label for="sReg">Länge der Randteile: <span id="sA"></span> m</label>
+      <input type="range" id="sReg" min="0.5" step="0.5">
+      <p id="sTeile" class="gross"></p>
+      <p>Moment am Stoß: <span class="frac"><span>4 · x · (l − x)</span><span>l²</span></span> · 100 % = <b id="sPro"></b></p>
+      <div class="fb" id="sFb" aria-live="polite"></div>
+      <button class="btn primary" id="sPruef">Prüfen</button>
+      <button class="btn" id="sNeu">Neuer Träger</button>
+      <details class="nur-b" open><summary>Hilfe</summary><p>Kein Teil darf zu lang sein. Schieb den Regler. Such die Stelle, an der das Moment am Stoß am kleinsten ist und alle Teile kurz genug sind.</p></details>
+    </div>
+  </section>
+
+  <!-- 5 Quiz -->
+  <section id="s5">
+    <div class="card">
+      <h2><span>5 Kreuz und Quer</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p class="nur-std" id="qNr"></p><p class="gross" id="qFrage"></p></div>
+      <div class="wahl" id="qWahl"></div>
+      <div class="fb" id="qFb" aria-live="polite"></div>
+      <div class="aufg" id="qErkl" hidden></div>
+      <button class="btn primary" id="qWeiter">Nächste Frage</button>
+      <div class="punkte" id="qPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <footer>
+    Übungsseite zum Arbeitsheft „Neue Produktionshalle“, Teil 2, Woche 5 · v1.0 · Werte vereinfacht wie im Heft (Tabelle T10).<br>
+    Diese Seite speichert nur deine Einstellung „Standard / Leicht lesen“ in deinem Browser. Es werden keine Daten gesendet.
+  </footer>
+</div>
+
+<script>
+"use strict";
+// ---------- Hilfen ----------
+const $ = id => document.getElementById(id);
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+const fmt = (x, d = 1) => x.toLocaleString("de-DE", {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/\./g, "\u202F");
+const g = v => v.toLocaleString("de-DE", {maximumFractionDigits: 1}).replace(/\./g, "\u202F");
+const zahl = s => { s = String(s).trim().replace(/[\s\u202F\u00A0]/g, ""); if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, ""); return s === "" ? NaN : Number(s); };
+const frac = (a, b) => `<span class="frac" data-say="${a} geteilt durch ${b}"><span>${a}</span><span>${b}</span></span>`;
+const zaehler = {};
+function punkte(id, ok) { const z = zaehler[id] = zaehler[id] || {r: 0, n: 0}; z.n++; if (ok) z.r++; $(id).textContent = `Richtig: ${z.r} von ${z.n}`; }
+
+// ---------- Modus ----------
+function setModus(b) {
+  document.body.classList.toggle("b", b);
+  $("mB").setAttribute("aria-pressed", b); $("mStd").setAttribute("aria-pressed", !b);
+  try { localStorage.setItem("lf9a-modus", b ? "b" : "std"); } catch (e) {}
+  document.querySelectorAll("details.auto").forEach(d => d.open = b);
+}
+$("mStd").onclick = () => setModus(false);
+$("mB").onclick = () => setModus(true);
+(function () {
+  const u = new URLSearchParams(location.search).get("fassung");
+  let m = null; try { m = localStorage.getItem("lf9a-modus"); } catch (e) {}
+  setModus(u ? u.toLowerCase() === "b" : m === "b");
+})();
+
+// ---------- Navigation ----------
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".nav button").forEach(x => x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current", "true");
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("aktiv", s.id === b.dataset.s));
+  if (window.speechSynthesis) speechSynthesis.cancel();
+});
+
+// ---------- Vorlesen ----------
+function sprechText(el) {
+  const c = el.cloneNode(true);
+  c.querySelectorAll(".frac").forEach(f => f.replaceWith(" " + f.dataset.say + " "));
+  c.querySelectorAll("button").forEach(b => b.remove());
+  return c.textContent.replace(/·/g, " mal ").replace(/²/g, " hoch 2 ").replace(/≥/g, " größer oder gleich ").replace(/</g, " kleiner als ").replace(/α/g, " Alpha ").replace(/\s+/g, " ").trim();
+}
+document.querySelectorAll(".vor").forEach(b => {
+  if (!("speechSynthesis" in window)) { b.hidden = true; return; }
+  b.onclick = () => {
+    const card = b.closest(".card"); speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(sprechText(card.querySelector(".lese")));
+    u.lang = "de-DE"; u.rate = document.body.classList.contains("b") ? 0.85 : 1;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de")); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+});
+
+// ---------- 1 Bauteile ----------
+const BT = [
+  {b: "A", name: "die Stütze", info: "Die Stütze steht senkrecht. Sie trägt die Binder. Profil: HEA, weil es breit ist und nicht so leicht ausknickt."},
+  {b: "B", name: "die Pfette", info: "Die Pfette liegt längs auf den Bindern. Auf ihr liegt das Dach. Profil: IPE, weil es hoch ist und Biegung gut aushält."},
+  {b: "C", name: "der Wandriegel", info: "Der Wandriegel liegt waagerecht in der Wand. Profil: U, weil man die Wand an der glatten Seite gut befestigen kann."},
+  {b: "D", name: "der Binder", info: "Der Binder geht quer über die Halle. Hier ist er ein Fachwerkträger: leicht und gut für 20 m Spannweite."}];
+let bAkt = null, bFertig = false;
+function bNeu() {
+  let n; do { n = rnd(BT); } while (bAkt && n === bAkt); bAkt = n; bFertig = false;
+  $("bFrage").textContent = `Wo ist ${n.name}?`; $("bFb").textContent = ""; $("bFb").className = "fb"; $("bInfo").hidden = true;
+  $("bWahl").innerHTML = ""; ["A", "B", "C", "D"].forEach(x => {
+    const k = document.createElement("button"); k.textContent = x; k.onclick = () => {
+      const ok = x === n.b; k.className = ok ? "ok" : "falsch";
+      if (!bFertig) punkte("bPunkte", ok);
+      if (ok) { bFertig = true; $("bFb").textContent = "Richtig!"; $("bFb").className = "fb ok"; $("bInfo").textContent = n.info; $("bInfo").hidden = false; }
+      else { $("bFb").textContent = `Nein, ${x} ist ${BT.find(t => t.b === x).name}. Versuch es noch einmal.`; $("bFb").className = "fb falsch"; }
+    }; $("bWahl").appendChild(k); });
+}
+$("bWeiter").onclick = bNeu; bNeu();
+
+// ---------- 2 Fachwerk ----------
+function fNeu() {
+  const B = rnd([8, 10, 12, 14, 16]), n = rnd([4, 6]), h = rnd([1200, 1400, 1500, 1600, 1800, 2000, 2400]);
+  const half = B * 500, f = B * 1000 / n, m = n / 2;
+  const S = Math.hypot(half, h), al = Math.atan(h / half) * 180 / Math.PI, k = S / m, P1 = h / m, D1 = Math.hypot(f, P1);
+  $("fText").innerHTML = `Ein Binder ist <b>${B} m</b> breit. Er hat <b>${n} Felder</b>. Die Firsthöhe ist <b>${g(h)} mm</b>. Rechne in mm.`;
+  // Zeichnung
+  const W = 560, x0 = 40, sc = 480 / (B * 1000), yb = 170, hs = 120 / h;
+  const X = v => x0 + v * sc, Y = v => yb - v * hs * (sc / sc), hy = v => yb - (h * hs) * (1 - Math.abs(v - half) / half);
+  let s = `<line x1="${X(0)}" y1="${yb}" x2="${X(B*1000)}" y2="${yb}" stroke="#1F2937" stroke-width="3"/>`;
+  s += `<line x1="${X(0)}" y1="${yb}" x2="${X(half)}" y2="${hy(half)}" stroke="#C2410C" stroke-width="4"/><line x1="${X(half)}" y1="${hy(half)}" x2="${X(B*1000)}" y2="${yb}" stroke="#1F2937" stroke-width="3"/>`;
+  for (let i = 1; i < n; i++) s += `<line x1="${X(i*f)}" y1="${yb}" x2="${X(i*f)}" y2="${hy(i*f)}" stroke="${i===1?'#1F4E79':'#1F2937'}" stroke-width="${i===1?3.5:2}"/>`;
+  for (let i = 1; i < m; i++) { s += `<line x1="${X(i*f)}" y1="${hy(i*f)}" x2="${X((i+1)*f)}" y2="${yb}" stroke="${i===1?'#1F4E79':'#1F2937'}" stroke-width="${i===1?3.5:1.8}"/>`;
+    const j = n - i; s += `<line x1="${X(j*f)}" y1="${hy(j*f)}" x2="${X((j-1)*f)}" y2="${yb}" stroke="#1F2937" stroke-width="1.8"/>`; }
+  s += `<text x="${X(half/2)-14}" y="${hy(half/2)-10}" font-size="16" font-weight="bold" fill="#C2410C" font-family="Arial">S</text>`;
+  s += `<text x="${X(f)+5}" y="${(yb+hy(f))/2+5}" font-size="15" font-weight="bold" fill="#1F4E79" font-family="Arial">P1</text>`;
+  s += `<text x="${X(1.5*f)}" y="${yb-6}" font-size="15" font-weight="bold" fill="#1F4E79" font-family="Arial">D1</text>`;
+  s += `<text x="${X(0)+38}" y="${yb-5}" font-size="15" font-weight="bold" fill="#C2410C" font-family="Arial">α</text>`;
+  s += `<line x1="${X(half)+10}" y1="${yb}" x2="${X(half)+10}" y2="${hy(half)}" stroke="#6B7280"/><text x="${X(half)+14}" y="${(yb+hy(half))/2}" font-size="13" fill="#6B7280" font-family="Arial">${g(h)}</text>`;
+  for (let i = 0; i < n; i++) s += `<text x="${X((i+.5)*f)}" y="${yb+22}" font-size="12" text-anchor="middle" fill="#6B7280" font-family="Arial">${g(Math.round(f))}</text>`;
+  s += `<text x="${X(half)}" y="${yb+44}" font-size="13" text-anchor="middle" fill="#6B7280" font-family="Arial">Breite ${g(B*1000)} mm (Höhe nicht maßstäblich)</text>`;
+  s += `<polygon points="${X(0)},${yb} ${X(0)-10},${yb+14} ${X(0)+10},${yb+14}" fill="#fff" stroke="#1F2937" stroke-width="2"/><polygon points="${X(B*1000)},${yb} ${X(B*1000)-10},${yb+14} ${X(B*1000)+10},${yb+14}" fill="#fff" stroke="#1F2937" stroke-width="2"/>`;
+  $("fSvg").innerHTML = s;
+  const A = [
+    {l: "a) Sparren S in mm", w: S, tol: 1, h: `Schritt 1: Halbe Breite = ${frac(g(B*1000), 2)} = ${g(half)} mm.<br>Schritt 2: Pythagoras. S = √(halbe Breite² + Höhe²) = √(${g(half)}² + ${g(h)}²)`, s: `S = ${fmt(S)} mm`},
+    {l: "b) Neigung α in Grad", w: al, tol: 0.06, h: `Schritt 1: tan α = ${frac("Höhe", "halbe Breite")} = ${frac(g(h), g(half))}<br>Schritt 2: Taste tan⁻¹ drücken. Taschenrechner auf DEG!`, s: `tan α = ${fmt(h/half, 4)} → α = ${fmt(al, 2)}°`},
+    {l: "c) Knotenabstand k in mm", w: k, tol: 1, h: `Auf jeder Seite liegen ${m} Felder. Teile den Sparren S durch ${m}: k = ${frac("S", m)}`, s: `k = ${frac(fmt(S), m)} = ${fmt(k)} mm`},
+    {l: "d) Pfosten P1 in mm", w: P1, tol: 1, h: `Die Höhe wächst gleichmäßig. Nach 1 von ${m} Feldern ist der Pfosten ${frac("1", m)} der Firsthöhe hoch: P1 = ${frac("Firsthöhe", m)}`, s: `P1 = ${frac(g(h), m)} = ${fmt(P1)} mm`},
+    {l: "e) Diagonale D1 in mm", w: D1, tol: 1, h: `Die Diagonale geht vom Kopf von P1 schräg nach unten zum nächsten Knoten.<br>Waagerecht: 1 Feld = ${g(f)} mm. Senkrecht: P1.<br>D1 = √(Feld² + P1²)`, s: `D1 = √(${g(f)}² + ${fmt(P1)}²) = ${fmt(D1)} mm`}];
+  $("fAufg").innerHTML = "";
+  A.forEach((a, i) => {
+    const d = document.createElement("div"); d.className = "aufg";
+    d.innerHTML = `<label for="f${i}">${a.l}</label><input type="text" inputmode="decimal" id="f${i}" autocomplete="off"> <button class="btn">Prüfen</button><div class="fb"></div><details class="auto"><summary>Schritt-für-Schritt-Hilfe</summary><p>${a.h}</p></details><details><summary>Lösung zeigen</summary><p>${a.s}</p></details>`;
+    const inp = d.querySelector("input"), fb = d.querySelector(".fb");
+    const pr = () => { const v = zahl(inp.value); if (isNaN(v)) { fb.textContent = "Gib eine Zahl ein."; fb.className = "fb falsch"; return; }
+      const ok = Math.abs(v - a.w) <= a.tol; inp.className = ok ? "ok" : "falsch";
+      fb.textContent = ok ? `Richtig: ${fmt(a.w, i === 1 ? 2 : 1)}` : (Math.abs(v - a.w) / a.w < 0.05 ? "Fast. Prüfe das Runden." : "Noch nicht. Schau in die Hilfe."); fb.className = "fb " + (ok ? "ok" : "falsch"); };
+    d.querySelector("button").onclick = pr; inp.onkeydown = e => { if (e.key === "Enter") pr(); };
+    d.querySelector("details.auto").open = document.body.classList.contains("b");
+    $("fAufg").appendChild(d);
+  });
+}
+$("fNeu").onclick = fNeu; fNeu();
+
+// ---------- 3 Trägertabelle ----------
+const SP = [4, 5, 6, 7, 8, 9, 10, 12];
+const T10 = {"IPE 160": [7.2, 3.7, 2.1, 1.3, 0.9, 0.6, 0.4, 0.2], "IPE 200": [15.5, 8.3, 4.8, 3.0, 2.0, 1.4, 1.0, 0.6],
+  "IPE 240": [25.9, 16.5, 9.6, 6.0, 4.0, 2.8, 2.0, 1.2], "IPE 300": [44.5, 28.5, 19.8, 13.1, 8.7, 6.1, 4.4, 2.6],
+  "IPE 360": [72.3, 46.2, 32.1, 23.6, 17.0, 11.9, 8.7, 5.0], "IPE 450": [120.0, 76.8, 53.3, 39.1, 30.0, 23.7, 18.1, 10.4],
+  "IPE 600": [245.6, 157.1, 109.1, 80.1, 61.4, 48.5, 39.2, 27.2]};
+const PR = Object.keys(T10);
+let tA = null;
+function tNeu() {
+  const typ = rnd(["direkt", "direkt", "pfette", "rueck"]);
+  let q, si, txt, rech = "", ziel, hilfe;
+  if (typ === "rueck") {
+    const p = rnd(PR.slice(1, 6)); const r = T10[p];
+    const j = 1 + Math.floor(Math.random() * 5); q = Math.round((r[j] - (r[j] - r[j+1]) * (0.2 + Math.random() * 0.6)) * 10) / 10;
+    let best = -1; r.forEach((v, k) => { if (v >= q) best = k; });
+    txt = `Ein <b>${p}</b> soll <b>q = ${fmt(q)} kN/m</b> tragen. Wie groß darf die Stützweite höchstens sein? Tippe auf das Feld.`;
+    ziel = {p, s: best}; hilfe = `Such die Zeile ${p}. Lies von links nach rechts. Die letzte Spalte mit Wert ≥ ${fmt(q)} kN/m ist die Lösung.`;
+    tA = {typ, ziel, q};
+  } else {
+    si = Math.floor(Math.random() * 8);
+    if (typ === "pfette") {
+      const a = rnd([1.5, 2, 2.5, 3]), fl = rnd([0.9, 1.0, 1.12, 1.2, 1.5, 1.8]);
+      q = Math.round(fl * a * 100) / 100; si = rnd([1, 2, 3]);
+      txt = `Pfette: Pfettenabstand <b>${fmt(a)} m</b>, Flächenlast <b>${fmt(fl, 2)} kN/m²</b>, Stützweite <b>${SP[si]} m</b>. Wähle das kleinste IPE.`;
+      rech = `<div class="aufg"><label for="tq">Zuerst: q in kN/m</label><input type="text" id="tq" inputmode="decimal"> <button class="btn" id="tqB">Prüfen</button><div class="fb" id="tqFb"></div></div>`;
+      hilfe = `Schritt 1: q = Flächenlast · Pfettenabstand = ${fmt(fl, 2)} · ${fmt(a)}.<br>Schritt 2: Spalte ${SP[si]} m von oben nach unten lesen. Das erste Profil mit Wert ≥ q ist die Lösung.`;
+    } else {
+      q = Math.round((2 + Math.random() * 55) * 10) / 10;
+      txt = `Ein Träger soll <b>q = ${fmt(q)} kN/m</b> tragen. Die Stützweite ist <b>${SP[si]} m</b>. Wähle das kleinste IPE.`;
+      hilfe = `Such die Spalte ${SP[si]} m. Lies von oben nach unten. Das erste Profil mit Wert ≥ ${fmt(q)} kN/m ist die Lösung.`;
+    }
+    const p = PR.find(x => T10[x][si] >= q);
+    ziel = p ? {p, s: si} : null; tA = {typ, ziel, q, si};
+  }
+  $("tText").innerHTML = txt; $("tRech").innerHTML = rech; $("tHilfeText").innerHTML = `<p>${hilfe}</p><p>Die Sicherheit ist in T10 schon drin. Nicht mit 1,35 oder 1,5 malnehmen.</p>`;
+  $("tHilfe").open = document.body.classList.contains("b");
+  $("tFb").textContent = ""; $("tFb").className = "fb";
+  if (rech) $("tqB").onclick = () => { const v = zahl($("tq").value), ok = Math.abs(v - q) <= 0.011;
+    $("tq").className = ok ? "ok" : "falsch"; $("tqFb").textContent = ok ? "Richtig. Jetzt in der Tabelle suchen." : "Noch nicht: Flächenlast mal Pfettenabstand."; $("tqFb").className = "fb " + (ok ? "ok" : "falsch"); };
+  tTabelle(); tA.fertig = false;
+  if (!ziel) { $("tFb").innerHTML = "Achtung: Hier reicht kein IPE aus der Tabelle. Tippe auf „Kein IPE reicht“."; }
+}
+function tTabelle() {
+  let h = "<tr><th>Profil</th>" + SP.map(s => `<th>${s} m</th>`).join("") + "</tr>";
+  PR.forEach(p => { h += `<tr><th>${p}</th>` + T10[p].map((v, k) => `<td class="wahlbar${tA.typ !== "rueck" && k === tA.si ? " spalte" : ""}" data-p="${p}" data-s="${k}">${fmt(v)}</td>`).join("") + "</tr>"; });
+  h += `<tr><td colspan="9"><button class="btn" id="tKein">Kein IPE reicht</button></td></tr>`;
+  $("tTab").innerHTML = h;
+  $("tTab").querySelectorAll("td.wahlbar").forEach(td => td.onclick = () => tWahl(td.dataset.p, +td.dataset.s, td));
+  $("tKein").onclick = () => tWahl(null, null, $("tKein"));
+}
+function tWahl(p, s, el) {
+  const z = tA.ziel; const ok = z ? (p === z.p && s === z.s) : p === null;
+  if (!tA.fertig) punkte("tPunkte", ok);
+  el.classList.add(ok ? "ok" : "falsch");
+  if (ok) { tA.fertig = true; $("tFb").className = "fb ok";
+    $("tFb").textContent = tA.typ === "rueck" ? `Richtig: höchstens ${SP[z.s]} m.` : (z ? `Richtig: ${z.p}. ${fmt(T10[z.p][z.s])} kN/m ≥ ${fmt(tA.q, tA.typ === "pfette" ? 2 : 1)} kN/m.` : "Richtig: Kein IPE reicht. Hier entscheidet der Tragwerksplaner."); }
+  else { $("tFb").className = "fb falsch";
+    if (p === null) $("tFb").textContent = "Doch, ein IPE reicht. Lies die Spalte noch einmal.";
+    else if (tA.typ !== "rueck" && s !== tA.si) $("tFb").textContent = `Falsche Spalte. Die Stützweite ist ${SP[tA.si]} m.`;
+    else if (tA.typ === "rueck" && p !== z.p) $("tFb").textContent = `Falsche Zeile. Such ${z.p}.`;
+    else { const v = T10[p][s]; $("tFb").textContent = v < tA.q ? `${fmt(v)} kN/m ist kleiner als ${fmt(tA.q, 2)} kN/m. Das reicht nicht.` : (tA.typ === "rueck" ? `Das reicht, aber es geht noch weiter. Schau weiter rechts.` : `Das reicht, ist aber nicht das kleinste Profil. Schau weiter oben.`); } }
+}
+$("tNeu").onclick = tNeu; tNeu();
+
+// ---------- 4 Stoß ----------
+let sA = null;
+function sNeu() {
+  const l = rnd([10, 12, 14, 16]), m = rnd([6, 8].filter(v => v < l && 3 * v >= l));
+  sA = {l, m, best: (l - m) / 2};
+  $("sText").innerHTML = `Ein Träger ist <b>${l} m</b> lang. Er wird aus <b>drei Teilen</b> geschweißt. Kein Teil darf länger als <b>${m} m</b> sein. Die beiden Randteile sind gleich lang. Wo liegt der Stoß am besten?`;
+  const r = $("sReg"); r.max = l / 2 - 0.5; r.value = Math.min(l / 2 - 0.5, 1); $("sFb").textContent = ""; sZeichne();
+}
+function sZeichne() {
+  const {l, m} = sA, a = +$("sReg").value, mitte = l - 2 * a, pr = 4 * a * (l - a) / (l * l);
+  $("sA").textContent = fmt(a); $("sTeile").textContent = `${fmt(a)} m + ${fmt(mitte)} m + ${fmt(a)} m`;
+  $("sPro").textContent = Math.round(pr * 100) + " %";
+  const zuLang = mitte > m || a > m;
+  $("sTeile").style.color = zuLang ? "#B45309" : "";
+  const x0 = 40, sc = 480 / l, yb = 60, y0 = 85, dep = 95, X = v => x0 + v * sc;
+  let s = ""; for (let i = 0; i <= 12; i++) { const x = X(i * l / 12); s += `<line x1="${x}" y1="${yb-30}" x2="${x}" y2="${yb-4}" stroke="#6B7280" stroke-width="1.4"/><polygon points="${x},${yb-2} ${x-4},${yb-9} ${x+4},${yb-9}" fill="#6B7280"/>`; }
+  s += `<rect x="${X(0)}" y="${yb}" width="${l*sc}" height="10" fill="#E5E7EB" stroke="#1F2937"/>`;
+  let pts = ""; for (let i = 0; i <= 60; i++) { const xx = l * i / 60; pts += `${X(xx)},${y0 + dep * 4 * (i/60) * (1 - i/60)} `; }
+  s += `<polygon points="${X(0)},${y0} ${pts}${X(l)},${y0}" fill="#DBEAFE" stroke="#1F4E79" stroke-width="2"/>`;
+  [a, l - a].forEach(x => { const d = 4 * x * (l - x) / (l * l); s += `<line x1="${X(x)}" y1="${yb-2}" x2="${X(x)}" y2="${y0 + dep*d}" stroke="${zuLang ? '#B45309' : '#2E7D32'}" stroke-width="3"/>`; });
+  s += `<text x="${X(a)+6}" y="${y0 + dep*pr - 4}" font-size="14" font-weight="bold" fill="${zuLang ? '#B45309' : '#2E7D32'}" font-family="Arial">${Math.round(pr*100)} %</text>`;
+  s += `<text x="${X(l/2)}" y="${y0+dep+22}" font-size="13" text-anchor="middle" fill="#1F4E79" font-weight="bold" font-family="Arial">Biegemoment: in der Mitte am größten</text>`;
+  s += `<polygon points="${X(0)},${yb+10} ${X(0)-9},${yb+22} ${X(0)+9},${yb+22}" fill="#fff" stroke="#1F2937" stroke-width="2"/><polygon points="${X(l)},${yb+10} ${X(l)-9},${yb+22} ${X(l)+9},${yb+22}" fill="#fff" stroke="#1F2937" stroke-width="2"/>`;
+  $("sSvg").innerHTML = s;
+}
+$("sReg").oninput = () => { $("sFb").textContent = ""; sZeichne(); };
+$("sPruef").onclick = () => {
+  const {l, m, best} = sA, a = +$("sReg").value, mitte = l - 2 * a;
+  let t, ok = false;
+  if (mitte > m) t = `Das Mittelteil ist ${fmt(mitte)} m lang. Erlaubt sind höchstens ${m} m. Mach die Randteile länger.`;
+  else if (a > best + 0.01) t = `Das geht, aber der Stoß liegt weiter in der Mitte als nötig. Dort ist das Moment größer. Mach die Randteile kürzer.`;
+  else { ok = true; t = `Richtig! Randteile ${fmt(a)} m, Mittelteil ${fmt(mitte)} m. Das Moment am Stoß ist ${Math.round(400 * a * (l - a) / (l * l))} %. Kürzer geht nicht, sonst wird das Mittelteil zu lang.`; }
+  $("sFb").textContent = t; $("sFb").className = "fb " + (ok ? "ok" : "falsch");
+};
+$("sNeu").onclick = sNeu; sNeu();
+
+// ---------- 5 Quiz ----------
+const Q = [
+  {f: "Warum nimmt man für Stützen meist ein HEA-Profil?", a: ["Es ist breit und knickt nicht so leicht aus.", "Es ist am leichtesten.", "Es ist hoch und schmal.", "Es lässt sich am besten schweißen."], r: 0,
+   e: "HEA ist breit. Breite Profile knicken nicht so leicht aus. Für Träger nimmt man IPE, weil es hoch ist."},
+  {f: "Ein Träger hat 8 m Stützweite. Der Stoß liegt 1 m vom Auflager. Wie viel Prozent vom größten Moment wirken am Stoß?", a: ["25 %", "44 %", "75 %", "100 %"], r: 1,
+   e: `${frac("4 · 1 · 7", "8²")} = ${frac("28", "64")} = 0,44, also 44 %.`},
+  {f: "Pfettenabstand 3 m, Flächenlast 1,2 kN/m². Wie groß ist q?", a: ["0,4 kN/m", "1,2 kN/m", "3,6 kN/m", "4,2 kN/m"], r: 2,
+   e: "q = Flächenlast · Pfettenabstand = 1,2 · 3 = 3,6 kN/m."},
+  {f: "Was zeigt die Trägertabelle T10?", a: ["das Gewicht des Trägers", "die zulässige Streckenlast q", "die Länge des Trägers", "den Preis des Trägers"], r: 1,
+   e: "T10 zeigt, wie viel Last q in kN/m ein Profil bei einer Stützweite tragen darf."},
+  {f: "Wozu dient der Freischnitt im Steg?", a: ["Er spart Gewicht.", "Die Nähte kreuzen sich nicht.", "Man kann Kabel durchziehen.", "Der Träger biegt sich weniger."], r: 1,
+   e: "Kreuzende Nähte sind schlecht. Durch den Freischnitt kann die Flanschnaht ohne Unterbrechung durchlaufen."},
+  {f: "Welche Naht nimmt man bei dicken Blechen am Stoß?", a: ["Kehlnaht", "V-Naht", "X-Naht", "Punktnaht"], r: 2,
+   e: "Bei dicken Blechen schweißt man von beiden Seiten: X-Naht."},
+  {f: "Was kommt beim Trägerstoß nach dem Ausrichten?", a: ["Sägen", "Heften", "Prüfen", "Anfasen"], r: 1,
+   e: "Reihenfolge: sägen, anfasen, ausrichten, heften, durchschweißen, prüfen."},
+  {f: "Der Obergurt eines Dachbinders wird bei Last von oben …", a: ["gezogen.", "gedrückt.", "gar nicht belastet.", "verdreht."], r: 1,
+   e: "Oben wird gestaucht, unten gedehnt. Der Obergurt bekommt Druck, der Untergurt Zug."},
+  {f: "Wie rechnest du die Neigung α eines Sparrens?", a: [`tan α = ${frac("senkrecht", "waagerecht")}`, `tan α = ${frac("waagerecht", "senkrecht")}`, "α = Höhe · Breite", "α = Höhe + Breite"], r: 0,
+   e: `tan α = ${frac("Höhe", "halbe Breite")}. Danach tan⁻¹ drücken.`}];
+let qListe = [], qI = -1, qFertig = false;
+function qWeiter() {
+  if (qI < 0 || qI >= qListe.length - 1) { qListe = Q.slice().sort(() => Math.random() - 0.5); qI = -1; }
+  qI++; qFertig = false; const q = qListe[qI];
+  $("qNr").textContent = `Frage ${qI + 1} von ${qListe.length}`; $("qFrage").innerHTML = q.f; $("qFb").textContent = ""; $("qErkl").hidden = true;
+  const ord = q.a.map((t, i) => ({t, i})).sort(() => Math.random() - 0.5);
+  $("qWahl").innerHTML = ""; ord.forEach(o => { const b = document.createElement("button"); b.innerHTML = o.t; b.onclick = () => {
+    const ok = o.i === q.r; b.className = ok ? "ok" : "falsch"; if (!qFertig) punkte("qPunkte", ok);
+    if (ok) { qFertig = true; $("qFb").textContent = "Richtig!"; $("qFb").className = "fb ok"; }
+    else { $("qFb").textContent = "Leider nicht. Lies die Erklärung."; $("qFb").className = "fb falsch"; }
+    $("qErkl").innerHTML = q.e; $("qErkl").hidden = false; }; $("qWahl").appendChild(b); });
+}
+$("qWeiter").onclick = qWeiter; qWeiter();
+</script>
+</body>
+</html>
