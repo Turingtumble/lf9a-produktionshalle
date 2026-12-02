@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pythagoras entdecken</title>
+<style>
+:root{--blue:#1F4E79;--ink:#1F2937;--grey:#595959;--lblue:#EEF4FA;--green:#1B5E20;--lgreen:#EAF4EA;--orange:#B45309;--lorange:#FDF1E3;--lgrey:#F2F2F2;--bg:#FFFFFF;--card:#FFFFFF;--line:#D1D5DB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5}
+header{background:var(--blue);color:#fff;padding:12px 16px}
+header h1{font-size:1.25em;margin:0}
+header p{margin:2px 0 0;font-size:.85em;opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.modus{display:flex;gap:6px;margin:10px 0}
+.modus button,.nav button,.btn{font:inherit;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
+.modus button[aria-pressed=true],.nav button[aria-current=true]{background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.nav button{font-size:.9em;padding:6px 10px}
+.btn.primary{background:var(--blue);color:#fff}
+section{display:none}
+section.aktiv{display:block}
+.card{background:var(--lblue);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.card h2{font-size:1.1em;color:var(--blue);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vor{font:inherit;font-size:.8em;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:16px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.aufg{background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0}
+label{display:block;margin:8px 0 2px;font-weight:bold}
+input[type=text]{font:inherit;width:9em;padding:8px;border:2px solid var(--line);border-radius:6px}
+input.ok{border-color:#2E7D32;background:#F1F8F1}
+input.falsch{border-color:var(--orange);background:#FFF7ED}
+.fb{min-height:1.4em;margin:4px 0;font-weight:bold}
+.fb.ok{color:var(--green)} .fb.falsch{color:var(--orange)}
+details{background:var(--lorange);border-radius:8px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;color:var(--orange);font-weight:bold}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.wahl button{font:inherit;min-height:44px;min-width:56px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.wahl button.ok{border-color:#2E7D32;background:var(--lgreen)}
+.wahl button.falsch{border-color:var(--orange);background:var(--lorange)}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+table.t10{border-collapse:collapse;font-size:.85em;width:100%;background:#fff}
+table.t10 th{background:var(--blue);color:#fff;padding:4px}
+table.t10 td{border:1px solid var(--line);padding:4px;text-align:center}
+table.t10 td.spalte{background:#FFF3E0}
+table.t10 td.wahlbar{cursor:pointer}
+table.t10 td.ok{background:var(--lgreen);font-weight:bold}
+table.t10 td.falsch{background:var(--lorange)}
+.tabwrap{overflow-x:auto}
+input[type=range]{width:100%;height:36px}
+.gross{font-size:1.3em;font-weight:bold;color:var(--blue)}
+.punkte{background:var(--lgreen);color:var(--green);border-radius:8px;padding:6px 10px;display:inline-block;margin-top:6px}
+footer{font-size:.8em;color:var(--grey);margin-top:24px}
+/* Leicht lesen */
+body.b{font-size:21px;line-height:1.75;letter-spacing:.02em}
+body.b .wrap{max-width:640px}
+body.b .nur-std{display:none}
+body.b .vor{font-size:.9em;padding:6px 14px}
+body:not(.b) .nur-b{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]){--bg:#111827;--ink:#E5E7EB;--lblue:#1E293B;--card:#1F2937;--lgrey:#374151;--line:#4B5563;--grey:#9CA3AF}
+  :root:not([data-theme=light]) .aufg,:root:not([data-theme=light]) .wahl button,:root:not([data-theme=light]) .modus button,:root:not([data-theme=light]) .nav button,:root:not([data-theme=light]) .btn,:root:not([data-theme=light]) input[type=text],:root:not([data-theme=light]) table.t10,:root:not([data-theme=light]) .vor{background:#1F2937;color:var(--ink)}
+  :root:not([data-theme=light]) svg.zeichnung{background:#fff;border-radius:8px}
+}
+.stempel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.stempel .st{border:2px dashed var(--line);border-radius:16px;padding:3px 10px;font-size:.85em;color:var(--grey)}
+.stempel .st.ja{border:2px solid #2E7D32;background:var(--lgreen);color:var(--green);font-weight:bold}
+.teil{cursor:grab}.teil.fertig{cursor:default}.teil.fertig polygon{stroke:#2E7D32;stroke-width:1.2}
+.rechner{background:#263238;border-radius:12px;padding:10px;max-width:420px;margin:8px auto}
+.anzeige{background:#DCEDC8;color:#1B1B1B;font-family:"Courier New",monospace;font-size:1.15em;border-radius:6px;padding:8px 10px;min-height:1.6em;text-align:right;overflow-wrap:anywhere}
+.tasten{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.taste{font:inherit;font-weight:bold;min-height:48px;border-radius:8px;border:none;background:#ECEFF1;color:#1F2937;cursor:pointer}
+.taste.zahl{background:#DCE6F1;color:#1F4E79}.taste.gleich{background:#C8E6C9;color:#1B5E20}
+.schloss{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.schloss input{width:2.4em;height:2.6em;text-align:center;font-size:1.4em;font-weight:bold;border:3px solid #283593;border-radius:8px}
+.schloss input.ok{border-color:#2E7D32;background:#F1F8F1}
+#fAufg input,#rSoll{width:8em}
+</style>
+</head>
+<body>
+<header>
+  <h1>Technische Mathematik zum Entdecken · Pythagoras</h1>
+  <p>Band 1: Der Winkel-Trick · Metallbau Sauerland GmbH</p>
+</header>
+<div class="wrap">
+  <div class="modus" role="group" aria-label="Darstellung">
+    <button id="mStd" aria-pressed="true">Standard</button>
+    <button id="mB" aria-pressed="false">Leicht lesen</button>
+  </div>
+  <p class="nur-b">Tipp: Drück auf <b>🔊 Vorlesen</b>. Dann hörst du die Aufgabe.</p>
+  <div class="stempel" id="stempel" aria-label="Deine Stempel"></div>
+  <nav class="nav" aria-label="Übungen">
+    <button data-s="s1" aria-current="true">1 Quadrate</button>
+    <button data-s="s2">2 Puzzle</button>
+    <button data-s="s3">3 Rezept</button>
+    <button data-s="s4">4 Rahmen</button>
+    <button data-s="s5">5 Fachwerk</button>
+    <button data-s="s6">6 Escape</button>
+  </nav>
+
+  <!-- 1 Quadrate-Schieber -->
+  <section id="s1" class="aktiv">
+    <div class="card">
+      <h2><span>1 Der Quadrate-Schieber</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese">
+        <p>Schieb die Regler. Die zwei geraden Seiten werden länger oder kürzer. An jeder Seite hängt ein Quadrat.</p>
+        <p>Schau auf die Zahlen: Die zwei kleinen Quadrate haben zusammen immer genau so viele Kästchen wie das große.</p>
+      </div>
+      <svg class="zeichnung" id="qSvg" viewBox="0 0 520 420" role="img" aria-label="Rechtwinkliges Dreieck mit Quadraten an allen Seiten"></svg>
+      <label for="qa">Seite a: <span id="qaV"></span> Kästchen</label>
+      <input type="range" id="qa" min="1" max="12" value="2">
+      <label for="qb">Seite b: <span id="qbV"></span> Kästchen</label>
+      <input type="range" id="qb" min="1" max="12" value="5">
+      <div class="aufg" id="qRech" aria-live="polite"></div>
+      <div class="aufg">
+        <p><b>Entdecker-Auftrag:</b> Finde zwei Einstellungen, bei denen die schräge Seite eine <b>ganze Zahl</b> ist.</p>
+        <div class="fb" id="qFb" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 Puzzle -->
+  <section id="s2">
+    <div class="card">
+      <h2><span>2 Das Quadrate-Puzzle</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese">
+        <p>Zieh die fünf bunten Teile in das große lila Quadrat. Die Teile 1 bis 4 kommen vom mittleren Quadrat. Das grüne Teil ist das kleine Quadrat.</p>
+        <p class="nur-b">Tipp: Jedes der Teile 1 bis 4 hat eine Ecke mit 90 Grad. Diese Ecke gehört in eine Ecke vom großen Quadrat.</p>
+      </div>
+      <svg class="zeichnung" id="pSvg" viewBox="-60 -5 220 225" role="img" aria-label="Puzzle: Teile in das große Quadrat ziehen" style="touch-action:none"></svg>
+      <div class="fb" id="pFb" aria-live="polite"></div>
+      <button class="btn" id="pReset">Von vorn</button>
+      <details class="auto"><summary>Hilfe</summary><p>Du musst die Teile nur verschieben, nicht drehen. Das kleine Quadrat liegt am Ende in der Mitte.</p></details>
+    </div>
+  </section>
+
+  <!-- 3 Rezept -->
+  <section id="s3">
+    <div class="card">
+      <h2><span>3 Der Taschenrechner-Trainer</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="tText"></p></div>
+      <svg class="zeichnung" id="tSvg" viewBox="0 0 360 200" role="img" aria-label="Rechtwinkliges Dreieck"></svg>
+      <div class="rechner">
+        <div class="anzeige" id="tAnz" aria-live="polite">&nbsp;</div>
+        <div class="tasten" id="tTasten"></div>
+      </div>
+      <div class="fb" id="tFb" aria-live="polite"></div>
+      <details class="auto"><summary>Hilfe</summary>
+        <p><b>Rezept A</b> (schräge Seite gesucht): √ ( gerade x² + gerade x² ) =</p>
+        <p><b>Rezept B</b> (gerade Seite gesucht): √ ( schräg x² − gerade x² ) =</p>
+      </details>
+      <button class="btn" id="tNeu">Neue Aufgabe</button>
+      <div class="punkte" id="tPunkte">Richtig: 0</div>
+    </div>
+  </section>
+
+  <!-- 4 Rahmen -->
+  <section id="s4">
+    <div class="card">
+      <h2><span>4 Ist der Rahmen winklig?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="rText"></p></div>
+      <svg class="zeichnung" id="rSvg" viewBox="0 0 400 260" role="img" aria-label="Rahmen mit zwei Diagonalen"></svg>
+      <div class="aufg">
+        <label for="rSoll">a) Soll-Diagonale in mm</label>
+        <input type="text" id="rSoll" inputmode="decimal" autocomplete="off">
+        <button class="btn" id="rPruef">Prüfen</button>
+        <div class="fb" id="rFb1" aria-live="polite"></div>
+      </div>
+      <div class="aufg" id="rTeil2" hidden>
+        <p><b>b) Erlaubt sind höchstens 2 mm Unterschied. Ist der Rahmen winklig?</b></p>
+        <div class="wahl"><button id="rJa">winklig</button><button id="rNein">nicht winklig</button></div>
+        <div class="fb" id="rFb2" aria-live="polite"></div>
+      </div>
+      <details class="auto"><summary>Hilfe</summary><p>Die Diagonale ist die schräge Seite. Rezept A: Breite hoch 2 plus Höhe hoch 2, dann Wurzel. Dann die zwei gemessenen Diagonalen vergleichen.</p></details>
+      <button class="btn" id="rNeu">Neuer Rahmen</button>
+      <div class="punkte" id="rPunkte">Richtig: 0</div>
+    </div>
+  </section>
+
+  <!-- 5 Fachwerk -->
+  <section id="s5">
+    <div class="card">
+      <h2><span>5 Der Fachwerk-Baukasten</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="fText"></p></div>
+      <div class="wahl" id="fWahl" role="group" aria-label="Binder wählen"></div>
+      <svg class="zeichnung" id="fSvg" viewBox="0 0 560 230" role="img" aria-label="Fachwerkbinder mit 4 Feldern"></svg>
+      <div id="fAufg"></div>
+    </div>
+  </section>
+
+  <!-- 6 Escape -->
+  <section id="s6">
+    <div class="card">
+      <h2><span>6 Escape-Rätsel: Das Tor zur Halle</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese">
+        <p>Frau Yıldız hat das Rolltor der Halle mit einem Zahlenschloss gesichert. Löse die vier Rätsel. Jedes gibt eine Ziffer.</p>
+      </div>
+      <div class="aufg"><p><b>Rätsel 1:</b> An einem rechtwinkligen Dreieck hängen zwei Quadrate mit 36 und 64 Kästchen. Wie lang ist die Seite des großen Quadrats? Die <b>Zehnerstelle</b> ist Ziffer 1.</p>
+        <details><summary>Hilfe</summary><p>36 + 64 = ? Dann Wurzel ziehen.</p></details></div>
+      <div class="aufg"><p><b>Rätsel 2:</b> Drei Platten aus demselben Blech. Die große wiegt 100 g, die mittlere 64 g. Wie viel Gramm wiegt die kleine? Die <b>Einerstelle</b> ist Ziffer 2.</p>
+        <details><summary>Hilfe</summary><p>klein + mittel = groß. Also rechnest du minus.</p></details></div>
+      <div class="aufg"><p><b>Rätsel 3:</b> Eine Strebe reicht 2 400 mm waagerecht und 700 mm senkrecht. Wie lang ist sie in mm? Die <b>Tausenderstelle</b> ist Ziffer 3.</p>
+        <details><summary>Hilfe</summary><p>Rezept A: 2 400 hoch 2 plus 700 hoch 2, dann Wurzel.</p></details></div>
+      <div class="aufg"><p><b>Rätsel 4:</b> Erlaubt sind höchstens 2 mm Unterschied. Tor 3: 600 × 800 mm, Diagonalen 1 000 und 1 000 mm. Tor 5: 900 × 1 200 mm, Diagonalen 1 504 und 1 496 mm. Tor 8: 1 000 × 2 400 mm, Diagonalen 2 600 und 2 610 mm. Nur ein Tor ist winklig. Seine <b>Nummer</b> ist Ziffer 4.</p>
+        <details><summary>Hilfe</summary><p>Vergleiche bei jedem Tor die zwei Diagonalen.</p></details></div>
+      <div class="schloss" role="group" aria-label="Zahlenschloss">
+        <input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 1"><input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 2"><input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 3"><input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 4">
+      </div>
+      <button class="btn primary" id="eOeffnen">Schloss öffnen</button>
+      <div class="fb" id="eFb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <p><a href="index.html">← Zur Startseite</a></p>
+  <footer>Es werden keine Daten gesendet. Die Seite speichert nur deine Einstellung „Standard / Leicht lesen“ und deine Stempel in deinem Browser. Herr Schobert · Technische Mathematik zum Entdecken, Band 1 · v1.0</footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = n => { const r = Math.round(n * 10) / 10; let [g, d] = String(Math.abs(r)).split("."); g = g.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0"); return (r < 0 ? "−" : "") + g + (d ? "," + d : ""); };
+const zahl = s => parseFloat(String(s).replace(/\s/g, "").replace(",", "."));
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+const pts = a => a.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ");
+
+// ---------- Modus ----------
+function setModus(b) {
+  document.body.classList.toggle("b", b);
+  $("mB").setAttribute("aria-pressed", b); $("mStd").setAttribute("aria-pressed", !b);
+  try { localStorage.setItem("lf9a-modus", b ? "b" : "std"); } catch (e) {}
+  document.querySelectorAll("details.auto").forEach(d => d.open = b);
+}
+$("mStd").onclick = () => setModus(false);
+$("mB").onclick = () => setModus(true);
+(function () {
+  const u = new URLSearchParams(location.search).get("fassung");
+  let m = null; try { m = localStorage.getItem("lf9a-modus"); } catch (e) {}
+  setModus(u ? u.toLowerCase() === "b" : m === "b");
+})();
+
+// ---------- Navigation ----------
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".nav button").forEach(x => x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current", "true");
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("aktiv", s.id === b.dataset.s));
+  if (window.speechSynthesis) speechSynthesis.cancel();
+});
+
+// ---------- Vorlesen ----------
+function sprechText(node) {
+  const c = node.cloneNode(true);
+  c.querySelectorAll(".frac").forEach(f => f.replaceWith(" " + f.dataset.say + " "));
+  c.querySelectorAll("button").forEach(b => b.remove());
+  return c.textContent.replace(/√/g, " Wurzel aus ").replace(/·/g, " mal ").replace(/×/g, " mal ").replace(/²/g, " hoch 2 ").replace(/−/g, " minus ").replace(/\s+/g, " ").trim();
+}
+document.querySelectorAll(".vor").forEach(b => {
+  if (!("speechSynthesis" in window)) { b.hidden = true; return; }
+  b.onclick = () => {
+    const card = b.closest(".card"); speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(sprechText(card.querySelector(".lese")));
+    u.lang = "de-DE"; u.rate = document.body.classList.contains("b") ? 0.85 : 1;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de")); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+});
+
+// ---------- Stempel ----------
+const STN = { s1: "Quadrate", s2: "Puzzle", s3: "Rezept", s4: "Rahmen", s5: "Fachwerk", s6: "Escape" };
+let stempel = {};
+try { stempel = JSON.parse(localStorage.getItem("tm-entdecken-1") || "{}"); } catch (e) { stempel = {}; }
+function zeigStempel() {
+  const box = $("stempel"); box.innerHTML = "";
+  for (const k in STN) {
+    const d = document.createElement("span"); d.className = "st" + (stempel[k] ? " ja" : "");
+    d.textContent = (stempel[k] ? "✓ " : "") + STN[k]; box.appendChild(d);
+  }
+}
+function gibStempel(k) {
+  if (stempel[k]) return; stempel[k] = 1;
+  try { localStorage.setItem("tm-entdecken-1", JSON.stringify(stempel)); } catch (e) {}
+  zeigStempel();
+}
+zeigStempel();
+
+// ---------- 1 Quadrate-Schieber ----------
+const gefunden = new Set();
+function quadrate() {
+  const a = +$("qa").value, b = +$("qb").value, c = Math.hypot(a, b);
+  $("qaV").textContent = a; $("qbV").textContent = b;
+  const svg = $("qSvg"); svg.innerHTML = "";
+  const W = 500, H = 400, u = Math.min(W / (a + 2 * b), H / (2 * a + b));
+  const ox = 10 + b * u, oy = 10 + (a + b) * u; // rechter Winkel
+  const P = (x, y) => [ox + x * u, oy - y * u];
+  const sqs = [
+    { c: [[0, 0], [a, 0], [a, -a], [0, -a]], f: "#B2DFDB", s: "#00796B", n: a, lab: a * a },
+    { c: [[0, 0], [0, b], [-b, b], [-b, 0]], f: "#FFE0B2", s: "#E65100", n: b, lab: b * b },
+    { c: [[a, 0], [0, b], [b, a + b], [a + b, a]], f: "#E1BEE7", s: "#6A1B9A", n: c, lab: a * a + b * b },
+  ];
+  sqs.forEach(q => {
+    el("polygon", { points: pts(q.c.map(p => P(...p))), fill: q.f, stroke: q.s, "stroke-width": 2 }, svg);
+    const [p0, p1, p2, p3] = q.c;
+    for (let k = 1; k < q.n; k++) {
+      const t = k / q.n;
+      const l1 = [p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t], l2 = [p3[0] + (p2[0] - p3[0]) * t, p3[1] + (p2[1] - p3[1]) * t];
+      const m1 = [p0[0] + (p3[0] - p0[0]) * t, p0[1] + (p3[1] - p0[1]) * t], m2 = [p1[0] + (p2[0] - p1[0]) * t, p1[1] + (p2[1] - p1[1]) * t];
+      if (q.n === c && !Number.isInteger(c)) continue;
+      el("line", { x1: P(...l1)[0], y1: P(...l1)[1], x2: P(...l2)[0], y2: P(...l2)[1], stroke: q.s, "stroke-width": .7, opacity: .6 }, svg);
+      el("line", { x1: P(...m1)[0], y1: P(...m1)[1], x2: P(...m2)[0], y2: P(...m2)[1], stroke: q.s, "stroke-width": .7, opacity: .6 }, svg);
+    }
+    const m = q.c.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0]);
+    const t = el("text", { x: P(...m)[0], y: P(...m)[1] + 7, "text-anchor": "middle", "font-size": 22, "font-weight": "bold", fill: q.s }, svg, q.lab);
+  });
+  el("polygon", { points: pts([P(0, 0), P(a, 0), P(0, b)]), fill: "#FFF59D", stroke: "#1F2937", "stroke-width": 2.5 }, svg);
+  const s = Math.min(14, u * .4); el("polyline", { points: pts([P(s / u, 0), P(s / u, s / u), P(0, s / u)]), fill: "none", stroke: "#1F2937", "stroke-width": 1.5 }, svg);
+  const ganz = Number.isInteger(c);
+  $("qRech").innerHTML = `a² = ${a} · ${a} = <b>${a * a}</b><br>b² = ${b} · ${b} = <b>${b * b}</b><br>a² + b² = ${a * a} + ${b * b} = <b>${a * a + b * b}</b> = c²<br>schräge Seite c = √${a * a + b * b} ${ganz ? "= <b>" + c + "</b>" : "≈ <b>" + fmt(c) + "</b>"}`;
+  if (ganz) {
+    const key = [a, b].sort((x, y) => x - y).join("-");
+    gefunden.add(key);
+    $("qFb").className = "fb ok";
+    $("qFb").textContent = `Treffer: ${key}-${c}! Gefunden: ${[...gefunden].map(k => k + "-" + Math.hypot(...k.split("-").map(Number))).join(", ")}`;
+    if (gefunden.size >= 2) gibStempel("s1");
+  } else { $("qFb").className = "fb"; $("qFb").textContent = gefunden.size ? "Gefunden: " + [...gefunden].map(k => k + "-" + Math.hypot(...k.split("-").map(Number))).join(", ") : ""; }
+}
+$("qa").oninput = quadrate; $("qb").oninput = quadrate; quadrate();
+
+// ---------- 2 Puzzle ----------
+const FY = y => 215 - y;
+const BC = [8, 156];
+const TEILE = [
+  { p: [[8, 56], [50, 0], [0, 0], [0, 50]], z: [0, 0], f: "#FFE0B2", n: "1" },
+  { p: [[56, -8], [0, -50], [0, 0], [50, 0]], z: [0, 100], f: "#FFCC80", n: "2" },
+  { p: [[-56, 8], [0, 50], [0, 0], [-50, 0]], z: [100, 0], f: "#FFF3E0", n: "3" },
+  { p: [[-8, -56], [-50, 0], [0, 0], [0, -50]], z: [100, 100], f: "#FFB74D", n: "4" },
+];
+const KLEIN = { p: [[64, 148], [100, 100], [148, 136], [112, 184]], d: [-56, -92] };
+let puzzleTeile = [];
+function puzzle() {
+  const svg = $("pSvg"); svg.innerHTML = ""; $("pFb").textContent = ""; $("pFb").className = "fb";
+  el("rect", { x: 0, y: FY(100), width: 100, height: 100, fill: "#F3E5F5", stroke: "#6A1B9A", "stroke-width": 1.2, "stroke-dasharray": "3 2" }, svg);
+  el("polygon", { points: pts([[0, 100], [100, 100], [64, 148]].map(p => [p[0], FY(p[1])])), fill: "#FFF59D", stroke: "#1F2937", "stroke-width": 1.2 }, svg);
+  el("polygon", { points: pts([[64, 148], [16, 212], [-48, 164], [0, 100]].map(p => [p[0], FY(p[1])])), fill: "none", stroke: "#E65100", "stroke-width": .8, "stroke-dasharray": "2 2" }, svg);
+  el("polygon", { points: pts(KLEIN.p.map(p => [p[0], FY(p[1])])), fill: "none", stroke: "#00796B", "stroke-width": .8, "stroke-dasharray": "2 2" }, svg);
+  puzzleTeile = [];
+  const add = (poly, ziel, fill, nr) => {
+    const g = el("g", { class: "teil", tabindex: 0 }, svg);
+    el("polygon", { points: pts(poly.map(p => [p[0], FY(p[1])])), fill, stroke: "#1F2937", "stroke-width": .8 }, g);
+    const m = poly.reduce((s, p) => [s[0] + p[0] / poly.length, s[1] + p[1] / poly.length], [0, 0]);
+    el("text", { x: m[0], y: FY(m[1]) + 3.5, "text-anchor": "middle", "font-size": 10, "font-weight": "bold", fill: "#1F2937", "pointer-events": "none" }, g, nr);
+    const t = { g, dx: 0, dy: 0, zx: ziel[0], zy: -ziel[1], fertig: false };
+    puzzleTeile.push(t); ziehbar(t, svg);
+  };
+  TEILE.forEach(t => add(t.p.map(p => [p[0] + BC[0], p[1] + BC[1]]), [t.z[0] - BC[0], t.z[1] - BC[1]], t.f, t.n));
+  add(KLEIN.p, KLEIN.d, "#B2DFDB", "");
+}
+function ziehbar(t, svg) {
+  let start = null;
+  const pt = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  t.g.addEventListener("pointerdown", e => { if (t.fertig) return; e.preventDefault(); svg.appendChild(t.g); t.g.setPointerCapture(e.pointerId); const p = pt(e); start = { x: p.x - t.dx, y: p.y - t.dy }; });
+  t.g.addEventListener("pointermove", e => { if (!start) return; const p = pt(e); t.dx = p.x - start.x; t.dy = p.y - start.y; t.g.setAttribute("transform", `translate(${t.dx} ${t.dy})`); });
+  const los = () => {
+    if (!start) return; start = null;
+    if (Math.hypot(t.dx - t.zx, t.dy - t.zy) < 8) {
+      t.dx = t.zx; t.dy = t.zy; t.fertig = true; t.g.setAttribute("transform", `translate(${t.dx} ${t.dy})`); t.g.classList.add("fertig");
+      const n = puzzleTeile.filter(x => x.fertig).length;
+      $("pFb").className = "fb ok";
+      $("pFb").textContent = n === 5 ? "Geschafft! Kleines und mittleres Quadrat füllen das große genau. Das ist Pythagoras." : `Passt! ${n} von 5 Teilen liegen richtig.`;
+      if (n === 5) gibStempel("s2");
+    }
+  };
+  t.g.addEventListener("pointerup", los); t.g.addEventListener("pointercancel", los);
+}
+$("pReset").onclick = puzzle; puzzle();
+
+// ---------- 3 Taschenrechner-Trainer ----------
+const TRIO = [[300, 400, 500], [600, 800, 1000], [500, 1200, 1300], [800, 1500, 1700], [700, 2400, 2500], [900, 1200, 1500], [1200, 1600, 2000], [2000, 2100, 2900], [1000, 2400, 2600], [450, 600, 750], [1500, 2000, 2500]];
+let T = null, tok = [], tRichtig = 0;
+function tAufgabe() {
+  const [a, b, c] = rnd(TRIO); const typA = Math.random() < .55;
+  T = typA ? { typ: "A", w: [a, b], soll: c, txt: `Ein Rahmen ist ${fmt(a)} mm breit und ${fmt(b)} mm hoch. Berechne die Diagonale (schräge Seite). Tippe die Tasten in der richtigen Reihenfolge.` }
+           : { typ: "B", w: [c, a], soll: b, gerade: a, schraeg: c, txt: `Eine Strebe ist ${fmt(c)} mm lang (schräg). Sie reicht ${fmt(a)} mm waagerecht. Wie hoch geht sie? Tippe die Tasten in der richtigen Reihenfolge.` };
+  $("tText").textContent = T.txt; tok = []; anz(); $("tFb").textContent = ""; $("tFb").className = "fb";
+  const svg = $("tSvg"); svg.innerHTML = "";
+  el("polygon", { points: "40,170 300,170 40,30", fill: "#FFF59D", stroke: "#1F2937", "stroke-width": 2 }, svg);
+  el("line", { x1: 300, y1: 170, x2: 40, y2: 30, stroke: "#FBC02D", "stroke-width": 9, opacity: .55 }, svg);
+  el("polyline", { points: "52,170 52,158 40,158", fill: "none", stroke: "#1F2937", "stroke-width": 1.5 }, svg);
+  const lab = T.typ === "A" ? [fmt(a) + " mm", fmt(b) + " mm", "?"] : [fmt(a) + " mm", "?", fmt(c) + " mm"];
+  el("text", { x: 170, y: 192, "text-anchor": "middle", "font-size": 16 }, svg, lab[0]);
+  el("text", { x: 30, y: 105, "text-anchor": "end", "font-size": 16 }, svg, lab[1]);
+  el("text", { x: 185, y: 90, "font-size": 18, "font-weight": "bold", fill: "#B45309" }, svg, lab[2]);
+  const k = $("tTasten"); k.innerHTML = "";
+  const tasten = ["√", fmt(T.w[0]), fmt(T.w[1]), "x²", "+", "−", "=", "C"];
+  tasten.forEach((t, i) => { const bt = document.createElement("button"); bt.textContent = t; bt.className = "taste" + (i === 1 || i === 2 ? " zahl" : (t === "=" ? " gleich" : "")); bt.onclick = () => taste(i, t); k.appendChild(bt); });
+}
+function anz() { $("tAnz").textContent = tok.length ? tok.map(t => t.v === "√" ? "√(" : t.v === "x²" ? "²" : (t.v === "+" || t.v === "−") ? " " + t.v + " " : fmt(t.n)).join("") + (tok[0] && tok[0].v === "√" ? ")" : "") : " "; }
+function taste(i, t) {
+  if (t === "C") { tok = []; anz(); $("tFb").textContent = ""; return; }
+  if (t !== "=") { tok.push({ v: t, n: i === 1 || i === 2 ? T.w[i - 1] : null }); anz(); return; }
+  // auswerten
+  let i0 = 0, wurzel = false; if (tok[0] && tok[0].v === "√") { wurzel = true; i0 = 1; }
+  const r = tok.slice(i0); let terms = [], op = null, ok = true;
+  for (let j = 0; j < r.length; j++) {
+    const x = r[j];
+    if (x.n !== null) { terms.push({ n: x.n, q: false }); }
+    else if (x.v === "x²" && terms.length) { terms[terms.length - 1].q = true; }
+    else if ((x.v === "+" || x.v === "−") && !op && terms.length === 1) { op = x.v; }
+    else { ok = false; }
+  }
+  if (!ok || terms.length !== 2 || !op) { meld(false, "Die Reihenfolge stimmt nicht. Tipp: √, Zahl, x², plus oder minus, Zahl, x², =."); return; }
+  const v1 = terms[0].q ? terms[0].n ** 2 : terms[0].n, v2 = terms[1].q ? terms[1].n ** 2 : terms[1].n;
+  let wert = op === "+" ? v1 + v2 : v1 - v2;
+  if (wurzel && wert < 0) { $("tAnz").textContent = "Math ERROR"; meld(false, "Unter der Wurzel steht etwas Negatives. Bei Rezept B steht die schräge Seite vorne."); return; }
+  if (wurzel) wert = Math.sqrt(wert);
+  $("tAnz").textContent = $("tAnz").textContent + " = " + fmt(wert);
+  if (Math.abs(wert - T.soll) < .01) { tRichtig++; $("tPunkte").textContent = "Richtig: " + tRichtig; meld(true, `Richtig! ${fmt(T.soll)} mm.` + (tRichtig >= 3 ? " Stempel verdient." : "")); if (tRichtig >= 3) gibStempel("s3"); return; }
+  if (!terms[0].q || !terms[1].q) { meld(false, "Hoch 2 fehlt. Drück nach jeder Zahl x²."); return; }
+  if (!wurzel) { meld(false, "Das ist eine Riesenzahl: Die Wurzel fehlt. Fang mit √ an."); return; }
+  if (T.typ === "A" && op === "−") { meld(false, "Die schräge Seite ist gesucht. Dann rechnest du plus (Rezept A)."); return; }
+  if (T.typ === "B" && op === "+") { meld(false, "Eine gerade Seite ist gesucht. Dann rechnest du minus (Rezept B). Sie ist kürzer als die schräge Seite."); return; }
+  meld(false, "Noch nicht. Prüfe, welche Zahl vorne steht.");
+}
+function meld(ok, t) { $("tFb").className = "fb " + (ok ? "ok" : "falsch"); $("tFb").textContent = t; }
+$("tNeu").onclick = tAufgabe; tAufgabe();
+
+// ---------- 4 Rahmen ----------
+const RAHMEN = [[1200, 900], [800, 600], [1600, 1200], [2400, 1000], [2400, 700], [2000, 1500], [1500, 800], [2100, 2000], [1200, 500], [900, 1200]];
+let R = null, rPunkte = 0;
+function rahmen() {
+  const [w, h] = rnd(RAHMEN), c = Math.hypot(w, h), winklig = Math.random() < .5;
+  let d1, d2;
+  if (winklig) { d1 = c + rnd([-1, 0, 1]); d2 = c + rnd([-1, 0, 0, 1]); if (Math.abs(d1 - d2) > 2) d2 = d1; }
+  else { const del = 3 + Math.floor(Math.random() * 6); d1 = c + del; d2 = c - del; }
+  R = { w, h, c, d1, d2, winklig, schief: winklig ? 0 : (d1 - d2) };
+  $("rText").textContent = `Timo hat einen Rahmen gebaut: ${fmt(w)} mm breit, ${fmt(h)} mm hoch. Er misst die Diagonalen: Diagonale 1 = ${fmt(d1)} mm, Diagonale 2 = ${fmt(d2)} mm.`;
+  $("rSoll").value = ""; $("rSoll").className = ""; $("rFb1").textContent = ""; $("rFb2").textContent = ""; $("rTeil2").hidden = true;
+  document.querySelectorAll("#rTeil2 .wahl button").forEach(b => b.className = "");
+  const svg = $("rSvg"); svg.innerHTML = "";
+  const s = Math.min(330 / w, 200 / h), sk = R.schief * 2.5, x0 = 35, y0 = 230;
+  const P = [[x0, y0], [x0 + w * s, y0], [x0 + w * s + sk, y0 - h * s], [x0 + sk, y0 - h * s]];
+  el("polygon", { points: pts(P), fill: "none", stroke: "#1F4E79", "stroke-width": 9, "stroke-linejoin": "miter" }, svg);
+  el("line", { x1: P[0][0], y1: P[0][1], x2: P[2][0], y2: P[2][1], stroke: "#2E7D32", "stroke-width": 2.5, "stroke-dasharray": "6 4" }, svg);
+  el("line", { x1: P[1][0], y1: P[1][1], x2: P[3][0], y2: P[3][1], stroke: "#E65100", "stroke-width": 2.5, "stroke-dasharray": "6 4" }, svg);
+  el("text", { x: x0 + w * s / 2, y: y0 + 22, "text-anchor": "middle", "font-size": 15 }, svg, fmt(w) + " mm");
+  el("text", { x: x0 - 8, y: y0 - h * s / 2, "text-anchor": "end", "font-size": 15 }, svg, fmt(h));
+}
+$("rPruef").onclick = () => {
+  const v = zahl($("rSoll").value);
+  if (Math.abs(v - R.c) <= 1) { $("rSoll").className = "ok"; $("rFb1").className = "fb ok"; $("rFb1").textContent = `Richtig: √(${fmt(R.w)}² + ${fmt(R.h)}²) = ${fmt(R.c)} mm.`; $("rTeil2").hidden = false; }
+  else { $("rSoll").className = "falsch"; $("rFb1").className = "fb falsch"; $("rFb1").textContent = isNaN(v) ? "Gib eine Zahl ein." : (v > R.w + R.h ? "Zu groß. Hast du die Wurzel gezogen?" : "Noch nicht. Rezept A: Breite hoch 2 plus Höhe hoch 2, dann Wurzel."); }
+};
+function rEntscheid(ja) {
+  const ok = ja === R.winklig, diff = Math.abs(R.d1 - R.d2);
+  $("rFb2").className = "fb " + (ok ? "ok" : "falsch");
+  $("rFb2").textContent = (ok ? "Richtig. " : "Schau noch mal. ") + `Unterschied: ${fmt(diff)} mm. ` + (R.winklig ? "Höchstens 2 mm: winklig." : "Mehr als 2 mm: nicht winklig. Der Rahmen muss nachgerichtet werden.");
+  $(ja ? "rJa" : "rNein").className = ok ? "ok" : "falsch";
+  if (ok) { rPunkte++; $("rPunkte").textContent = "Richtig: " + rPunkte; if (rPunkte >= 3) gibStempel("s4"); }
+}
+$("rJa").onclick = () => rEntscheid(true); $("rNein").onclick = () => rEntscheid(false);
+$("rNeu").onclick = rahmen; rahmen();
+
+// ---------- 5 Fachwerk ----------
+const BINDER = [{ t: "2,4 m · 500 mm", B: 2400, H: 500 }, { t: "4,8 m · 700 mm", B: 4800, H: 700 }, { t: "6,0 m · 800 mm", B: 6000, H: 800 }, { t: "Zufall", B: 0, H: 0 }];
+let F = null, fGeloest = new Set();
+function binderWahl() {
+  const w = $("fWahl"); w.innerHTML = "";
+  BINDER.forEach((b, i) => { const bt = document.createElement("button"); bt.textContent = b.t; bt.onclick = () => { w.querySelectorAll("button").forEach(x => x.className = ""); bt.className = "ok"; fachwerk(b); }; w.appendChild(bt); if (i === 0) bt.className = "ok"; });
+}
+function fachwerk(b) {
+  let B = b.B, H = b.H;
+  if (!B) { B = rnd([3000, 3600, 4200, 5400, 7200]); H = 400 + 50 * Math.floor(Math.random() * 17); }
+  const half = B / 2, fw = B / 4, P = H / 2;
+  F = { B, H, werte: [
+    { k: "half", n: "halbe Breite", v: half, h: `Der First liegt in der Mitte: <span class="frac" data-say="${fmt(B)} durch 2"><span>${fmt(B)}</span><span>2</span></span>` },
+    { k: "fw", n: "Feldbreite", v: fw, h: `4 Felder: <span class="frac" data-say="${fmt(B)} durch 4"><span>${fmt(B)}</span><span>4</span></span>` },
+    { k: "S", n: "Sparren S", v: Math.hypot(half, H), h: "Dreieck aus halber Breite (waagerecht), Firsthöhe (senkrecht) und Sparren (schräg). Rezept A." },
+    { k: "M", n: "Mittelpfosten M", v: H, h: "Er steht am First. So hoch wie der First." },
+    { k: "P", n: "Pfosten P", v: P, h: `Er steht nach 1 von 2 Feldern: halbe Firsthöhe, <span class="frac" data-say="Firsthöhe durch 2"><span>Firsthöhe</span><span>2</span></span>.` },
+    { k: "D", n: "Diagonale D", v: Math.hypot(fw, P), h: "Dreieck aus 1 Feld (waagerecht), Pfosten P (senkrecht) und Diagonale (schräg). Rezept A." },
+  ] };
+  $("fText").innerHTML = `Ein Binder ist <b>${fmt(B)} mm</b> breit, die Firsthöhe ist <b>${fmt(H)} mm</b>, er hat <b>4 Felder</b>. Berechne die Längen. Runde auf ganze mm.`;
+  const svg = $("fSvg"); svg.innerHTML = "";
+  const s = 500 / B, sy = Math.min(150 / H, s * 2.2), x0 = 30, y0 = 190;
+  const X = x => x0 + x * s, Y = y => y0 - y * sy;
+  const L = (a, b2, c, d, col, w) => el("line", { x1: X(a), y1: Y(b2), x2: X(c), y2: Y(d), stroke: col, "stroke-width": w, "stroke-linecap": "round" }, svg);
+  L(0, 0, B, 0, "#1F4E79", 5); L(0, 0, half, H, "#1F4E79", 5); L(half, H, B, 0, "#1F4E79", 5);
+  L(fw, 0, fw, P, "#00796B", 4); L(B - fw, 0, B - fw, P, "#00796B", 4); L(half, 0, half, H, "#00796B", 4);
+  L(fw, P, half, 0, "#E65100", 4); L(B - fw, P, half, 0, "#E65100", 4);
+  [[0, 0], [B, 0], [half, H], [fw, 0], [fw, P], [B - fw, 0], [B - fw, P], [half, 0]].forEach(p => el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 4, fill: "#fff", stroke: "#1F2937", "stroke-width": 1.5 }, svg));
+  const T_ = (x, y, t, c) => el("text", { x: X(x), y: Y(y), "font-size": 15, "font-weight": "bold", fill: c, "text-anchor": "middle" }, svg, t);
+  T_(fw * .5, H * .25 + 18 / sy, "S", "#1F4E79"); T_(fw + 12 / s, P / 2, "P", "#00796B"); T_(half - 12 / s, H * .45, "M", "#00796B"); T_(fw * 1.5, P * .5 + 14 / sy, "D", "#E65100");
+  el("text", { x: X(half), y: y0 + 25, "text-anchor": "middle", "font-size": 14 }, svg, fmt(B) + " mm");
+  const box = $("fAufg"); box.innerHTML = ""; fGeloest = new Set();
+  F.werte.forEach(w => {
+    const d = document.createElement("div"); d.className = "aufg";
+    d.innerHTML = `<label for="f_${w.k}">${w.n} in mm</label><input type="text" id="f_${w.k}" inputmode="decimal" autocomplete="off"> <button class="btn">Prüfen</button><div class="fb" aria-live="polite"></div><details class="auto"><summary>Hilfe</summary><p>${w.h}</p><button class="btn loes">Lösung zeigen</button><p class="lz" hidden>${w.n} = ${fmt(w.v)} mm</p></details>`;
+    box.appendChild(d);
+    const inp = d.querySelector("input"), fb = d.querySelector(".fb");
+    d.querySelector(".btn").onclick = () => {
+      const v = zahl(inp.value);
+      if (Math.abs(v - w.v) <= .6) { inp.className = "ok"; fb.className = "fb ok"; fb.textContent = "Richtig."; fGeloest.add(w.k); if (fGeloest.size === 6) { fb.textContent = "Richtig. Alle Stäbe berechnet!"; gibStempel("s5"); } }
+      else { inp.className = "falsch"; fb.className = "fb falsch"; fb.textContent = isNaN(v) ? "Gib eine Zahl ein." : (v > 100000 ? "Riesenzahl: Wurzel vergessen?" : "Noch nicht. Schau in die Hilfe."); }
+    };
+    d.querySelector(".loes").onclick = () => d.querySelector(".lz").hidden = false;
+    if (document.body.classList.contains("b")) d.querySelector("details").open = true;
+  });
+}
+binderWahl(); fachwerk(BINDER[0]);
+
+// ---------- 6 Escape ----------
+const felder = [...document.querySelectorAll(".schloss input")];
+felder.forEach((f, i) => f.addEventListener("input", () => { f.value = f.value.replace(/\D/g, ""); if (f.value && felder[i + 1]) felder[i + 1].focus(); }));
+$("eOeffnen").onclick = () => {
+  const code = felder.map(f => f.value).join(""), soll = "1623";
+  const treffer = [...soll].filter((z, i) => code[i] === z).length;
+  if (code === soll) { $("eFb").className = "fb ok"; $("eFb").textContent = "Klack! Das Tor geht auf. Ihr habt es geschafft."; felder.forEach(f => f.className = "ok"); gibStempel("s6"); }
+  else { $("eFb").className = "fb falsch"; $("eFb").textContent = code.length < 4 ? "Es fehlen noch Ziffern." : `${treffer} von 4 Ziffern stimmen. Prüft die anderen Rätsel noch einmal.`; }
+};
+
+</script>
+</body>
+</html>
