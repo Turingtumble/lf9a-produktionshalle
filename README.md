@@ -6,5 +6,6 @@ Interaktive Übungen zum Arbeitsheft „Neue Produktionshalle“ (LF 9a, Metallb
 - `teil1-testtraining.html`: Teil 1 „Fit für den Test: Block 1“
 - `woche5.html`: Woche 5 „Die Träger“
 - `entdecken-pythagoras.html`: Technische Mathematik zum Entdecken, Band 1 „Der Winkel-Trick“ (Pythagoras), passend zur gleichnamigen Mappe
+- `die-halle-steht.html`: Spiel „Die Halle steht“ (Band 1, Pythagoras an der 3D-Stahlhalle, braucht Internet für three.js); `?alle=1` schaltet alle Level frei
 
 Jede Seite hat den Umschalter „Standard / Leicht lesen“ (auch über `?fassung=b`). Die Seiten senden keine Daten. Sie speichern nur diese Einstellung im Browser.
