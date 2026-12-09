@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Die Halle steht</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--ink:#1b1d20;--mut:#5f656c;--line:#d9dcdf;--card:#f5f5f3;--y:#f2c200;--ok:#1f7a45;--bad:#9a4a00;--last:#ff7a1a;--blue:#1F4E79;--lblue:#EEF4FA}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141619;--ink:#e9eaec;--mut:#a3a9b0;--line:#30353b;--card:#1c1f23;--ok:#5fcf8d;--bad:#ffb070;--blue:#9cc3ea;--lblue:#1c2633}}
+:root[data-theme=dark]{--bg:#141619;--ink:#e9eaec;--mut:#a3a9b0;--line:#30353b;--card:#1c1f23;--ok:#5fcf8d;--bad:#ffb070;--blue:#9cc3ea;--lblue:#1c2633}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+html.leicht body{font-size:19px;line-height:1.6}
+header{background:var(--y);color:#1b1d20;padding:12px max(3vw,16px) 10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header .tt{flex:1 1 320px}
+h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.05;font-weight:700}
+header p{margin:3px 0 0;font-size:15px}
+.helme{font-weight:700;font-size:18px;background:#1b1d20;color:var(--y);border-radius:999px;padding:4px 14px;white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);min-height:calc(100vh - 84px)}
+.stage{position:relative;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.fig{position:relative;flex:1;min-height:480px;overflow:hidden;touch-action:none}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;will-change:transform}
+.ax{color:var(--mut);font-size:15px;font-weight:700}
+.tri{background:#fff;color:#1b1d20;border:2px solid #1b1d20;padding:1px 8px;border-radius:5px;font-size:15px;font-weight:700}
+.tri.q{background:var(--y)}
+.tri.pr{background:#ffe2c7;border-color:var(--last)}
+.tg{background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:6px;font-size:14px;transition:opacity .3s}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid var(--line);align-items:center}
+.bar .sp{flex:1}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+html.leicht button{font-size:17px}
+button:hover{border-color:var(--mut)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.pri{background:var(--y);color:#1b1d20;border-color:var(--y)}
+button:disabled{opacity:.45;cursor:default}
+header button{background:#fff8d6;border-color:#1b1d20;color:#1b1d20;min-height:40px}
+header button[aria-pressed=true]{background:#1b1d20;color:var(--y)}
+.how{margin:0;padding:0 14px 12px;font-size:14px;color:var(--mut)}
+aside{padding:14px max(2vw,16px) 28px;overflow:auto;max-height:calc(100vh - 84px)}
+aside h2{font-size:23px;margin:2px 0 6px;line-height:1.15;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vor{min-height:36px;font-size:14px;padding:0 10px;border-radius:999px;flex:none}
+.kick{margin:0;color:var(--mut);font-size:15px;font-weight:600}
+.dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:10px;max-width:440px}
+.dots button{padding:0;text-align:center}
+.dots button.ok{border-color:var(--ok);border-width:2.5px}
+.intro{background:var(--lblue);border-left:5px solid var(--blue);border-radius:8px;padding:10px 12px;margin:6px 0 4px}
+.intro b{color:var(--blue)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.task.done{border-color:var(--ok)}
+.task h4{margin:0 0 4px;font-size:15px;color:var(--mut)}
+.task p.q{margin:0 0 10px}
+.opts{display:grid;gap:6px}
+.opts button{padding:8px 12px;line-height:1.35}
+.opts button.bad{border-color:var(--bad);color:var(--bad)}
+.fb{margin:8px 0 0}
+.fb.ok{color:var(--ok);font-weight:600}.fb.bad{color:var(--bad);font-weight:600}
+.why{margin:6px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input{font:inherit;font-size:17px;width:130px;min-height:44px;padding:0 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right}
+input.code{width:56px;text-align:center;font-size:24px;font-weight:700}
+.hints{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.hints button{min-height:36px;font-size:14px;border-radius:999px;padding:0 12px}
+.hint{background:var(--bg);border:1.5px dashed var(--mut);border-radius:8px;padding:8px 12px;margin-top:8px}
+.formel{font-size:18px;font-weight:600;white-space:nowrap;overflow-x:auto}
+svg.skizze{width:100%;max-width:300px;height:auto;display:block;margin:4px 0 6px}
+.pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pool button{min-height:40px;font-size:14px;padding:4px 10px;line-height:1.25}
+.slots{display:grid;gap:5px;margin-bottom:8px;counter-reset:n}
+.slots button{min-height:40px;font-size:14px;padding:4px 10px;width:100%;display:flex;gap:8px;align-items:center;line-height:1.25}
+.slots button::before{counter-increment:n;content:counter(n);flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:13px}
+.slots button.bad{border-color:var(--bad)}
+.slots .empty{color:var(--mut);font-size:14px;margin:0}
+.chain{margin:10px 0;padding:0;list-style:none;display:grid;gap:4px}
+.chain li{padding:6px 10px;border-radius:8px;border:1.5px solid var(--line);font-weight:500}
+.chain li.done{border-color:#ffb36b}
+.chain li.cur{background:var(--last);border-color:var(--last);color:#1b1d20;font-weight:700}
+.chain li.end{border-style:dashed;color:var(--mut)}
+.key{display:inline-block;background:#1b1d20;color:var(--y);font-weight:700;font-size:22px;border-radius:8px;padding:0 12px;margin-left:6px}
+.sterne{color:#b58900;font-size:20px;letter-spacing:2px}
+.ueb{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.rechner{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px;width:260px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.rechner .anz{background:#dfeccf;color:#1b1d20;font-size:20px;font-weight:600;text-align:right;border-radius:6px;padding:6px 8px;min-height:62px;overflow-wrap:anywhere}
+.rechner .anz small{display:block;font-size:13px;color:#4b5320;font-weight:500}
+.rechner .k{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.rechner .k button{text-align:center;padding:0;min-height:42px}
+.note{font-size:13px;color:var(--mut);margin:18px 0 0}
+.err{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mut)}
+#schein{display:none}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.stage{border-right:0}.fig{min-height:max(340px,52vh)}aside{max-height:none}}
+@media(max-width:600px){button{padding:0 10px;font-size:14px}.rechner{right:8px;left:8px;width:auto}}
+@media print{body>*:not(#schein){display:none!important}#schein{display:block;font:12pt/1.5 Arial,sans-serif;color:#000}
+ #schein table{border-collapse:collapse;width:100%}#schein td,#schein th{border:1px solid #000;padding:4px 6px;text-align:left}#schein th{background:#dbe5f1}}
+</style>
+</head>
+<body>
+<header>
+<div class="tt"><h1>Die Halle steht</h1><p>Technische Mathematik zum Entdecken · Band 1: Der Winkel-Trick · Metallbau Sauerland GmbH</p></div>
+<button id="mStd" aria-pressed="true">Standard</button><button id="mLeicht" aria-pressed="false">Leicht lesen</button>
+<button id="rBtn" aria-pressed="false">Rechner</button>
+<span class="helme" id="helme" aria-live="polite">⛑ 0</span>
+</header>
+<div class="main">
+<section class="stage">
+<div class="fig" id="fig"><canvas id="cv" aria-label="3D-Modell der Stahlhalle"></canvas><div id="labels"></div></div>
+<div class="bar">
+<button data-v="ueber" aria-pressed="true">Übersicht</button>
+<button data-v="giebel" aria-pressed="false">Giebel</button>
+<button data-v="laengs" aria-pressed="false">Längsseite</button>
+<button data-v="oben" aria-pressed="false">Von oben</button>
+<button data-v="auf" aria-pressed="false">Zur Aufgabe</button>
+</div>
+<p class="how">Ziehen dreht, Mausrad zoomt, Rechtsklick verschiebt. Tippe auf ein Bauteil, um seinen Namen zu sehen. Das gelbe Dreieck gehört zur Aufgabe. Der orange Probestab zeigt deine Länge.</p>
+</section>
+<aside id="panel"></aside>
+</div>
+<div class="rechner" id="rechner" hidden>
+<div class="anz" id="rAnz"><small>Rechner</small><span id="rTxt"></span></div>
+<div class="k" id="rK"></div>
+</div>
+<section id="schein"></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const has3=()=>!!(window.THREE&&THREE.OrbitControls);
+const num=s=>{s=String(s).trim().replace(/\s| /g,'').replace(',','.');return s===''?NaN:Number(s)};
+const fmt=(n,d)=>{const r=n.toFixed(d);let [g,k]=r.split('.');g=g.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return g+(k?','+k:'')};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const DEG=Math.PI/180, TAN=Math.tan(10*DEG), COS=Math.cos(10*DEG), SIN=Math.sin(10*DEG);
+const H=6, FR=[0,6,12,18,24,30], RIDGE=H+10*TAN, sysY=u=>H+u*TAN;
+const sq=x=>x*x;
+const tz=s=>s.includes(',')?s.replace(/0+$/,'').replace(/,$/,''):s;
+
+/* ---------- Level und Aufgaben ---------- */
+/* len-Aufgaben: art A = schräge Seite gesucht (plus), B = gerade Seite gesucht (minus).
+   tri: Punkte im Modell (m). Die Linie P0→P1 ist die gesuchte Seite (Probestab). */
+const LV=[
+ {t:'Achsen abstecken',view:'oben',intro:'Frau Yıldız: „Die Halle wird 30 m lang und 20 m breit. Bevor der Betonbauer die Fundamente gießt, steckt ihr die Ecken ab. Jede Ecke muss genau 90° haben.“',
+  tasks:[
+  {id:'1a',type:'mc',q:'Ihr legt die Knotenschnur zu einem Dreieck. Welche Abstände ergeben sicher einen rechten Winkel?',opts:['3, 4 und 5 Knotenabstände','3, 4 und 6 Knotenabstände','4, 4 und 5 Knotenabstände','2, 3 und 4 Knotenabstände'],
+   fb:{1:'3² + 4² = 25, aber 6² = 36. Das passt nicht.',2:'4² + 4² = 32, aber 5² = 25. Das passt nicht.',3:'2² + 3² = 13, aber 4² = 16. Das passt nicht.'},why:'3² + 4² = 9 + 16 = 25 = 5². Nur wenn die Quadrate aufgehen, ist der Winkel genau 90°.'},
+  {id:'1b',type:'len',art:'A',a:30,b:20,unit:'m',d:2,q:'Zur Kontrolle messt ihr die Diagonale des Grundrisses. Berechne, wie lang sie sein muss. Runde auf zwei Nachkommastellen.',
+   names:['Hallenlänge','Hallenbreite','Diagonale'],tri:[[0,.06,-10],[30,.06,10],[30,.06,-10]],cam:[-.3,1,-.25],
+   alt:[[24,18],[40,25],[36,15],[18,12],[45,30]],ctx:'Grundriss',why:'d = √(30² + 20²) = √(900 + 400) = √1 300 ≈ 36,06 m'}],
+  step:[1]},
+ {t:'Stützen stellen',view:'ueber',intro:'Der Autokran stellt die ersten Stützen auf die Ankerbolzen. Bis die Verbände sitzen, hält ein Abspannseil jede Stütze. Das Seil geht vom Stützenkopf schräg zu einem Erdanker.',
+  tasks:[
+  {id:'2a',type:'len',art:'A',a:6,b:4.5,unit:'m',d:2,q:'Die Stütze ist 6 m hoch. Der Erdanker sitzt 4,5 m neben dem Fußpunkt. Berechne die Länge des Seils. Runde auf zwei Nachkommastellen.',
+   names:['Stützenhöhe','Abstand Anker','Seil'],vert:'a',tri:[[0,6,10],[0,0,14.5],[0,0,10]],cam:[-1,.35,.6],
+   alt:[[5,3],[7,4],[8,6],[6,2.5],[4.5,2]],ctx:'Abspannseil',why:'s = √(6² + 4,5²) = √(36 + 20,25) = √56,25 = 7,50 m',key:7}],
+  step:[2]},
+ {t:'Rahmenriegel einheben',view:'giebel',intro:'Jetzt kommt der schräge Riegel. Er geht von der Stütze (Traufe) hoch bis zum First. Der Kran hebt ihn nur ein, wenn die Länge stimmt.',
+  tasks:[
+  {id:'3a',type:'len',art:'A',a:10,b:1.76,unit:'m',d:2,q:'Die Halle ist 20 m breit. Der First liegt 1,76 m höher als die Traufe. Berechne die Länge einer Riegelhälfte von der Traufe bis zum First. Runde auf zwei Nachkommastellen.',
+   names:['halbe Breite','Höhe bis First','Riegelhälfte'],tri:[[0,6,10],[0,RIDGE,0],[0,6,0]],cam:[-1,.25,.25],
+   extra:[[Math.hypot(20,1.76),'Du hast mit der ganzen Breite gerechnet. Der Riegel geht nur bis zur Mitte: halbe Breite 10 m.']],
+   alt:[[6,1.2],[8,1.5],[12,2.1],[7.5,1],[9,1.6]],ctx:'Riegelhälfte',why:'r = √(10² + 1,76²) = √(100 + 3,0976) = √103,0976 ≈ 10,15 m'}],
+  step:[3]},
+ {t:'Verbände spannen',view:'laengs',intro:'Das Startfeld zwischen Achse 1 und 2 wird stabil gemacht. Dafür kommen Kreuzverbände aus Rundstahl in die Wand. Jeder Stab geht schräg über das ganze Feld.',
+  tasks:[
+  {id:'4a',type:'len',art:'A',a:6,b:5.1,unit:'m',d:2,q:'Das Feld ist 6 m breit. Der Verband reicht 5,10 m hoch. Berechne die Länge eines Verbandstabs. Runde auf zwei Nachkommastellen.',
+   names:['Feldbreite','Höhe','Verbandstab'],tri:[[0,.5,10.4],[6,5.6,10.4],[6,.5,10.4]],cam:[.2,.3,1],
+   extra:[[11.1,'Du hast 6 + 5,1 gerechnet. Erst jede Zahl hoch 2, dann plus, dann die Wurzel.']],
+   alt:[[5,4],[6,4.5],[7.5,5],[4,3.5],[6,3.2]],ctx:'Verbandstab',why:'v = √(6² + 5,1²) = √(36 + 26,01) = √62,01 ≈ 7,87 m'},
+  {id:'4b',type:'len',art:'B',c:7.5,b:6,unit:'m',d:2,q:'Im Lager liegt noch ein Rundstahl von 7,50 m. Er soll schräg in ein 6 m breites Feld. Berechne, wie hoch er reicht. Runde auf zwei Nachkommastellen.',
+   names:['Stab (schräg)','Feldbreite','Höhe'],tri:[[6,.5,-10.4],[6,5,-10.4],[0,.5,-10.4]],cam:[.2,.3,-1],
+   alt:[[5,3],[10,8],[6.5,6],[8.5,7.5],[13,12]],ctx:'Höhe',why:'h = √(7,5² − 6²) = √(56,25 − 36) = √20,25 = 4,50 m',key:4}],
+  step:[4]},
+ {t:'Weitere Rahmen',view:'ueber',intro:'Timo rechnet für die Montagestreben der Rahmen in Achse 3 bis 6. Frau Yıldız: „Prüf mal nach. Eine Rechnung ist falsch.“',
+  tasks:[
+  {id:'5a',type:'mc',q:'Welche Rechnung von Timo ist falsch?',opts:['Strebe: 4 m hoch, 3 m Abstand → √(4² + 3²) = 7 m','Strebe: 8 m hoch, 6 m Abstand → √(8² + 6²) = 10 m','Strebe: 5 m lang, 3 m Abstand → Höhe √(5² − 3²) = 4 m','Strebe: 12 m hoch, 5 m Abstand → √(12² + 5²) = 13 m'],
+   fb:{1:'64 + 36 = 100, √100 = 10. Das stimmt.',2:'25 − 9 = 16, √16 = 4. Das stimmt.',3:'144 + 25 = 169, √169 = 13. Das stimmt.'},why:'4² + 3² = 16 + 9 = 25, √25 = 5 m. Timo hat 7 m herausbekommen.'},
+  {id:'5b',type:'mc',q:'Was hat Timo bei der falschen Rechnung gemacht?',opts:['Er hat nur 4 + 3 gerechnet und nichts hoch 2 genommen.','Er hat minus statt plus gerechnet.','Er hat die Wurzel vergessen.','Er hat Millimeter und Meter verwechselt.'],
+   fb:{1:'Mit minus käme √7 ≈ 2,65 heraus, nicht 7.',2:'Ohne Wurzel käme 25 heraus, nicht 7.',3:'Dann wäre die Zahl 1 000-mal größer oder kleiner.'},why:'4 + 3 = 7. Richtig ist: erst hoch 2, dann plus, dann Wurzel. Das Ergebnis ist 5 m. Die schräge Seite ist immer kürzer als die beiden geraden zusammen.'}],
+  step:[5]},
+ {t:'Giebel mit Tor',view:'giebel',intro:'In die Giebelwand in Achse 1 kommt ein Rolltor, 4 000 mm breit und 3 000 mm hoch. Der Torrahmen muss rechtwinklig sein, sonst klemmt das Tor.',
+  tasks:[
+  {id:'6a',type:'len',art:'A',a:4000,b:3000,unit:'mm',d:0,q:'Berechne, wie lang die Diagonale im Torrahmen sein muss (Soll-Diagonale). Gib das Ergebnis in mm an.',
+   names:['Breite','Höhe','Diagonale'],tri:[[-.45,.25,.5],[-.45,3.25,4.5],[-.45,.25,4.5]],cam:[-1,.25,.15],scale:1000,
+   alt:[[1200,900],[2400,1000],[1500,800],[3600,1500],[2000,2100]],ctx:'Torrahmen',why:'d = √(4 000² + 3 000²) = √25 000 000 = 5 000 mm',key:5},
+  {id:'6b',type:'tor',q:'',why:'Der Unterschied der beiden Diagonalen zeigt, ob der Rahmen winklig ist. Erlaubt sind hier höchstens 2 mm.'}],
+  step:[6]},
+ {t:'Kran für das Dach',view:'kran',intro:'Alles ist ausgerichtet, die Fugen unter den Fußplatten sind vergossen. Für das Dach kommt ein Autokran. Sein Ausleger ist 25 m lang. Der Kran steht 15 m vor der Wand.',
+  tasks:[
+  {id:'7a',type:'len',art:'B',c:25,b:15,unit:'m',d:2,q:'Berechne, wie hoch die Spitze des Auslegers genau über der Wand ist. Runde auf zwei Nachkommastellen.',
+   names:['Ausleger','Abstand zur Wand','Höhe'],tri:[[15,0,-10.6],[15,20,-10.6],[15,0,-25.6]],cam:[1,.3,-.15],kran:true,
+   alt:[[30,18],[20,12],[26,10],[35,21],[17,8]],ctx:'Kranhöhe',why:'h = √(25² − 15²) = √(625 − 225) = √400 = 20,00 m',key:2}],
+  step:[7,8]},
+ {t:'Dach und Lastweg',view:'ueber',intro:'Das Dach ist drauf, die Halle steht! Jetzt kommt der Winter. Wohin geht der Schnee auf dem Dach? Verfolge den Lastweg bis ins Fundament.',
+  tasks:[
+  {id:'8a',type:'order',q:'Schnee liegt auf dem Dach. Bringe den Lastweg in die richtige Reihenfolge, von oben nach unten.',items:['Trapezblech','Pfette','Rahmenriegel','Rahmenecke','Rahmenstütze','Fußplatte mit Ankerbolzen','Fundament'],why:'Vom Blech über Pfetten und Rahmen bis ins Fundament und weiter in den Baugrund. Schau dir die Animation an.',play:'schnee'},
+  {id:'8b',type:'last',q:'Schau dir auch an, wie der Wind von der Seite und auf den Giebel läuft. Tippe auf eine Belastung.',why:''},
+  {id:'8c',type:'code',q:'Das Hallentor hat ein Zahlenschloss. Der Code sind deine vier Schlüsselziffern aus Level 2, 4, 6 und 7, in dieser Reihenfolge.',why:'Klack! Das Tor rollt hoch. Die Halle ist abgenommen.'}],
+  step:[]}
+];
+const CODE='7452';
+const ALLT=LV.flatMap(l=>l.tasks);
+const PARTS={fund:'Einzelfundament',fuss:'Fußpunkt',verguss:'Vergussfuge',stuetze:'Rahmenstütze',riegel:'Rahmenriegel',ecke:'Rahmenecke',first:'Firststoß',pfette:'Pfette',dv:'Dachverband',wv:'Wandverband',giebel:'Giebelstütze',wr:'Wandriegel',blech:'Trapezblech',tor:'Rolltor',kran:'Autokran'};
+const CASES={
+ schnee:{n:'Schnee auf dem Dach',d:'Die Schneelast drückt senkrecht aufs Dach. Sie läuft über Blech, Pfetten und Riegel in die Rahmenecken, durch die Stützen nach unten und über die Fußpunkte in die Fundamente.',
+  chain:[['Trapezblech (Dach)',u=>u.t==='blech'&&u.sub==='dach'],['Pfetten',u=>u.t==='pfette'],['Rahmenriegel und Firststoß',u=>u.t==='riegel'||u.t==='first'],['Rahmenecken',u=>u.t==='ecke'],['Rahmenstützen',u=>u.t==='stuetze'],['Fußpunkte',u=>(u.t==='fuss'||u.t==='verguss')&&u.g==null],['Fundamente',u=>u.t==='fund'&&u.g==null]]},
+ quer:{n:'Wind auf die Längswand',d:'Der Wind drückt quer zur Halle. Die Rahmen mit ihren biegesteifen Ecken nehmen ihn auf und leiten ihn in die Fundamente.',
+  chain:[['Wandverkleidung (Längswand A)',u=>u.t==='blech'&&u.sub==='laengs'&&u.side>0],['Wandriegel',u=>u.t==='wr'&&u.side>0],['Rahmenstützen',u=>u.t==='stuetze'],['Rahmen mit biegesteifen Ecken',u=>u.t==='riegel'||u.t==='ecke'||u.t==='first'],['Fußpunkte',u=>(u.t==='fuss'||u.t==='verguss')&&u.g==null],['Fundamente',u=>u.t==='fund'&&u.g==null]]},
+ laengs:{n:'Wind auf den Giebel',d:'Der Wind drückt in Längsrichtung. Hier helfen die Rahmen nicht. Die schrägen Verbände in Dach und Wand leiten die Kraft in die Fundamente. Dafür habt ihr sie in Level 4 gespannt.',
+  chain:[['Wandverkleidung (Giebel)',u=>u.t==='blech'&&u.sub==='giebel'&&u.g===0],['Wandriegel im Giebel',u=>u.t==='wr'&&u.g===0],['Giebelstützen',u=>u.t==='giebel'&&u.g===0],['Dachverband',u=>u.t==='dv'],['Wandverband',u=>u.t==='wv'],['Fundamente unter den Verbänden',u=>u.t==='fund'&&(u.g===0||u.g==null&&[0,6,24,30].includes(u.x))]]}
+};
+
+/* ---------- Zustand ---------- */
+const KEY='tm-halle-steht-1';
+const st={lv:1,done:{},hints:{},stars:{},built:0,tor:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(st,s)}catch(e){}
+if(/[?&]alle=1/.test(location.search)){st.built=8;LV.forEach((l,i)=>{if(!st.stars[i+1])st.stars[i+1]=0})}
+if(!st.tor)st.tor=Math.random()<.5?{d1:5001,d2:4999}:{d1:5006,d2:4994};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const ORD={},LA={c:null,idx:0,t:0,play:false},PR={};
+let hook={apply(){},anim(){},view(){},tri(){},probe(){},open(){}};
+const unlocked=n=>n===1||st.stars[n-1]!=null||/[?&]alle=1/.test(location.search);
+const levelDone=n=>LV[n-1].tasks.every(t=>st.done[t.id]);
+const helme=()=>Object.values(st.stars).reduce((a,b)=>a+b,0);
+
+/* Modus Leicht lesen */
+function setLeicht(on){document.documentElement.classList.toggle('leicht',on);$('#mStd').setAttribute('aria-pressed',!on);$('#mLeicht').setAttribute('aria-pressed',on);try{localStorage.setItem('lf9a-modus',on?'b':'a')}catch(e){}}
+let ml='a';try{ml=localStorage.getItem('lf9a-modus')||'a'}catch(e){}
+if(/[?&]fassung=b/.test(location.search))ml='b';
+setLeicht(ml==='b');$('#mStd').onclick=()=>setLeicht(false);$('#mLeicht').onclick=()=>setLeicht(true);
+function vorlesen(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- Bedienfeld ---------- */
+function goLevel(n){if(!unlocked(n))return;st.lv=n;save();LA.c=null;LA.play=false;render();hook.apply();hook.view(LV[n-1].view);hook.tri()}
+function render(){const L=LV[st.lv-1],n=st.lv;
+ $('#helme').textContent='⛑ '+helme();
+ const p=$('#panel');
+ p.innerHTML='<div class="dots">'+LV.map((x,i)=>'<button data-l="'+(i+1)+'" aria-pressed="'+(i+1===n)+'" class="'+(levelDone(i+1)?'ok':'')+'"'+(unlocked(i+1)?'':' disabled')+' aria-label="Level '+(i+1)+'">'+(i+1)+'</button>').join('')+'</div>'+
+ '<p class="kick">Level '+n+' von 8'+(st.stars[n]!=null&&levelDone(n)?' · <span class="sterne">'+'★'.repeat(st.stars[n])+'☆'.repeat(3-st.stars[n])+'</span>':'')+'</p>'+
+ '<h2><span>'+L.t+'</span><button class="vor" id="vor">🔊 Vorlesen</button></h2><div class="intro">'+L.intro+'</div>'+
+ L.tasks.map(t=>'<div class="task" id="t'+t.id+'"></div>').join('')+
+ '<div id="lvEnd"></div>'+
+ '<div class="row" style="margin-top:14px"><button id="prev"'+(n===1?' disabled':'')+'>Zurück</button><button id="next" class="pri"'+(n===8||!unlocked(n+1)?' disabled':'')+'>Nächstes Level</button></div>'+
+ '<p class="note">Beispielhalle 30 m × 20 m, Rahmenabstand 6 m, Traufhöhe 6 m. Die Profile sind Beispielwerte und nicht statisch bemessen. Die Seite speichert nur deinen Spielstand im Browser und sendet keine Daten. Herr Schobert · Technische Mathematik zum Entdecken, Band 1 · v1.0</p>';
+ $$('#panel [data-l]').forEach(b=>b.onclick=()=>goLevel(+b.dataset.l));
+ $('#prev').onclick=()=>goLevel(n-1);$('#next').onclick=()=>goLevel(n+1);
+ $('#vor').onclick=()=>vorlesen(L.t+'. '+L.intro.replace(/[„“]/g,'')+' '+L.tasks.filter(t=>!st.done[t.id]).map(t=>typeof t.q==='function'?'':t.q).join(' '));
+ L.tasks.forEach(drawTask);drawEnd()}
+function drawEnd(){const n=st.lv,L=LV[n-1],el=$('#lvEnd');if(!el)return;
+ if(!levelDone(n)){el.innerHTML='';return}
+ const k=L.tasks.find(t=>t.key!=null);
+ el.innerHTML='<div class="task done"><h4>Level geschafft</h4><p style="margin:0">'+(n<8?'Der Kran hebt die neuen Bauteile ein (gelb).':'Die Halle ist fertig und abgenommen.')+'</p>'+
+  (k?'<p style="margin:6px 0 0">Schlüsselziffer für das Hallentor: <span class="key">'+k.key+'</span> Schreib sie dir auf!</p>':'')+
+  (n===8?'<div class="row" style="margin-top:10px"><button class="pri" id="druck">Abnahmeschein drucken</button><button id="neu">Neues Spiel</button></div>':'')+'</div>';
+ if(n===8){$('#druck').onclick=druck;$('#neu').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()}}}
+function finishLevel(n){if(st.stars[n]==null||!levelDone(n)){}
+ const h=st.hints[n]||0;st.stars[n]=Math.max(1,3-h);
+ const L=LV[n-1];L.step.forEach(s=>{if(s>st.built)st.built=s});save();render();hook.apply();L.step.forEach((s,i)=>setTimeout(()=>hook.anim(s),i*700));hook.tri();
+ if(n===7)setTimeout(()=>hook.view('ueber'),1500)}
+function solved(t){const n=st.lv;st.done[t.id]=true;save();
+ if(levelDone(n)&&!(st.stars[n]>=1&&st.fin&&st.fin[n])){st.fin=st.fin||{};st.fin[n]=1;finishLevel(n);return}
+ drawTask(t);hook.tri();$('#helme').textContent='⛑ '+helme()}
+function useHint(){const n=st.lv;if(st.fin&&st.fin[n])return;st.hints[n]=(st.hints[n]||0)+1;save()}
+
+function skizze(t){const A=t.art==='A',nm=t.names,u=t.unit;
+ const va=A?fmt(t.a,t.d===0?0:t.a%1?2:0)+' '+u:'?',vb=fmt(t.b,t.d===0?0:t.b%1?2:0)+' '+u,vc=A?'?':fmt(t.c,t.c%1?2:0)+' '+u;
+ return '<svg class="skizze" viewBox="0 0 300 150" role="img" aria-label="Skizze des rechtwinkligen Dreiecks"><polygon points="40,125 260,125 40,25" fill="#fff59d" stroke="#1b1d20" stroke-width="2.5"/>'+
+ '<polyline points="54,125 54,111 40,111" fill="none" stroke="#1b1d20" stroke-width="1.5"/>'+
+ '<line x1="260" y1="125" x2="40" y2="25" stroke="'+(A?'#ff7a1a':'#1b1d20')+'" stroke-width="'+(A?6:2.5)+'"/>'+(A?'':'<line x1="40" y1="125" x2="40" y2="25" stroke="#ff7a1a" stroke-width="6"/>')+
+ '<g font-family="Barlow,Arial" font-size="15" font-weight="700" fill="#1b1d20"><text x="150" y="145" text-anchor="middle">'+(A&&t.vert==='a'?nm[1]+': '+vb:A?nm[0]+': '+va:nm[1]+': '+vb)+'</text>'+
+ '<text x="30" y="20" text-anchor="start">'+(A?(t.vert==='a'?nm[0]+': '+va:nm[1]+': '+vb):nm[2]+': ?')+'</text>'+
+ '<text x="168" y="66" text-anchor="start">'+(A?nm[2]+': ?':nm[0]+': '+vc)+'</text></g></svg>'}
+function rechnung(t,a,b,c){const u=t.unit,d=t.d,f=x=>fmt(x,x%1?2:0);
+ if(t.art==='A'){const r=Math.sqrt(sq(a)+sq(b));return '<p class="formel">c = √(a² + b²)</p><p class="formel">c = √('+f(a)+'² + '+f(b)+'²)</p><p class="formel">c = √('+tz(fmt(sq(a),sq(a)%1?4:0))+' + '+tz(fmt(sq(b),sq(b)%1?4:0))+')</p><p class="formel">c ≈ '+fmt(r,d)+' '+u+'</p>'}
+ const r=Math.sqrt(sq(c)-sq(b));return '<p class="formel">a = √(c² − b²)</p><p class="formel">a = √('+f(c)+'² − '+f(b)+'²)</p><p class="formel">a = √('+tz(fmt(sq(c),sq(c)%1?4:0))+' − '+tz(fmt(sq(b),sq(b)%1?4:0))+')</p><p class="formel">a ≈ '+fmt(r,d)+' '+u+'</p>'}
+const rezept=t=>t.art==='A'?'<p style="margin:0"><b>Rezept A</b> – die schräge Seite ist gesucht: rechne <b>plus</b>.</p><p class="formel">schräge Seite = √(gerade Seite 1² + gerade Seite 2²)</p><p style="margin:0">Tasten: √ ( Zahl x² + Zahl x² ) =</p>':'<p style="margin:0"><b>Rezept B</b> – eine gerade Seite ist gesucht: rechne <b>minus</b>. Die schräge Seite steht vorne.</p><p class="formel">gerade Seite = √(schräge Seite² − andere gerade Seite²)</p><p style="margin:0">Tasten: √ ( schräge Seite x² − Zahl x² ) =</p>';
+function ansOf(t,a,b,c){return t.art==='A'?Math.sqrt(sq(a)+sq(b)):Math.sqrt(sq(c)-sq(b))}
+function fehler(t,v,a,b,c,ans){const near=(x,tol)=>Math.abs(v-x)<=tol,tol=Math.max(.02,ans*.003);
+ for(const e of (t.extra||[]))if(near(e[0],.03*Math.max(1,e[0]/10)))return e[1];
+ if(t.art==='A'){if(near(a+b,tol))return 'Du hast nur addiert. Erst jede Zahl hoch 2, dann plus, dann die Wurzel.';
+  if(near(sq(a)+sq(b),Math.max(1,ans)))return 'Das ist eine Riesenzahl: Die Wurzel fehlt noch.';
+  if(near(Math.sqrt(Math.abs(sq(a)-sq(b))),tol))return 'Du hast minus gerechnet. Die schräge Seite ist gesucht, also plus (Rezept A).'}
+ else{if(near(c-b,tol))return 'Du hast nur abgezogen. Erst jede Zahl hoch 2, dann minus, dann die Wurzel.';
+  if(near(sq(c)-sq(b),Math.max(1,ans)))return 'Das ist eine Riesenzahl: Die Wurzel fehlt noch.';
+  if(near(Math.sqrt(sq(c)+sq(b)),tol))return 'Du hast plus gerechnet. Gesucht ist eine gerade Seite, also minus (Rezept B).'}
+ if(near(ans*1000,ans*5)||near(ans/1000,ans/200))return 'Achte auf die Einheit: Gefragt ist '+t.unit+'.';
+ if(Math.abs(v-ans)<=ans*.02)return 'Ganz knapp daneben. Prüf das Runden: '+(t.d?t.d+' Nachkommastellen.':'auf ganze mm.');
+ return v<ans?'Zu kurz: Der Probestab erreicht den Punkt nicht. Prüf deine Rechnung.':'Zu lang: Der Probestab ragt über den Punkt hinaus. Prüf deine Rechnung.'}
+
+function drawTask(t){const el=$('#t'+t.id);if(!el)return;const q=typeof t.q==='function'?t.q():t.q;const head='<h4>Aufgabe</h4>'+(q?'<p class="q">'+q+'</p>':'');
+ if(st.done[t.id]&&t.type!=='last'){el.className='task done';el.innerHTML=head+'<p class="fb ok">Richtig.</p>'+(t.why?'<p class="why formel" style="white-space:normal">'+t.why+'</p>':'')+(t.type==='len'?'<div id="u'+t.id+'"></div>':'');if(t.type==='len')uebung(t);return}
+ el.className='task';
+ if(t.type==='mc'){const o=shuffle(t.opts.map((x,i)=>i));el.innerHTML=head+'<div class="opts">'+o.map(i=>'<button data-i="'+i+'">'+t.opts[i]+'</button>').join('')+'</div><p class="fb" aria-live="polite"></p>';
+  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===0)return solved(t);b.classList.add('bad');const f=el.querySelector('.fb');f.className='fb bad';f.textContent=(t.fb&&t.fb[i])||'Noch nicht. Versuch es noch einmal.'})}
+ else if(t.type==='len'){const n=st.lv;
+  el.innerHTML=head+skizze(t)+'<div class="row"><input inputmode="decimal" autocomplete="off" aria-label="Ergebnis in '+t.unit+'"><span>'+t.unit+'</span><button class="ck pri">Kran: einheben!</button></div><p class="fb" aria-live="polite"></p>'+
+   '<div class="hints"><button class="h1">Tipp: Welches Rezept?</button><button class="h2">Tipp: Rechenweg</button></div><div class="hb"></div><p class="kick" style="font-size:13px;margin-top:6px">Jeder Tipp kostet einen Stern, aber nie den Fortschritt.</p>';
+  const inp=el.querySelector('input'),f=el.querySelector('.fb'),hb=el.querySelector('.hb');
+  el.querySelector('.h1').onclick=()=>{useHint();hb.innerHTML='<div class="hint">'+rezept(t)+'</div>'};
+  el.querySelector('.h2').onclick=()=>{useHint();hb.innerHTML='<div class="hint">'+rezept(t)+'<p style="margin:8px 0 0"><b>So rechnest du:</b></p>'+rechnung(t,t.a,t.b,t.c)+'</div>'};
+  const ck=()=>{const v=num(inp.value);if(isNaN(v)||v<=0){f.className='fb bad';f.textContent='Gib eine Zahl ein, zum Beispiel 12,34.';return}
+   const ans=ansOf(t,t.a,t.b,t.c),ok=Math.abs(v-+ans.toFixed(t.d))<=(t.d?.0101:1.01);hook.probe(t,v,ok);
+   if(ok){f.className='fb ok';f.textContent='Passt! Der Kran hebt ein.';setTimeout(()=>solved(t),900);return}
+   f.className='fb bad';f.textContent=fehler(t,v,t.a,t.b,t.c,ans)};
+  el.querySelector('.ck').onclick=ck;inp.onkeydown=e=>{if(e.key==='Enter')ck()}}
+ else if(t.type==='tor'){const T=st.tor,diff=Math.abs(T.d1-T.d2);
+  el.innerHTML=head+'<p class="q">Timo misst am Torrahmen: Diagonale 1 = '+fmt(T.d1,0)+' mm, Diagonale 2 = '+fmt(T.d2,0)+' mm. Erlaubt sind höchstens 2 mm Unterschied. Entscheide: Ist der Rahmen winklig?</p><div class="opts"><button data-w="1">Ja, winklig. Das Tor kann rein.</button><button data-w="0">Nein, nicht winklig. Der Rahmen muss nachgerichtet werden.</button></div><p class="fb" aria-live="polite"></p>';
+  el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const ja=b.dataset.w==='1',ok=ja===(diff<=2);
+   if(ok){t.why='Unterschied: '+fmt(T.d1,0)+' − '+fmt(T.d2,0)+' = '+diff+' mm. '+(diff<=2?'Höchstens 2 mm: winklig.':'Mehr als 2 mm: nicht winklig. Erst nachrichten, dann ist der Rahmen winklig.');return solved(t)}
+   b.classList.add('bad');const f=el.querySelector('.fb');f.className='fb bad';f.textContent='Rechne den Unterschied aus: größere Diagonale minus kleinere Diagonale. Vergleiche mit 2 mm.'})}
+ else if(t.type==='order'){const O=ORD[t.id]||(ORD[t.id]={pool:shuffle(t.items.map((x,i)=>i)),placed:[],bad:[]});
+  const free=O.pool.filter(i=>!O.placed.includes(i));
+  el.innerHTML=head+'<div class="slots">'+(O.placed.length?O.placed.map((i,k)=>'<button data-r="'+k+'" class="'+(O.bad.includes(k)?'bad':'')+'">'+t.items[i]+'</button>').join(''):'<p class="empty">Tippe unten die Karten in der richtigen Reihenfolge an.</p>')+'</div>'+
+   '<div class="pool">'+free.map(i=>'<button data-a="'+i+'">'+t.items[i]+'</button>').join('')+'</div>'+
+   '<div class="row"><button class="ck"'+(free.length?' disabled':'')+'>Prüfen</button></div><p class="fb" aria-live="polite"></p>'+
+   '<details style="margin-top:8px"><summary>Hilfe</summary><p style="margin:4px 0 0">Frag bei jedem Bauteil: <b>Worauf liegt es?</b> Das nächste Bauteil ist das, worauf es liegt. Ganz oben liegt das Blech.</p></details>';
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{O.placed.push(+b.dataset.a);O.bad=[];drawTask(t)});
+  el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{O.placed.splice(+b.dataset.r,1);O.bad=[];drawTask(t)});
+  el.querySelector('.ck').onclick=()=>{O.bad=O.placed.map((i,k)=>i===k?-1:k).filter(k=>k>=0);if(!O.bad.length){startLast(t.play);return solved(t)}drawTask(t);const f=$('#t'+t.id+' .fb');f.className='fb bad';f.textContent=O.bad.length+' '+(O.bad.length===1?'Karte steht':'Karten stehen')+' noch falsch (rot). Tippe sie an, um sie zurückzulegen.'}}
+ else if(t.type==='last'){el.className='task'+(st.done[t.id]?' done':'');el.innerHTML=head;lastBox(el,false)}
+ else if(t.type==='code'){el.innerHTML=head+'<div class="row">'+[0,1,2,3].map(i=>'<input class="code" maxlength="1" inputmode="numeric" aria-label="Ziffer '+(i+1)+'">').join('')+'<button class="ck pri">Tor öffnen</button></div><p class="fb" aria-live="polite"></p>';
+  const ins=[...el.querySelectorAll('input')];ins.forEach((x,i)=>x.oninput=()=>{if(x.value&&ins[i+1])ins[i+1].focus()});
+  el.querySelector('.ck').onclick=()=>{const c=ins.map(x=>x.value.trim()).join(''),f=el.querySelector('.fb');
+   if(c===CODE){hook.open();return solved(t)}const tr=[...c].filter((x,i)=>x===CODE[i]).length;f.className='fb bad';f.textContent=c.length<4?'Es fehlen noch Ziffern.':tr+' von 4 Ziffern stimmen. Schau in die Level 2, 4, 6 und 7.'}}}
+
+function lastBox(el,small){const C=LA.c&&CASES[LA.c];const box=document.createElement('div');
+ box.innerHTML='<div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+Object.entries(CASES).map(([k,c])=>'<button data-c="'+k+'" aria-pressed="'+(LA.c===k)+'">'+c.n+'</button>').join('')+'</div>'+
+ (C?'<ol class="chain">'+C.chain.map((g,i)=>'<li class="'+(i<LA.idx?'done':i===LA.idx?'cur':'')+'">'+g[0]+'</li>').join('')+'<li class="end">Baugrund</li></ol><p style="margin:0">'+C.d+'</p>':'');
+ el.appendChild(box);box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>startLast(b.dataset.c))}
+function startLast(c){LA.c=c;LA.idx=0;LA.t=0;LA.play=true;const t=ALLT.find(x=>x.id==='8b');if(c!=='schnee'&&!st.done['8b']){st.done['8b']=true;save()}
+ hook.apply();hook.view(c==='schnee'?'ueber':c==='quer'?'giebel':'laengs');redrawLast()}
+function redrawLast(){if(st.lv!==8)return;['8a','8b'].forEach(id=>drawTask(ALLT.find(x=>x.id===id)));if(levelDone(8)&&!(st.fin&&st.fin[8])){st.fin=st.fin||{};st.fin[8]=1;finishLevel(8)}}
+
+function uebung(t){const el=$('#u'+t.id);if(!el)return;const P=PR[t.id];
+ if(!P){el.innerHTML='<div class="ueb"><button class="u0">Mit anderen Zahlen üben</button></div>';el.querySelector('.u0').onclick=()=>{PR[t.id]={i:0,ok:0,v:shuffle(t.alt)};uebung(t)};return}
+ if(P.i>=P.v.length){el.innerHTML='<div class="ueb"><p class="fb ok">Übung fertig: '+P.ok+' von '+P.v.length+' im ersten Versuch richtig.</p><button class="u0">Noch einmal üben</button></div>';el.querySelector('.u0').onclick=()=>{PR[t.id]={i:0,ok:0,v:shuffle(t.alt)};uebung(t)};return}
+ const [x,y]=P.v[P.i],u=t.unit,A=t.art==='A',a=A?x:0,b=y,c=A?0:x,ans=ansOf(t,a,b,c),f=z=>fmt(z,z%1?2:0);
+ const q=A?t.names[0]+' '+f(x)+' '+u+', '+t.names[1]+' '+f(y)+' '+u+'. Berechne: '+t.names[2]+'.':t.names[0]+' '+f(x)+' '+u+', '+t.names[1]+' '+f(y)+' '+u+'. Berechne: '+t.names[2]+'.';
+ el.innerHTML='<div class="ueb"><p class="kick">Übung '+(P.i+1)+' von '+P.v.length+' · '+(A?'Rezept A':'Rezept B')+'</p><p style="margin:2px 0 8px">'+q+(t.d?' Runde auf zwei Nachkommastellen.':'')+'</p><div class="row"><input inputmode="decimal" autocomplete="off" aria-label="Übungsergebnis"><span>'+u+'</span><button class="ck">Prüfen</button><button class="zg">Lösung zeigen</button></div><p class="fb" aria-live="polite"></p></div>';
+ const inp=el.querySelector('input'),fb=el.querySelector('.fb');let first=true;
+ const ck=()=>{const v=num(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Gib eine Zahl ein.';return}
+  if(Math.abs(v-+ans.toFixed(t.d))<=(t.d?.0101:1.01)){if(first)P.ok++;fb.className='fb ok';fb.textContent='Richtig: '+fmt(ans,t.d)+' '+u+'.';P.i++;setTimeout(()=>uebung(t),1100);return}
+  first=false;fb.className='fb bad';fb.textContent=fehler(t,v,a,b,c,ans).replace(/Der Probestab[^.]*\./,'').trim()||'Noch nicht.'};
+ el.querySelector('.ck').onclick=ck;inp.onkeydown=e=>{if(e.key==='Enter')ck()};
+ el.querySelector('.zg').onclick=()=>{first=false;fb.className='fb';fb.innerHTML=rechnung(t,a,b,c)}}
+
+function druck(){const rows=ALLT.filter(t=>t.type==='len').map(t=>{const L=LV.find(l=>l.tasks.includes(t));return '<tr><td>'+L.t+'</td><td>'+t.names[2]+'</td><td>'+fmt(ansOf(t,t.a,t.b,t.c),t.d)+' '+t.unit+'</td></tr>'}).join('');
+ $('#schein').innerHTML='<h2>Abnahmeschein · Neue Halle · Metallbau Sauerland GmbH</h2><p>Halle 30 m × 20 m, Traufhöhe 6 m. Alle Längen wurden mit dem Satz des Pythagoras berechnet und im Modell geprüft.</p><table><tr><th>Bauschritt</th><th>Länge</th><th>Ergebnis</th></tr>'+rows+'</table>'+
+ '<p>Torrahmen geprüft: Diagonalen '+fmt(st.tor.d1,0)+' mm und '+fmt(st.tor.d2,0)+' mm → '+(Math.abs(st.tor.d1-st.tor.d2)<=2?'winklig':'nachgerichtet')+'. Lastweg Schnee geprüft. Code Hallentor geöffnet.</p><p>Helme gesammelt: '+helme()+' von 24</p><p style="font-size:10pt">Technische Mathematik zum Entdecken, Band 1 · Spiel „Die Halle steht“ v1.0</p>';
+ window.print()}
+
+/* ---------- Rechner ---------- */
+let rt='';
+const RK=['7','8','9','√','4','5','6','x²','1','2','3','+','0',',','(','−',')','⌫','C','='];
+$('#rK').innerHTML=RK.map(k=>'<button data-k="'+k+'"'+(k==='='?' class="pri"':'')+'>'+k+'</button>').join('');
+const rShow=()=>{$('#rTxt').textContent=rt||'0'};
+function rEval(){let s=rt.replace(/,/g,'.').replace(/−/g,'-').replace(/²/g,'**2').replace(/√\(/g,'Math.sqrt(');
+ const opn=(s.match(/\(/g)||[]).length-(s.match(/\)/g)||[]).length;s+=')'.repeat(Math.max(0,opn));
+ if(!/^[0-9.+\-*() Mathsqrt]*$/.test(s))return 'Fehler';try{const v=Function('"use strict";return('+s+')')();if(typeof v!=='number'||!isFinite(v))return 'Math ERROR';return tz(fmt(v,Math.abs(v-Math.round(v))<1e-9?0:4))}catch(e){return 'Syntax-Fehler'}}
+$('#rK').onclick=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+ if(k==='C')rt='';else if(k==='⌫')rt=rt.slice(0,-1);else if(k==='=')rt=rt+' = '+rEval();else{if(/=/.test(rt))rt='';rt+=k==='√'?'√(':k==='x²'?'²':k==='+'?' + ':k==='−'?' − ':k}rShow()};
+$('#rBtn').onclick=()=>{const r=$('#rechner');r.hidden=!r.hidden;$('#rBtn').setAttribute('aria-pressed',!r.hidden)};rShow();
+
+render();
+
+if(!has3()){$('#fig').insertAdjacentHTML('beforeend','<div class="err">Das 3D-Modell braucht eine Internetverbindung, um die Grafikbibliothek zu laden. Die Aufgaben rechts funktionieren trotzdem.</div>');return}
+
+/* ---------- Szene (aus „Stahlhalle zum Aufbauen“) ---------- */
+const fig=$('#fig'),cv=$('#cv'),LB=$('#labels');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.05,600);
+const CT=new THREE.OrbitControls(C,cv);CT.enableDamping=true;CT.dampingFactor=.12;CT.maxDistance=150;CT.minDistance=1;CT.maxPolarAngle=Math.PI*.495;
+S.add(new THREE.HemisphereLight(0xffffff,0x8a8678,.75));
+const DL=new THREE.DirectionalLight(0xffffff,.75);DL.position.set(-12,40,26);DL.target.position.set(15,0,0);DL.castShadow=true;DL.shadow.mapSize.set(2048,2048);
+Object.assign(DL.shadow.camera,{left:-35,right:35,top:35,bottom:-35,near:1,far:130});DL.shadow.bias=-.0005;S.add(DL);S.add(DL.target);
+const P=(x,y,z)=>new THREE.Vector3(x,y,z),UP=P(0,1,0),UZ=P(0,0,1),UX=P(1,0,0);
+const corr=(()=>{const c=document.createElement('canvas');c.width=128;c.height=16;const g=c.getContext('2d');for(let x=0;x<128;x++){const p=(x%32)/32;const v=p<.18?245:p<.3?205:p<.82?232:p<.94?205:245;g.fillStyle='rgb('+v+','+v+','+v+')';g.fillRect(x,0,1,16)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t})();
+const std=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.45,roughness:.5},o||{}));
+const M={steel:std(0x7f8f9d,{metalness:.35}),steel2:std(0x98a5b1,{metalness:.35}),rod:std(0x39434d,{metalness:.6}),bolt:std(0x25292e,{metalness:.6}),conc:std(0xbdb9b1,{metalness:0,roughness:.95}),grout:std(0x8e8a83,{metalness:0,roughness:.9}),
+ roof:std(0xb9c2ca,{map:corr,bumpMap:corr,bumpScale:.02,metalness:.15,roughness:.55,side:THREE.DoubleSide}),wall:std(0xe6e9ec,{map:corr,bumpMap:corr,bumpScale:.02,metalness:.1,roughness:.55,side:THREE.DoubleSide}),
+ tor:std(0x1F4E79,{map:corr,metalness:.2,roughness:.6,side:THREE.DoubleSide}),kran:std(0xf2c200,{metalness:.2}),
+ newm:std(0xf2c200,{emissive:0x5a4700,metalness:.25}),ghost:new THREE.MeshStandardMaterial({color:0x9aa3ab,transparent:true,opacity:.13,depthWrite:false}),
+ hlCur:std(0xff7a1a,{emissive:0xff5500,emissiveIntensity:.6,metalness:.2}),hlDone:std(0xffb36b,{emissive:0x7a3300,emissiveIntensity:.3,metalness:.2}),proxy:new THREE.MeshBasicMaterial({visible:false}),
+ probe:std(0xff7a1a,{emissive:0x7a2a00,emissiveIntensity:.5,metalness:.1}),probeOk:std(0x2e9d5b,{emissive:0x0c4022,metalness:.1})};
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(130,100),new THREE.MeshStandardMaterial({color:0xbcb6a4,roughness:1,transparent:true,opacity:.8,depthWrite:false}));
+ground.rotation.x=-Math.PI/2;ground.position.set(15,0,-5);ground.receiveShadow=true;S.add(ground);
+const axM=new THREE.LineDashedMaterial({color:0x5f656c,dashSize:.5,gapSize:.3});
+{const pts=[];FR.forEach(x=>pts.push(P(x,.01,-13),P(x,.01,13)));[-10,10].forEach(z=>pts.push(P(-3,.01,z),P(33,.01,z)));const l=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),axM);l.computeLineDistances();S.add(l)}
+
+const GC={},parts=[],_m=new THREE.Matrix4();
+function add(m,ud){m.userData=Object.assign({step:1,g:null},ud);m.userData.base=m.material;m.userData.by=m.position.y;m.castShadow=ud.sh!==false;m.receiveShadow=true;S.add(m);parts.push(m);return m}
+const gBox=(w,h,d)=>{const k='b'+w+'_'+h+'_'+d;return GC[k]||(GC[k]=new THREE.BoxGeometry(w,h,d))};
+function boxP(w,h,d,x,y,z,mat,ud){const m=new THREE.Mesh(gBox(w,h,d),mat);m.position.set(x,y,z);return add(m,ud)}
+function cylP(r,h,x,y,z,mat,ud){const k='c'+r+'_'+h;const m=new THREE.Mesh(GC[k]||(GC[k]=new THREE.CylinderGeometry(r,r,h,10)),mat);m.position.set(x,y,z);return add(m,ud)}
+function orient(m,A,d,up,ud){const z=d.clone().normalize();let x=new THREE.Vector3().crossVectors(up,z);if(x.lengthSq()<1e-6)x.set(1,0,0);x.normalize();const y=new THREE.Vector3().crossVectors(z,x);m.quaternion.setFromRotationMatrix(_m.makeBasis(x,y,z));m.position.copy(A);return ud?add(m,ud):m}
+function iShape(h,b,tw,tf){const s=new THREE.Shape(),hh=h/2,hb=b/2,t=tw/2;[[-hb,-hh],[hb,-hh],[hb,-hh+tf],[t,-hh+tf],[t,hh-tf],[hb,hh-tf],[hb,hh],[-hb,hh],[-hb,hh-tf],[-t,hh-tf],[-t,-hh+tf],[-hb,-hh+tf]].forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();return s}
+function uShape(h,b,tw,tf){const s=new THREE.Shape(),hh=h/2;[[-b/2,-hh],[b/2,-hh],[b/2,-hh+tf],[-b/2+tw,-hh+tf],[-b/2+tw,hh-tf],[b/2,hh-tf],[b/2,hh],[-b/2,hh]].forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();return s}
+const PROF={HEA300:['i',.29,.30,.0085,.014],IPE400:['i',.40,.18,.0086,.0135],IPE160:['i',.16,.082,.005,.0074],HEA160:['i',.152,.16,.006,.009],UPE140:['u',.14,.065,.005,.009]};
+function member(p,A,B,up,mat,ud){const d=new THREE.Vector3().subVectors(B,A),len=d.length(),k=p+len.toFixed(3);
+ if(!GC[k]){const q=PROF[p];GC[k]=new THREE.ExtrudeGeometry(q[0]==='i'?iShape(q[1],q[2],q[3],q[4]):uShape(q[1],q[2],q[3],q[4]),{depth:len,bevelEnabled:false})}
+ return orient(new THREE.Mesh(GC[k],mat),A,d,up,ud)}
+function bar(w,h,A,B,up,mat,ud){const d=new THREE.Vector3().subVectors(B,A),len=d.length(),k='bar'+w+h+len.toFixed(3);return orient(new THREE.Mesh(GC[k]||(GC[k]=new THREE.BoxGeometry(w,h,len).translate(0,0,len/2)),mat),A,d,up,ud)}
+function rod(A,B,r,mat,ud){const d=new THREE.Vector3().subVectors(B,A),len=d.length(),k='rod'+r+len.toFixed(3);return orient(new THREE.Mesh(GC[k]||(GC[k]=new THREE.CylinderGeometry(r,r,len,8).rotateX(Math.PI/2).translate(0,0,len/2)),mat),A,d,UP,ud)}
+function brace(A,B,ud){rod(A,B,.02,M.rod,Object.assign({sh:false},ud));const m=A.clone().lerp(B,.5),d=B.clone().sub(A).normalize();rod(m.clone().addScaledVector(d,-.15),m.clone().addScaledVector(d,.15),.04,M.rod,Object.assign({sh:false},ud));rod(A,B,.3,M.proxy,Object.assign({proxy:true,sh:false},ud))}
+const colStep=x=>(x===0||x===6)?2:5, rafStep=x=>(x===0||x===6)?3:5;
+const bases=[];FR.forEach(x=>[-1,1].forEach(s=>bases.push({x,z:s*10,big:1,s})));[0,30].forEach(x=>[-5,0,5].forEach(z=>bases.push({x,z,big:0,g:x})));
+bases.forEach(b=>{const f=b.big?1.6:1.2,o=b.big?.17:.09,pl=b.big?.5:.3,g=b.big?null:b.g,cs=b.big?colStep(b.x):6;
+ boxP(f,1,f,b.x,-.4,b.z,M.conc,{t:'fund',step:1,x:b.x,g,sh:false});
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([i,j])=>{cylP(.012,.78,b.x+i*o,-.17,b.z+j*o,M.bolt,{t:'fuss',step:1,x:b.x,g,sh:false});cylP(.024,.03,b.x+i*o,.185,b.z+j*o,M.bolt,{t:'fuss',step:cs,x:b.x,g,sh:false})});
+ boxP(pl,.03,pl,b.x,.155,b.z,M.steel,{t:'fuss',step:cs,x:b.x,g});
+ boxP(pl+.04,.04,pl+.04,b.x,.12,b.z,M.grout,{t:'verguss',step:7,x:b.x,g,sh:false})});
+FR.forEach(x=>{[-1,1].forEach(s=>{const z=s*10,cs=colStep(x),rs=rafStep(x);
+  member('HEA300',P(x,.17,z),P(x,H+.25,z),UZ,M.steel,{t:'stuetze',step:cs,x,side:s});
+  boxP(.32,.02,.31,x,H+.26,z,M.steel,{t:'ecke',step:cs,x,side:s});
+  [H+.22,H-.58].forEach(y=>boxP(.29,.012,.26,x,y,z,M.steel,{t:'ecke',step:cs,x,side:s,sh:false}));
+  const zs=s*(10-.145-.025),us=10-Math.abs(zs);
+  member('IPE400',P(x,sysY(us),zs),P(x,sysY(9.98),s*.02),UP,M.steel,{t:'riegel',step:rs,x,side:s});
+  boxP(.22,.95,.025,x,H-.155,s*(10-.145-.0125),M.steel,{t:'ecke',step:rs,x,side:s});
+  [-.065,.065].forEach(dx=>[6.27,6.12,5.75,5.5].forEach(y=>rod(P(x+dx,y,s*(9.855-.045)),P(x+dx,y,s*(9.855+.05)),.016,M.bolt,{t:'ecke',step:rs,x,side:s,sh:false})));
+  const yb0=sysY(us)-.203,u1=1.6,z1=s*(10-u1),yb1=sysY(u1)-.203,sh=new THREE.Shape();sh.moveTo(zs,yb0);sh.lineTo(zs,H-.6);sh.lineTo(z1,yb1);sh.closePath();
+  const vg=new THREE.ExtrudeGeometry(sh,{depth:.012,bevelEnabled:false});vg.rotateY(-Math.PI/2);const vm=new THREE.Mesh(vg,M.steel);vm.position.set(x+.006,0,0);add(vm,{t:'ecke',step:rs,x,side:s});
+  bar(.18,.0135,P(x,H-.6,zs),P(x,yb1,z1),UP,M.steel,{t:'ecke',step:rs,x,side:s})});
+ [-1,1].forEach(s=>boxP(.2,.55,.02,x,RIDGE-.08,s*.01,M.steel,{t:'first',step:rafStep(x),x}));
+ [-.06,.06].forEach(dx=>[.2,.05,-.12].forEach(dy=>rod(P(x+dx,RIDGE-.08+dy,-.05),P(x+dx,RIDGE-.08+dy,.05),.014,M.bolt,{t:'first',step:rafStep(x),x,sh:false})))});
+const PU=[.15,2.1,4.1,6.1,8.1,9.8];
+[-1,1].forEach(s=>{const n=P(0,COS,s*SIN);PU.forEach(u=>{for(let k=0;k<5;k++){const x0=FR[k]-(k===0?.15:0),x1=FR[k+1]+(k===4?.15:0),y=sysY(u)+.283,z=s*(10-u);
+ member('IPE160',P(x0,y,z),P(x1,y,z),n,M.steel2,{t:'pfette',step:k===0?4:5,x:(x0+x1)/2,side:s})}})});
+[[0,6,4],[24,30,5]].forEach(([x0,x1,stp])=>{[-1,1].forEach(s=>{
+ const pt=(x,u)=>P(x,sysY(u)+.19,s*(10-u));[[.15,5],[5,9.8]].forEach(([a,b])=>{brace(pt(x0+.1,a),pt(x1-.1,b),{t:'dv',step:stp,x:x0});brace(pt(x0+.1,b),pt(x1-.1,a),{t:'dv',step:stp,x:x0})});
+ const z=s*10;brace(P(x0+.16,.5,z),P(x1-.16,H-.4,z),{t:'wv',step:stp,x:x0,side:s});brace(P(x0+.16,H-.4,z),P(x1-.16,.5,z),{t:'wv',step:stp,x:x0,side:s})})});
+[0,30].forEach(gx=>[-5,0,5].forEach(z=>{const top=Math.min(sysY(10-Math.abs(z))-.213,RIDGE-.37);member('HEA160',P(gx,.17,z),P(gx,top,z),UX,M.steel,{t:'giebel',step:6,g:gx,x:gx})}));
+const WH=[1.5,3.5,5.3];
+[-1,1].forEach(s=>WH.forEach(h=>{for(let k=0;k<5;k++)member('UPE140',P(FR[k]-(k===0?.22:0),h,s*10.215),P(FR[k+1]+(k===4?.22:0),h,s*10.215),UZ,M.steel2,{t:'wr',step:6,side:s,x:FR[k]})}));
+[0,30].forEach(gx=>{const xx=gx===0?-.22:30.22;WH.forEach(h=>[[-10.15,-5],[-5,0],[0,5],[5,10.15]].forEach(([z0,z1])=>{if(gx===0&&h===1.5&&z0===0)return;member('UPE140',P(xx,h,z0),P(xx,h,z1),UX,M.steel2,{t:'wr',step:6,g:gx,x:gx})}))});
+/* Torrahmen in Achse 1 zwischen Giebelstütze z=0 und z=5: 4 m breit, 3 m hoch */
+[[.5],[4.5]].forEach(([z])=>member('UPE140',P(-.22,.17,z),P(-.22,3.32,z),UX,M.steel2,{t:'tor',step:6,g:0,x:0}));
+member('UPE140',P(-.22,3.32,.43),P(-.22,3.32,4.57),UX,M.steel2,{t:'tor',step:6,g:0,x:0});
+const rolltor=boxP(.06,3,4,-.34,1.75,2.5,M.tor,{t:'tor',step:8,g:0,x:0});rolltor.userData.roll=1;
+function quad(A,B,Cc,D,uv,mat,ud){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([A,B,Cc,A,Cc,D].flatMap(v=>[v.x,v.y,v.z]),3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute([0,1,2,0,2,3].flatMap(i=>uv[i]),2));g.computeVertexNormals();return add(new THREE.Mesh(g,mat),ud)}
+[-1,1].forEach(s=>{const yR=u=>sysY(u)+.378,zR=u=>s*(10-u),v=u=>u/COS;
+ quad(P(-.3,yR(-.3),zR(-.3)),P(30.3,yR(-.3),zR(-.3)),P(30.3,yR(10),0),P(-.3,yR(10),0),[[-.3,v(-.3)],[30.3,v(-.3)],[30.3,v(10)],[-.3,v(10)]],M.roof,{t:'blech',sub:'dach',step:8,side:s});
+ const z=s*10.3;quad(P(-.3,.25,z),P(30.3,.25,z),P(30.3,H+.38,z),P(-.3,H+.38,z),[[-.3,.25],[30.3,.25],[30.3,H+.38],[-.3,H+.38]],M.wall,{t:'blech',sub:'laengs',step:8,side:s})});
+[0,30].forEach(gx=>{const sh=new THREE.Shape();sh.moveTo(-10.3,.25);sh.lineTo(10.3,.25);sh.lineTo(10.3,H+.38);sh.lineTo(0,RIDGE+.38);sh.lineTo(-10.3,H+.38);sh.closePath();
+ if(gx===0){const hole=new THREE.Path();hole.moveTo(.5,.25);hole.lineTo(4.5,.25);hole.lineTo(4.5,3.25);hole.lineTo(.5,3.25);hole.closePath();sh.holes.push(hole)}
+ const g=new THREE.ShapeGeometry(sh);g.rotateY(-Math.PI/2);const m=new THREE.Mesh(g,M.wall);m.position.x=gx===0?-.3:30.3;add(m,{t:'blech',sub:'giebel',step:8,g:gx})});
+/* Autokran (ab Level 7 sichtbar) */
+const KR={};{const fx=15,fz=-25.6;
+ boxP(3,1.4,7,fx,1.1,fz-1.5,M.kran,{t:'kran',step:0,sh:true});boxP(2.4,1.2,2.4,fx,2.4,fz,M.kran,{t:'kran',step:0});
+ [-1,1].forEach(i=>[-1,1].forEach(j=>boxP(.4,.25,.4,fx+i*1.9,.15,fz-1.5+j*3.2,M.bolt,{t:'kran',step:0})));
+ KR.boom=bar(.5,.5,P(fx,3,fz),P(fx,20,-10.6),UX,M.kran,{t:'boom',step:0});}
+
+/* Lastpfeile */
+const ARR={};
+function arrows(k,list){const g=new THREE.Group();list.forEach(([o,d])=>g.add(new THREE.ArrowHelper(d.clone().normalize(),o,2.2,0xff7a1a,.7,.4)));g.visible=false;S.add(g);ARR[k]=g}
+arrows('schnee',[5,15,25].flatMap(x=>[-5,5].map(z=>[P(x,RIDGE+3.4,z),P(0,-1,0)])));
+arrows('quer',[4,10,16,22,28].flatMap(x=>[2,4.5].map(y=>[P(x,y,13.2),P(0,0,-1)])));
+arrows('laengs',[-6,0,6].flatMap(z=>[2,4.5].map(y=>[P(-3.4,y,z),P(1,0,0)])));
+
+/* Beschriftungen */
+const LBS=[];
+const label=(html,p,cls,grp)=>{const e=document.createElement('div');e.className='lb '+cls;e.innerHTML=html;LB.appendChild(e);const o={e,p,grp};LBS.push(o);return o};
+const dropLabels=g=>{for(let i=LBS.length-1;i>=0;i--)if(LBS[i].grp===g){LBS[i].e.remove();LBS.splice(i,1)}};
+FR.forEach((x,i)=>label(i+1,P(x,.02,13.8),'ax'));label('A',P(-3.8,.02,10),'ax');label('B',P(-3.8,.02,-10),'ax');
+const tag=label('',P(0,0,0),'tg');tag.e.style.opacity=0;let tagT=0;
+function showTag(t,p){tag.e.textContent=t;tag.p=p.clone();tag.e.style.opacity=1;tagT=2.5}
+
+/* Aufgaben-Dreieck und Probestab */
+const TRI=new THREE.Group();S.add(TRI);let curT=null,probeObj=null;
+const lineMat=new THREE.MeshBasicMaterial({color:0x1b1d20}),qMat=new THREE.MeshBasicMaterial({color:0xf2c200}),okDot=new THREE.MeshBasicMaterial({color:0x1f7a45});
+function tube(A,B,r,mat,grp){const m=rod(A,B,r,mat);grp.add(m);return m}
+function triFor(){return LV[st.lv-1].tasks.find(t=>t.type==='len'&&!st.done[t.id])||null}
+hook.tri=()=>{while(TRI.children.length)TRI.remove(TRI.children[0]);probeObj=null;dropLabels('tri');dropLabels('pr');curT=triFor();if(!curT)return;const t=curT,[p0,p1,p2]=t.tri.map(a=>P(...a)),sc=t.scale||1,u=t.unit;
+ const f=x=>fmt(x,x%1?2:0)+' '+u;const A=t.art==='A';
+ // Dreieck: p0-p2 und p2-p1 sind Katheten bei A; bei B ist p0-p1 gesucht (Kathete), p1-p2 Hypotenuse
+ const fill=new THREE.Mesh(new THREE.BufferGeometry().setFromPoints([p0,p1,p2]),new THREE.MeshBasicMaterial({color:0xfff59d,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));fill.geometry.computeVertexNormals();TRI.add(fill);
+ const r=.06*Math.max(1,p0.distanceTo(p1)/8);
+ if(A){tube(p0,p2,r,lineMat,TRI);tube(p2,p1,r,lineMat,TRI);tube(p0,p1,r*.7,qMat,TRI);
+  label(t.names[0]+': '+f(t.a),p0.clone().lerp(p2,.5),'tri','tri');label(t.names[1]+': '+f(t.b),p2.clone().lerp(p1,.5),'tri','tri');label(t.names[2]+': ?',p0.clone().lerp(p1,.5),'tri q','tri')}
+ else{tube(p2,p0,r,lineMat,TRI);tube(p2,p1,r,lineMat,TRI);tube(p0,p1,r*.7,qMat,TRI);
+  label(t.names[0]+': '+f(t.c),p2.clone().lerp(p1,.5),'tri','tri');label(t.names[1]+': '+f(t.b),p2.clone().lerp(p0,.5),'tri','tri');label(t.names[2]+': ?',p0.clone().lerp(p1,.5),'tri q','tri')}
+ const dot=new THREE.Mesh(new THREE.SphereGeometry(r*2.6,16,12),okDot);dot.position.copy(p1);TRI.add(dot);
+ // rechter Winkel
+ const a1=(A?p0:p0).clone().sub(p2).normalize(),a2=(A?p1:p1).clone().sub(p2).normalize(),s=Math.min(p0.distanceTo(p2),p1.distanceTo(p2))*.12;
+ const q1=p2.clone().addScaledVector(a1,s),q2=p2.clone().addScaledVector(a1,s).addScaledVector(a2,s),q3=p2.clone().addScaledVector(a2,s);
+ if(A){tube(q1,q2,r*.4,lineMat,TRI);tube(q2,q3,r*.4,lineMat,TRI)}else{const b1=p0.clone().sub(p2).normalize(),b2=p1.clone().sub(p0).normalize(),w1=p0.clone().addScaledVector(b2,s),w2=w1.clone().addScaledVector(b1.clone().negate(),s),w3=p0.clone().addScaledVector(b1.clone().negate(),s);tube(w1,w2,r*.4,lineMat,TRI);tube(w2,w3,r*.4,lineMat,TRI)}
+ if(t.kran)KR.tip=null;
+ hook.view('auf')};
+hook.probe=(t,v,ok)=>{if(probeObj){TRI.remove(probeObj);probeObj=null}dropLabels('pr');if(t!==curT)return;const [p0,p1]=t.tri.map(a=>P(...a)),sc=t.scale||1,d=p1.clone().sub(p0).normalize(),L=Math.min(v/sc,p0.distanceTo(p1)*2.2),end=p0.clone().addScaledVector(d,L);
+ const r=.11*Math.max(1,p0.distanceTo(p1)/8);probeObj=rod(p0,end,r,ok?M.probeOk:M.probe);TRI.add(probeObj);
+ label('Dein Stab: '+fmt(v,t.d)+' '+t.unit,end,'tri pr','pr');
+ if(t.kran&&KR.boom){/* Ausleger folgt der eingegebenen Höhe */}
+ if(!RM){probeObj.scale.set(1,1,.02);probeObj.userData.grow=performance.now()}};
+
+/* Sichtbarkeit und Materialien */
+let hlUntil=0;
+hook.apply=()=>{const lim=st.built;const C2=st.lv===8&&LA.c&&CASES[LA.c];const now=performance.now();
+ for(const m of parts){const u=m.userData;let on=u.step<=lim;if(u.t==='kran')on=st.lv===7;m.visible=on;if(u.proxy)continue;
+  let mt=u.base;if(u.hl&&now<u.hl&&u.t!=='blech')mt=M.newm;
+  if(C2){const gi=C2.chain.findIndex(g=>g[1](u));mt=gi<0?M.ghost:gi<LA.idx?M.hlDone:gi===LA.idx?M.hlCur:u.base}
+  m.material=mt}
+ if(KR.boom)KR.boom.visible=st.lv===7&&!!st.done['7a'];
+ Object.entries(ARR).forEach(([k,g])=>g.visible=st.lv===8&&LA.c===k)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,drops=[];
+hook.anim=n=>{const now=performance.now();for(const m of parts){const u=m.userData;if(u.step===n&&u.t!=='fund'&&u.t!=='kran'){u.hl=now+2600;hlUntil=Math.max(hlUntil,now+2700);if(RM)continue;u.t0=now+(n===5?(u.x||0)*45:0);u.lift=u.t==='blech'?1.5:4;m.position.y=u.by+u.lift;if(!drops.includes(m))drops.push(m)}}hook.apply()};
+let torOpen=0;hook.open=()=>{LA.c=null;LA.play=false;hook.apply();torOpen=performance.now();hook.view('giebel')};
+if(st.done['8c'])torOpen=1;
+
+/* Antippen */
+const RC=new THREE.Raycaster();let down=null;
+function resolve(h){const u=h.object.userData,p=h.point;let t=u.t;
+ if((t==='stuetze'||t==='riegel')&&FR.some(x=>Math.hypot(p.x-x,p.y-5.9,Math.abs(p.z)-9.9)<1.1))t='ecke';
+ if(t==='riegel'&&Math.abs(p.z)<.8)t='first';
+ if((t==='stuetze'||t==='giebel')&&p.y<.45)t='fuss';return t}
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;down=null;const r=cv.getBoundingClientRect();
+ RC.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},C);
+ const hit=RC.intersectObjects(parts.filter(m=>m.visible&&m.material!==M.ghost),false)[0];if(!hit)return;const k=resolve(hit);if(PARTS[k])showTag(PARTS[k],hit.point)});
+
+/* Ansichten */
+const VIEWS={ueber:[P(-19,19,33),P(15,2.5,0)],giebel:[P(-31,6,0),P(15,4,0)],laengs:[P(15,6,48),P(15,4,0)],oben:[P(15,62,1),P(15,0,0)],kran:[P(55,20,-28),P(15,9,-14)]};
+let anim=null,started=false;
+function triView(){const t=curT;if(!t)return VIEWS[LV[st.lv-1].view]||VIEWS.ueber;const ps=t.tri.map(a=>P(...a)),c=ps[0].clone().add(ps[1]).add(ps[2]).multiplyScalar(1/3);
+ const size=Math.max(ps[0].distanceTo(ps[1]),ps[1].distanceTo(ps[2]),ps[0].distanceTo(ps[2]));const dir=P(...t.cam).normalize();return [c.clone().addScaledVector(dir,size*1.9+2),c]}
+hook.view=k=>{$$('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));const [p,t]=k==='auf'?triView():VIEWS[k]||VIEWS.ueber,asp=C.aspect||1.5,f=asp<1.1?1.1/asp:1,pos=t.clone().add(p.clone().sub(t).multiplyScalar(f));
+ if(RM||!started){C.position.copy(pos);CT.target.copy(t);return}anim={p0:C.position.clone(),t0:CT.target.clone(),p1:pos,t1:t.clone(),s:performance.now()}};
+$$('[data-v]').forEach(b=>b.onclick=()=>hook.view(b.dataset.v));
+
+function dark(){const dt=document.documentElement.dataset.theme;return dt==='dark'||(dt!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)}
+function theme(){const dk=dark();S.background=new THREE.Color(dk?0x1b1e22:0xe8ecef);ground.material.color.set(dk?0x3b3d3f:0xbcb6a4);axM.color.set(dk?0xa3a9b0:0x5f656c)}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);theme();
+
+let W=1,Hh=1;
+function size(){W=fig.clientWidth;Hh=fig.clientHeight;R.setSize(W,Hh,false);C.aspect=W/Hh;C.updateProjectionMatrix()}
+new ResizeObserver(size).observe(fig);size();
+hook.apply();hook.tri();if(!curT)hook.view(LV[st.lv-1].view);started=true;
+const tmp=new THREE.Vector3();let last=performance.now(),hlDone=true;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(anim){let u=Math.min(1,(now-anim.s)/900);u=u<.5?2*u*u:1-((-2*u+2)**2)/2;C.position.lerpVectors(anim.p0,anim.p1,u);CT.target.lerpVectors(anim.t0,anim.t1,u);if(u>=1)anim=null}
+ for(let i=drops.length-1;i>=0;i--){const m=drops[i],u=m.userData,k=(now-u.t0)/650;if(k<0){m.position.y=u.by+u.lift;continue}if(k>=1){m.position.y=u.by;drops.splice(i,1);continue}m.position.y=u.by+u.lift*(1-(1-(1-k)**3))}
+ if(hlUntil&&now>hlUntil){hlUntil=0;hook.apply()}
+ if(probeObj&&probeObj.userData.grow){const k=Math.min(1,(now-probeObj.userData.grow)/600);probeObj.scale.set(1,1,Math.max(.02,k));if(k>=1)probeObj.userData.grow=0}
+ if(torOpen){const k=torOpen===1?1:Math.min(1,(now-torOpen)/2500);rolltor.scale.y=Math.max(.04,1-k*.96);rolltor.position.y=.25+3*rolltor.scale.y/2+3*(1-rolltor.scale.y)}
+ if(st.lv===8&&LA.play&&LA.c){M.hlCur.emissiveIntensity=.45+.35*Math.sin(now/160);LA.t+=dt;if(LA.t>1.4){LA.t=0;LA.idx++;if(LA.idx>=CASES[LA.c].chain.length)LA.play=false;redrawLast();hook.apply()}}else M.hlCur.emissiveIntensity=.6;
+ if(tagT>0){tagT-=dt;if(tagT<=0)tag.e.style.opacity=0}
+ CT.update();R.render(S,C);
+ for(const o of LBS){if(o===tag&&tagT<=0)continue;tmp.copy(o.p).project(C);if(tmp.z>1||tmp.z<-1){o.e.style.display='none';continue}o.e.style.display='';
+  o.e.style.transform='translate('+((tmp.x+1)/2*W).toFixed(1)+'px,'+((1-tmp.y)/2*Hh).toFixed(1)+'px) translate(-50%,'+(o===tag?'-140%':'-50%')+')'}}
+requestAnimationFrame(loop);
+window.__halle={st,hook,LV};
+})();
+</script>
+</body>
+</html>
