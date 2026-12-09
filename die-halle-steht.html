@@ -67,7 +67,7 @@ input.code{width:56px;text-align:center;font-size:24px;font-weight:700}
 .hints button{min-height:36px;font-size:14px;border-radius:999px;padding:0 12px}
 .hint{background:var(--bg);border:1.5px dashed var(--mut);border-radius:8px;padding:8px 12px;margin-top:8px}
 .formel{font-size:18px;font-weight:600;white-space:nowrap;overflow-x:auto}
-svg.skizze{width:100%;max-width:300px;height:auto;display:block;margin:4px 0 6px}
+svg.skizze{width:100%;max-width:300px;height:auto;display:block;margin:4px 0 6px;background:#fff;border-radius:8px}
 .pool{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .pool button{min-height:40px;font-size:14px;padding:4px 10px;line-height:1.25}
 .slots{display:grid;gap:5px;margin-bottom:8px;counter-reset:n}
@@ -123,8 +123,8 @@ svg.skizze{width:100%;max-width:300px;height:auto;display:block;margin:4px 0 6px
 <div class="k" id="rK"></div>
 </div>
 <section id="schein"></section>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
