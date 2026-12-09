@@ -195,7 +195,7 @@ const LV=[
  {t:'Dach und Lastweg',view:'ueber',intro:'Das Dach ist drauf, die Halle steht! Jetzt kommt der Winter. Wohin geht der Schnee auf dem Dach? Verfolge den Lastweg bis ins Fundament.',
   tasks:[
   {id:'8a',type:'order',q:'Schnee liegt auf dem Dach. Bringe den Lastweg in die richtige Reihenfolge, von oben nach unten.',items:['Trapezblech','Pfette','Rahmenriegel','Rahmenecke','Rahmenstütze','Fußplatte mit Ankerbolzen','Fundament'],why:'Vom Blech über Pfetten und Rahmen bis ins Fundament und weiter in den Baugrund. Schau dir die Animation an.',play:'schnee'},
-  {id:'8b',type:'last',q:'Schau dir auch an, wie der Wind von der Seite und auf den Giebel läuft. Tippe auf eine Belastung.',why:''},
+  {id:'8b',type:'last',q:'Schau dir auch an, wie der Wind auf die Längswand und auf den Giebel läuft. Tippe auf eine Windlast.',why:''},
   {id:'8c',type:'code',q:'Das Hallentor hat ein Zahlenschloss. Der Code sind deine vier Schlüsselziffern aus Level 2, 4, 6 und 7, in dieser Reihenfolge.',why:'Klack! Das Tor rollt hoch. Die Halle ist abgenommen.'}],
   step:[]}
 ];
@@ -242,7 +242,7 @@ function render(){const L=LV[st.lv-1],n=st.lv;
  L.tasks.map(t=>'<div class="task" id="t'+t.id+'"></div>').join('')+
  '<div id="lvEnd"></div>'+
  '<div class="row" style="margin-top:14px"><button id="prev"'+(n===1?' disabled':'')+'>Zurück</button><button id="next" class="pri"'+(n===8||!unlocked(n+1)?' disabled':'')+'>Nächstes Level</button></div>'+
- '<p class="note">Beispielhalle 30 m × 20 m, Rahmenabstand 6 m, Traufhöhe 6 m. Die Profile sind Beispielwerte und nicht statisch bemessen. Die Seite speichert nur deinen Spielstand im Browser und sendet keine Daten. Herr Schobert · Technische Mathematik zum Entdecken, Band 1 · v1.0</p>';
+ '<p class="note">Beispielhalle 30 m × 20 m, Rahmenabstand 6 m, Traufhöhe 6 m. Die Profile sind Beispielwerte und nicht statisch bemessen. Die Seite speichert nur deinen Spielstand im Browser und sendet keine Daten. Herr Schobert · Technische Mathematik zum Entdecken, Band 1 · v1.1</p>';
  $$('#panel [data-l]').forEach(b=>b.onclick=()=>goLevel(+b.dataset.l));
  $('#prev').onclick=()=>goLevel(n-1);$('#next').onclick=()=>goLevel(n+1);
  $('#vor').onclick=()=>vorlesen(L.t+'. '+L.intro.replace(/[„“]/g,'')+' '+L.tasks.filter(t=>!st.done[t.id]).map(t=>typeof t.q==='function'?'':t.q).join(' '));
@@ -275,6 +275,10 @@ function rechnung(t,a,b,c){const u=t.unit,d=t.d,f=x=>fmt(x,x%1?2:0);
  if(t.art==='A'){const r=Math.sqrt(sq(a)+sq(b));return '<p class="formel">c = √(a² + b²)</p><p class="formel">c = √('+f(a)+'² + '+f(b)+'²)</p><p class="formel">c = √('+tz(fmt(sq(a),sq(a)%1?4:0))+' + '+tz(fmt(sq(b),sq(b)%1?4:0))+')</p><p class="formel">c ≈ '+fmt(r,d)+' '+u+'</p>'}
  const r=Math.sqrt(sq(c)-sq(b));return '<p class="formel">a = √(c² − b²)</p><p class="formel">a = √('+f(c)+'² − '+f(b)+'²)</p><p class="formel">a = √('+tz(fmt(sq(c),sq(c)%1?4:0))+' − '+tz(fmt(sq(b),sq(b)%1?4:0))+')</p><p class="formel">a ≈ '+fmt(r,d)+' '+u+'</p>'}
 const rezept=t=>t.art==='A'?'<p style="margin:0"><b>Rezept A</b> – die schräge Seite ist gesucht: rechne <b>plus</b>.</p><p class="formel">schräge Seite = √(gerade Seite 1² + gerade Seite 2²)</p><p style="margin:0">Tasten: √ ( Zahl x² + Zahl x² ) =</p>':'<p style="margin:0"><b>Rezept B</b> – eine gerade Seite ist gesucht: rechne <b>minus</b>. Die schräge Seite steht vorne.</p><p class="formel">gerade Seite = √(schräge Seite² − andere gerade Seite²)</p><p style="margin:0">Tasten: √ ( schräge Seite x² − Zahl x² ) =</p>';
+const denk=t=>'<p style="margin:0"><b>Denkanstoß:</b> Such im gelben Dreieck den rechten Winkel. Die Seite gegenüber ist die schräge Seite. Frag dich: Ist die schräge Seite schon bekannt oder ist sie gesucht?</p>';
+const beispiel=t=>t.art==='A'?'<p style="margin:8px 0 0"><b>Beispiel mit anderen Zahlen:</b> Ein Rahmen ist 1,20 m breit und 0,90 m hoch. Diagonale = √(1,20² + 0,90²) = √(1,44 + 0,81) = √2,25 = 1,50 m.</p><p style="margin:4px 0 0">Mach es mit deinen Zahlen genauso.</p>':'<p style="margin:8px 0 0"><b>Beispiel mit anderen Zahlen:</b> Eine Strebe ist 1,30 m lang (schräg) und reicht 0,50 m waagerecht. Höhe = √(1,30² − 0,50²) = √(1,69 − 0,25) = √1,44 = 1,20 m.</p><p style="margin:4px 0 0">Mach es mit deinen Zahlen genauso.</p>';
+function ersterSchritt(t){const z=t.art==='A'?t.a:t.c,u=t.unit,f=x=>fmt(x,x%1?2:0),q=tz(fmt(sq(z),sq(z)%1?4:0));
+ return '<p style="margin:0"><b>Erster Schritt:</b> '+f(z)+'² = '+q+'. Rechne die zweite Zahl genauso hoch 2. Dann '+(t.art==='A'?'<b>plus</b>':'<b>minus</b>')+', dann die Wurzel. Runde zum Schluss.</p>'}
 function ansOf(t,a,b,c){return t.art==='A'?Math.sqrt(sq(a)+sq(b)):Math.sqrt(sq(c)-sq(b))}
 function fehler(t,v,a,b,c,ans){const near=(x,tol)=>Math.abs(v-x)<=tol,tol=Math.max(.02,ans*.003);
  for(const e of (t.extra||[]))if(near(e[0],.03*Math.max(1,e[0]/10)))return e[1];
@@ -295,10 +299,12 @@ function drawTask(t){const el=$('#t'+t.id);if(!el)return;const q=typeof t.q==='f
   el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===0)return solved(t);b.classList.add('bad');const f=el.querySelector('.fb');f.className='fb bad';f.textContent=(t.fb&&t.fb[i])||'Noch nicht. Versuch es noch einmal.'})}
  else if(t.type==='len'){const n=st.lv;
   el.innerHTML=head+skizze(t)+'<div class="row"><input inputmode="decimal" autocomplete="off" aria-label="Ergebnis in '+t.unit+'"><span>'+t.unit+'</span><button class="ck pri">Kran: einheben!</button></div><p class="fb" aria-live="polite"></p>'+
-   '<div class="hints"><button class="h1">Tipp: Welches Rezept?</button><button class="h2">Tipp: Rechenweg</button></div><div class="hb"></div><p class="kick" style="font-size:13px;margin-top:6px">Jeder Tipp kostet einen Stern, aber nie den Fortschritt.</p>';
+   '<div class="hints"><button class="h1">Tipp 1: Denkanstoß</button><button class="h2" disabled>Tipp 2: Rezept und Beispiel</button><button class="h3" disabled>Tipp 3: Erster Schritt</button></div><div class="hb"></div><p class="kick" style="font-size:13px;margin-top:6px">Die Tipps verraten nie das Ergebnis. Jeder Tipp kostet einen Stern, aber nie den Fortschritt.</p>';
   const inp=el.querySelector('input'),f=el.querySelector('.fb'),hb=el.querySelector('.hb');
-  el.querySelector('.h1').onclick=()=>{useHint();hb.innerHTML='<div class="hint">'+rezept(t)+'</div>'};
-  el.querySelector('.h2').onclick=()=>{useHint();hb.innerHTML='<div class="hint">'+rezept(t)+'<p style="margin:8px 0 0"><b>So rechnest du:</b></p>'+rechnung(t,t.a,t.b,t.c)+'</div>'};
+  const tip=(k,html)=>{useHint();hb.insertAdjacentHTML('beforeend','<div class="hint">'+html+'</div>');const b=el.querySelector('.h'+k);b.disabled=true;const nx=el.querySelector('.h'+(k+1));if(nx)nx.disabled=false};
+  el.querySelector('.h1').onclick=()=>tip(1,denk(t));
+  el.querySelector('.h2').onclick=()=>tip(2,rezept(t)+beispiel(t));
+  el.querySelector('.h3').onclick=()=>tip(3,ersterSchritt(t));
   const ck=()=>{const v=num(inp.value);if(isNaN(v)||v<=0){f.className='fb bad';f.textContent='Gib eine Zahl ein, zum Beispiel 12,34.';return}
    const ans=ansOf(t,t.a,t.b,t.c),ok=Math.abs(v-+ans.toFixed(t.d))<=(t.d?.0101:1.01);hook.probe(t,v,ok);
    if(ok){f.className='fb ok';f.textContent='Passt! Der Kran hebt ein.';setTimeout(()=>solved(t),900);return}
@@ -311,13 +317,13 @@ function drawTask(t){const el=$('#t'+t.id);if(!el)return;const q=typeof t.q==='f
    b.classList.add('bad');const f=el.querySelector('.fb');f.className='fb bad';f.textContent='Rechne den Unterschied aus: größere Diagonale minus kleinere Diagonale. Vergleiche mit 2 mm.'})}
  else if(t.type==='order'){const O=ORD[t.id]||(ORD[t.id]={pool:shuffle(t.items.map((x,i)=>i)),placed:[],bad:[]});
   const free=O.pool.filter(i=>!O.placed.includes(i));
-  el.innerHTML=head+'<div class="slots">'+(O.placed.length?O.placed.map((i,k)=>'<button data-r="'+k+'" class="'+(O.bad.includes(k)?'bad':'')+'">'+t.items[i]+'</button>').join(''):'<p class="empty">Tippe unten die Karten in der richtigen Reihenfolge an.</p>')+'</div>'+
+  el.innerHTML=head+'<div class="slots">'+(O.placed.length?O.placed.map((i,k)=>'<button data-r="'+k+'">'+t.items[i]+'</button>').join(''):'<p class="empty">Tippe unten die Karten in der richtigen Reihenfolge an.</p>')+'</div>'+
    '<div class="pool">'+free.map(i=>'<button data-a="'+i+'">'+t.items[i]+'</button>').join('')+'</div>'+
    '<div class="row"><button class="ck"'+(free.length?' disabled':'')+'>Prüfen</button></div><p class="fb" aria-live="polite"></p>'+
-   '<details style="margin-top:8px"><summary>Hilfe</summary><p style="margin:4px 0 0">Frag bei jedem Bauteil: <b>Worauf liegt es?</b> Das nächste Bauteil ist das, worauf es liegt. Ganz oben liegt das Blech.</p></details>';
+   '<details style="margin-top:8px"><summary>Hilfe</summary><p style="margin:4px 0 0"><b>Denkanstoß:</b> Der Schnee drückt von oben. Frag bei jedem Bauteil: <b>Worauf liegt es? Wer trägt es?</b></p><p style="margin:4px 0 0"><b>Nachschauen:</b> Dreh das 3D-Bild und tippe auf die Bauteile. Dann siehst du ihren Namen und wo sie sitzen.</p></details>';
   el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{O.placed.push(+b.dataset.a);O.bad=[];drawTask(t)});
   el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{O.placed.splice(+b.dataset.r,1);O.bad=[];drawTask(t)});
-  el.querySelector('.ck').onclick=()=>{O.bad=O.placed.map((i,k)=>i===k?-1:k).filter(k=>k>=0);if(!O.bad.length){startLast(t.play);return solved(t)}drawTask(t);const f=$('#t'+t.id+' .fb');f.className='fb bad';f.textContent=O.bad.length+' '+(O.bad.length===1?'Karte steht':'Karten stehen')+' noch falsch (rot). Tippe sie an, um sie zurückzulegen.'}}
+  el.querySelector('.ck').onclick=()=>{O.bad=O.placed.map((i,k)=>i===k?-1:k).filter(k=>k>=0);if(!O.bad.length){startLast(t.play);return solved(t)}drawTask(t);const f=$('#t'+t.id+' .fb');f.className='fb bad';f.textContent=(O.placed.length-O.bad.length)+' von '+O.placed.length+' Karten stehen schon richtig. Tippe eine Karte an, um sie zurückzulegen. Prüf mit der Frage „Worauf liegt es?“.'}}
  else if(t.type==='last'){el.className='task'+(st.done[t.id]?' done':'');el.innerHTML=head;lastBox(el,false)}
  else if(t.type==='code'){el.innerHTML=head+'<div class="row">'+[0,1,2,3].map(i=>'<input class="code" maxlength="1" inputmode="numeric" aria-label="Ziffer '+(i+1)+'">').join('')+'<button class="ck pri">Tor öffnen</button></div><p class="fb" aria-live="polite"></p>';
   const ins=[...el.querySelectorAll('input')];ins.forEach((x,i)=>x.oninput=()=>{if(x.value&&ins[i+1])ins[i+1].focus()});
@@ -325,7 +331,7 @@ function drawTask(t){const el=$('#t'+t.id);if(!el)return;const q=typeof t.q==='f
    if(c===CODE){hook.open();return solved(t)}const tr=[...c].filter((x,i)=>x===CODE[i]).length;f.className='fb bad';f.textContent=c.length<4?'Es fehlen noch Ziffern.':tr+' von 4 Ziffern stimmen. Schau in die Level 2, 4, 6 und 7.'}}}
 
 function lastBox(el,small){const C=LA.c&&CASES[LA.c];const box=document.createElement('div');
- box.innerHTML='<div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+Object.entries(CASES).map(([k,c])=>'<button data-c="'+k+'" aria-pressed="'+(LA.c===k)+'">'+c.n+'</button>').join('')+'</div>'+
+ box.innerHTML='<div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+Object.entries(CASES).map(([k,c])=>(k==='schnee'&&!st.done['8a'])?'<button disabled title="Erst die Aufgabe oben lösen">'+c.n+' (nach der Aufgabe oben)</button>':'<button data-c="'+k+'" aria-pressed="'+(LA.c===k)+'">'+c.n+'</button>').join('')+'</div>'+
  (C?'<ol class="chain">'+C.chain.map((g,i)=>'<li class="'+(i<LA.idx?'done':i===LA.idx?'cur':'')+'">'+g[0]+'</li>').join('')+'<li class="end">Baugrund</li></ol><p style="margin:0">'+C.d+'</p>':'');
  el.appendChild(box);box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>startLast(b.dataset.c))}
 function startLast(c){LA.c=c;LA.idx=0;LA.t=0;LA.play=true;const t=ALLT.find(x=>x.id==='8b');if(c!=='schnee'&&!st.done['8b']){st.done['8b']=true;save()}
@@ -337,17 +343,17 @@ function uebung(t){const el=$('#u'+t.id);if(!el)return;const P=PR[t.id];
  if(P.i>=P.v.length){el.innerHTML='<div class="ueb"><p class="fb ok">Übung fertig: '+P.ok+' von '+P.v.length+' im ersten Versuch richtig.</p><button class="u0">Noch einmal üben</button></div>';el.querySelector('.u0').onclick=()=>{PR[t.id]={i:0,ok:0,v:shuffle(t.alt)};uebung(t)};return}
  const [x,y]=P.v[P.i],u=t.unit,A=t.art==='A',a=A?x:0,b=y,c=A?0:x,ans=ansOf(t,a,b,c),f=z=>fmt(z,z%1?2:0);
  const q=A?t.names[0]+' '+f(x)+' '+u+', '+t.names[1]+' '+f(y)+' '+u+'. Berechne: '+t.names[2]+'.':t.names[0]+' '+f(x)+' '+u+', '+t.names[1]+' '+f(y)+' '+u+'. Berechne: '+t.names[2]+'.';
- el.innerHTML='<div class="ueb"><p class="kick">Übung '+(P.i+1)+' von '+P.v.length+' · '+(A?'Rezept A':'Rezept B')+'</p><p style="margin:2px 0 8px">'+q+(t.d?' Runde auf zwei Nachkommastellen.':'')+'</p><div class="row"><input inputmode="decimal" autocomplete="off" aria-label="Übungsergebnis"><span>'+u+'</span><button class="ck">Prüfen</button><button class="zg">Lösung zeigen</button></div><p class="fb" aria-live="polite"></p></div>';
+ el.innerHTML='<div class="ueb"><p class="kick">Übung '+(P.i+1)+' von '+P.v.length+' · '+(A?'Rezept A':'Rezept B')+'</p><p style="margin:2px 0 8px">'+q+(t.d?' Runde auf zwei Nachkommastellen.':'')+'</p><div class="row"><input inputmode="decimal" autocomplete="off" aria-label="Übungsergebnis"><span>'+u+'</span><button class="ck">Prüfen</button><button class="zg">Tipp: erster Schritt</button></div><p class="fb" aria-live="polite"></p></div>';
  const inp=el.querySelector('input'),fb=el.querySelector('.fb');let first=true;
  const ck=()=>{const v=num(inp.value);if(isNaN(v)){fb.className='fb bad';fb.textContent='Gib eine Zahl ein.';return}
   if(Math.abs(v-+ans.toFixed(t.d))<=(t.d?.0101:1.01)){if(first)P.ok++;fb.className='fb ok';fb.textContent='Richtig: '+fmt(ans,t.d)+' '+u+'.';P.i++;setTimeout(()=>uebung(t),1100);return}
   first=false;fb.className='fb bad';fb.textContent=fehler(t,v,a,b,c,ans).replace(/Der Probestab[^.]*\./,'').trim()||'Noch nicht.'};
  el.querySelector('.ck').onclick=ck;inp.onkeydown=e=>{if(e.key==='Enter')ck()};
- el.querySelector('.zg').onclick=()=>{first=false;fb.className='fb';fb.innerHTML=rechnung(t,a,b,c)}}
+ el.querySelector('.zg').onclick=()=>{first=false;fb.className='fb';fb.innerHTML=ersterSchritt({art:A?'A':'B',a,b,c,unit:u})}}
 
 function druck(){const rows=ALLT.filter(t=>t.type==='len').map(t=>{const L=LV.find(l=>l.tasks.includes(t));return '<tr><td>'+L.t+'</td><td>'+t.names[2]+'</td><td>'+fmt(ansOf(t,t.a,t.b,t.c),t.d)+' '+t.unit+'</td></tr>'}).join('');
  $('#schein').innerHTML='<h2>Abnahmeschein · Neue Halle · Metallbau Sauerland GmbH</h2><p>Halle 30 m × 20 m, Traufhöhe 6 m. Alle Längen wurden mit dem Satz des Pythagoras berechnet und im Modell geprüft.</p><table><tr><th>Bauschritt</th><th>Länge</th><th>Ergebnis</th></tr>'+rows+'</table>'+
- '<p>Torrahmen geprüft: Diagonalen '+fmt(st.tor.d1,0)+' mm und '+fmt(st.tor.d2,0)+' mm → '+(Math.abs(st.tor.d1-st.tor.d2)<=2?'winklig':'nachgerichtet')+'. Lastweg Schnee geprüft. Code Hallentor geöffnet.</p><p>Helme gesammelt: '+helme()+' von 24</p><p style="font-size:10pt">Technische Mathematik zum Entdecken, Band 1 · Spiel „Die Halle steht“ v1.0</p>';
+ '<p>Torrahmen geprüft: Diagonalen '+fmt(st.tor.d1,0)+' mm und '+fmt(st.tor.d2,0)+' mm → '+(Math.abs(st.tor.d1-st.tor.d2)<=2?'winklig':'nachgerichtet')+'. Lastweg Schnee geprüft. Code Hallentor geöffnet.</p><p>Helme gesammelt: '+helme()+' von 24</p><p style="font-size:10pt">Technische Mathematik zum Entdecken, Band 1 · Spiel „Die Halle steht“ v1.1</p>';
  window.print()}
 
 /* ---------- Rechner ---------- */

@@ -127,7 +127,7 @@ body:not(.b) .nur-b{display:none}
       <svg class="zeichnung" id="pSvg" viewBox="-60 -5 220 225" role="img" aria-label="Puzzle: Teile in das große Quadrat ziehen" style="touch-action:none"></svg>
       <div class="fb" id="pFb" aria-live="polite"></div>
       <button class="btn" id="pReset">Von vorn</button>
-      <details class="auto"><summary>Hilfe</summary><p>Du musst die Teile nur verschieben, nicht drehen. Das kleine Quadrat liegt am Ende in der Mitte.</p></details>
+      <details class="auto"><summary>Hilfe</summary><p>Du musst die Teile nur verschieben, nicht drehen. Fang mit einem Teil an, das eine 90-Grad-Ecke hat. Welche Ecke vom großen Quadrat passt dazu?</p></details>
     </div>
   </section>
 
@@ -168,7 +168,7 @@ body:not(.b) .nur-b{display:none}
         <div class="wahl"><button id="rJa">winklig</button><button id="rNein">nicht winklig</button></div>
         <div class="fb" id="rFb2" aria-live="polite"></div>
       </div>
-      <details class="auto"><summary>Hilfe</summary><p>Die Diagonale ist die schräge Seite. Rezept A: Breite hoch 2 plus Höhe hoch 2, dann Wurzel. Dann die zwei gemessenen Diagonalen vergleichen.</p></details>
+      <details class="auto"><summary>Hilfe</summary><p>a) Die Diagonale ist die schräge Seite. Ist sie bekannt oder gesucht? Dann weißt du das Rezept. Die Tasten findest du in Station 3 unter „Hilfe“.</p><p>b) Rechne bei den zwei gemessenen Diagonalen: größere minus kleinere. Vergleiche mit dem erlaubten Unterschied.</p></details>
       <button class="btn" id="rNeu">Neuer Rahmen</button>
       <div class="punkte" id="rPunkte">Richtig: 0</div>
     </div>
@@ -193,13 +193,13 @@ body:not(.b) .nur-b{display:none}
         <p>Frau Yıldız hat das Rolltor der Halle mit einem Zahlenschloss gesichert. Löse die vier Rätsel. Jedes gibt eine Ziffer.</p>
       </div>
       <div class="aufg"><p><b>Rätsel 1:</b> An einem rechtwinkligen Dreieck hängen zwei Quadrate mit 36 und 64 Kästchen. Wie lang ist die Seite des großen Quadrats? Die <b>Zehnerstelle</b> ist Ziffer 1.</p>
-        <details><summary>Hilfe</summary><p>36 + 64 = ? Dann Wurzel ziehen.</p></details></div>
+        <details><summary>Hilfe</summary><p>Denk an Station 1: Wie hängen die zwei kleinen Quadrate mit dem großen zusammen? Von der Fläche eines Quadrats kommst du mit der Wurzel zur Seite.</p></details></div>
       <div class="aufg"><p><b>Rätsel 2:</b> Drei Platten aus demselben Blech. Die große wiegt 100 g, die mittlere 64 g. Wie viel Gramm wiegt die kleine? Die <b>Einerstelle</b> ist Ziffer 2.</p>
-        <details><summary>Hilfe</summary><p>klein + mittel = groß. Also rechnest du minus.</p></details></div>
+        <details><summary>Hilfe</summary><p>Gleiches Blech heißt: Die Masse wächst wie die Fläche. Denk an Station 1: Wie hängen die drei Quadrate zusammen?</p></details></div>
       <div class="aufg"><p><b>Rätsel 3:</b> Eine Strebe reicht 2 400 mm waagerecht und 700 mm senkrecht. Wie lang ist sie in mm? Die <b>Tausenderstelle</b> ist Ziffer 3.</p>
-        <details><summary>Hilfe</summary><p>Rezept A: 2 400 hoch 2 plus 700 hoch 2, dann Wurzel.</p></details></div>
+        <details><summary>Hilfe</summary><p>Welche Seite der Strebe ist schräg? Ist sie bekannt oder gesucht? Dann weißt du das Rezept. Beispiel mit anderen Zahlen: 1 200 mm und 900 mm ergeben eine Strebe von 1 500 mm.</p></details></div>
       <div class="aufg"><p><b>Rätsel 4:</b> Erlaubt sind höchstens 2 mm Unterschied. Tor 3: 600 × 800 mm, Diagonalen 1 000 und 1 000 mm. Tor 5: 900 × 1 200 mm, Diagonalen 1 504 und 1 496 mm. Tor 8: 1 000 × 2 400 mm, Diagonalen 2 600 und 2 610 mm. Nur ein Tor ist winklig. Seine <b>Nummer</b> ist Ziffer 4.</p>
-        <details><summary>Hilfe</summary><p>Vergleiche bei jedem Tor die zwei Diagonalen.</p></details></div>
+        <details><summary>Hilfe</summary><p>Rechne bei jedem Tor: größere Diagonale minus kleinere Diagonale. Wie viel Unterschied ist erlaubt?</p></details></div>
       <div class="schloss" role="group" aria-label="Zahlenschloss">
         <input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 1"><input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 2"><input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 3"><input type="text" maxlength="1" inputmode="numeric" aria-label="Ziffer 4">
       </div>
@@ -209,7 +209,7 @@ body:not(.b) .nur-b{display:none}
   </section>
 
   <p><a href="index.html">← Zur Startseite</a></p>
-  <footer>Es werden keine Daten gesendet. Die Seite speichert nur deine Einstellung „Standard / Leicht lesen“ und deine Stempel in deinem Browser. Herr Schobert · Technische Mathematik zum Entdecken, Band 1 · v1.0</footer>
+  <footer>Es werden keine Daten gesendet. Die Seite speichert nur deine Einstellung „Standard / Leicht lesen“ und deine Stempel in deinem Browser. Herr Schobert · Technische Mathematik zum Entdecken, Band 1 · v1.1</footer>
 </div>
 
 <script>
@@ -450,7 +450,7 @@ $("rPruef").onclick = () => {
 function rEntscheid(ja) {
   const ok = ja === R.winklig, diff = Math.abs(R.d1 - R.d2);
   $("rFb2").className = "fb " + (ok ? "ok" : "falsch");
-  $("rFb2").textContent = (ok ? "Richtig. " : "Schau noch mal. ") + `Unterschied: ${fmt(diff)} mm. ` + (R.winklig ? "Höchstens 2 mm: winklig." : "Mehr als 2 mm: nicht winklig. Der Rahmen muss nachgerichtet werden.");
+  $("rFb2").textContent = ok ? `Richtig. Unterschied: ${fmt(diff)} mm. ` + (R.winklig ? "Höchstens 2 mm: winklig." : "Mehr als 2 mm: nicht winklig. Der Rahmen muss nachgerichtet werden.") : "Schau noch mal. Rechne: größere Diagonale minus kleinere Diagonale. Vergleiche das Ergebnis mit 2 mm.";
   $(ja ? "rJa" : "rNein").className = ok ? "ok" : "falsch";
   if (ok) { rPunkte++; $("rPunkte").textContent = "Richtig: " + rPunkte; if (rPunkte >= 3) gibStempel("s4"); }
 }
@@ -469,12 +469,12 @@ function fachwerk(b) {
   if (!B) { B = rnd([3000, 3600, 4200, 5400, 7200]); H = 400 + 50 * Math.floor(Math.random() * 17); }
   const half = B / 2, fw = B / 4, P = H / 2;
   F = { B, H, werte: [
-    { k: "half", n: "halbe Breite", v: half, h: `Der First liegt in der Mitte: <span class="frac" data-say="${fmt(B)} durch 2"><span>${fmt(B)}</span><span>2</span></span>` },
-    { k: "fw", n: "Feldbreite", v: fw, h: `4 Felder: <span class="frac" data-say="${fmt(B)} durch 4"><span>${fmt(B)}</span><span>4</span></span>` },
-    { k: "S", n: "Sparren S", v: Math.hypot(half, H), h: "Dreieck aus halber Breite (waagerecht), Firsthöhe (senkrecht) und Sparren (schräg). Rezept A." },
-    { k: "M", n: "Mittelpfosten M", v: H, h: "Er steht am First. So hoch wie der First." },
-    { k: "P", n: "Pfosten P", v: P, h: `Er steht nach 1 von 2 Feldern: halbe Firsthöhe, <span class="frac" data-say="Firsthöhe durch 2"><span>Firsthöhe</span><span>2</span></span>.` },
-    { k: "D", n: "Diagonale D", v: Math.hypot(fw, P), h: "Dreieck aus 1 Feld (waagerecht), Pfosten P (senkrecht) und Diagonale (schräg). Rezept A." },
+    { k: "half", n: "halbe Breite", v: half, h: "Wo liegt der First? Schau auf die Zeichnung: Er teilt die Spannweite in zwei gleiche Teile." },
+    { k: "fw", n: "Feldbreite", v: fw, h: "Zähl die Felder unten in der Zeichnung. Alle Felder sind gleich breit." },
+    { k: "S", n: "Sparren S", v: Math.hypot(half, H), h: "Such das Dreieck, in dem der Sparren die schräge Seite ist. Welche zwei geraden Seiten hat es? Ist die schräge Seite bekannt oder gesucht?" },
+    { k: "M", n: "Mittelpfosten M", v: H, h: "Wo steht der Mittelpfosten? Von wo bis wo reicht er? Schau, welche Höhe in der Aufgabe steht." },
+    { k: "P", n: "Pfosten P", v: P, h: "Der Sparren steigt gleichmäßig bis zum First. Wie viele Felder sind es vom Auflager bis zur Mitte? Nach wie vielen davon steht P? Welcher Teil der Firsthöhe ist das?" },
+    { k: "D", n: "Diagonale D", v: Math.hypot(fw, P), h: "Such das Dreieck, in dem D die schräge Seite ist. Welche zwei Längen davon hast du oben schon berechnet?" },
   ] };
   $("fText").innerHTML = `Ein Binder ist <b>${fmt(B)} mm</b> breit, die Firsthöhe ist <b>${fmt(H)} mm</b>, er hat <b>4 Felder</b>. Berechne die Längen. Runde auf ganze mm.`;
   const svg = $("fSvg"); svg.innerHTML = "";
@@ -491,7 +491,7 @@ function fachwerk(b) {
   const box = $("fAufg"); box.innerHTML = ""; fGeloest = new Set();
   F.werte.forEach(w => {
     const d = document.createElement("div"); d.className = "aufg";
-    d.innerHTML = `<label for="f_${w.k}">${w.n} in mm</label><input type="text" id="f_${w.k}" inputmode="decimal" autocomplete="off"> <button class="btn">Prüfen</button><div class="fb" aria-live="polite"></div><details class="auto"><summary>Hilfe</summary><p>${w.h}</p><button class="btn loes">Lösung zeigen</button><p class="lz" hidden>${w.n} = ${fmt(w.v)} mm</p></details>`;
+    d.innerHTML = `<label for="f_${w.k}">${w.n} in mm</label><input type="text" id="f_${w.k}" inputmode="decimal" autocomplete="off"> <button class="btn">Prüfen</button><div class="fb" aria-live="polite"></div><details class="auto"><summary>Hilfe</summary><p>${w.h}</p></details>`;
     box.appendChild(d);
     const inp = d.querySelector("input"), fb = d.querySelector(".fb");
     d.querySelector(".btn").onclick = () => {
@@ -499,7 +499,6 @@ function fachwerk(b) {
       if (Math.abs(v - w.v) <= .6) { inp.className = "ok"; fb.className = "fb ok"; fb.textContent = "Richtig."; fGeloest.add(w.k); if (fGeloest.size === 6) { fb.textContent = "Richtig. Alle Stäbe berechnet!"; gibStempel("s5"); } }
       else { inp.className = "falsch"; fb.className = "fb falsch"; fb.textContent = isNaN(v) ? "Gib eine Zahl ein." : (v > 100000 ? "Riesenzahl: Wurzel vergessen?" : "Noch nicht. Schau in die Hilfe."); }
     };
-    d.querySelector(".loes").onclick = () => d.querySelector(".lz").hidden = false;
     if (document.body.classList.contains("b")) d.querySelector("details").open = true;
   });
 }
