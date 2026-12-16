@@ -155,7 +155,7 @@ body:not(.b) .nur-b{display:none}
   </section>
 
   <footer>
-    Übungsseite zum Arbeitsheft „Neue Produktionshalle“, Teil 2, Woche 5 · v1.0 · Werte vereinfacht wie im Heft (Tabelle T10).<br>
+    Übungsseite zum Arbeitsheft „Neue Produktionshalle“, Teil 2, Woche 5 · v1.1 · Werte vereinfacht wie im Heft (Tabelle T10).<br>
     Diese Seite speichert nur deine Einstellung „Standard / Leicht lesen“ in deinem Browser. Es werden keine Daten gesendet.
   </footer>
 </div>
@@ -194,6 +194,11 @@ document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("section").forEach(s => s.classList.toggle("aktiv", s.id === b.dataset.s));
   if (window.speechSynthesis) speechSynthesis.cancel();
 });
+// Direktlink auf eine Übung: woche5.html#s3 oder ?s=s3
+(function () {
+  const z = (location.hash || "").slice(1) || new URLSearchParams(location.search).get("s");
+  const b = z && document.querySelector(`.nav button[data-s="${z}"]`); if (b) b.click();
+})();
 
 // ---------- Vorlesen ----------
 function sprechText(el) {
