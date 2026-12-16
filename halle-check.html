@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallen-Check: Finde den Fehler</title>
+<style>
+:root{color-scheme:light;--blue:#1F4E79;--ink:#1F2937;--grey:#595959;--lblue:#EEF4FA;--green:#1B5E20;--lgreen:#EAF4EA;--orange:#B45309;--lorange:#FDF1E3;--lgrey:#F2F2F2;--bg:#FFFFFF;--card:#FFFFFF;--line:#D1D5DB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5}
+header{background:var(--blue);color:#fff;padding:12px 16px}
+header h1{font-size:1.25em;margin:0}
+header p{margin:2px 0 0;font-size:.85em;opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.modus{display:flex;gap:6px;margin:10px 0}
+.modus button,.nav button,.btn{font:inherit;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
+.modus button[aria-pressed=true],.nav button[aria-current=true]{background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.nav button{font-size:.9em;padding:6px 10px}
+.btn.primary{background:var(--blue);color:#fff}
+section{display:none}
+section.aktiv{display:block}
+.card{background:var(--lblue);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.card h2{font-size:1.1em;color:var(--blue);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vor{font:inherit;font-size:.8em;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:16px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.aufg{background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0}
+label{display:block;margin:8px 0 2px;font-weight:bold}
+input[type=text]{font:inherit;width:9em;padding:8px;border:2px solid var(--line);border-radius:6px}
+input.ok{border-color:#2E7D32;background:#F1F8F1}
+input.falsch{border-color:var(--orange);background:#FFF7ED}
+.fb{min-height:1.4em;margin:4px 0;font-weight:bold}
+.fb.ok{color:var(--green)} .fb.falsch{color:var(--orange)}
+details{background:var(--lorange);border-radius:8px;padding:8px 12px;margin:8px 0}
+details.tipp{background:#FFF8DC;margin:4px 0 10px;padding:4px 10px}
+details summary{cursor:pointer;color:var(--orange);font-weight:bold}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.wahl button{font:inherit;min-height:44px;min-width:56px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.wahl button.ok{border-color:#2E7D32;background:var(--lgreen)}
+.wahl button.falsch{border-color:var(--orange);background:var(--lorange)}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+table.t10{border-collapse:collapse;font-size:.85em;width:100%;background:#fff}
+table.t10 th{background:var(--blue);color:#fff;padding:4px}
+table.t10 td{border:1px solid var(--line);padding:4px;text-align:center}
+table.t10 td.spalte{background:#FFF3E0}
+table.t10 td.wahlbar{cursor:pointer}
+table.t10 td.ok{background:var(--lgreen);font-weight:bold}
+table.t10 td.falsch{background:var(--lorange)}
+.tabwrap{overflow-x:auto}
+input[type=range]{width:100%;height:36px}
+.gross{font-size:1.3em;font-weight:bold;color:var(--blue)}
+.punkte{background:var(--lgreen);color:var(--green);border-radius:8px;padding:6px 10px;display:inline-block;margin-top:6px}
+footer{font-size:.8em;color:var(--grey);margin-top:24px}
+/* Leicht lesen */
+body.b{font-size:21px;line-height:1.75;letter-spacing:.02em}
+body.b .wrap{max-width:640px}
+body.b .nur-std{display:none}
+body.b .vor{font-size:.9em;padding:6px 14px}
+body:not(.b) .nur-b{display:none}
+.schritte{display:flex;gap:4px;margin:6px 0}
+.schritte span{flex:1;text-align:center;border:2px solid var(--line);border-radius:6px;font-size:.8em;padding:2px 0}
+.schritte span.ok{background:var(--lgreen);border-color:#2E7D32}
+.aufg.gut{background:var(--lgreen)}
+.aufg.hinweis{background:var(--lorange)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Hallen-Check: Finde den Fehler</h1>
+  <p>Neue Produktionshalle · Teil 2 · Woche 5 · Metallbau Sauerland GmbH</p>
+</header>
+<div class="wrap">
+  <div class="modus" role="group" aria-label="Darstellung">
+    <button id="mStd" aria-pressed="true">Standard</button>
+    <button id="mB" aria-pressed="false">Leicht lesen</button>
+  </div>
+
+  <!-- Start -->
+  <section id="start" class="aktiv">
+    <div class="card">
+      <h2><span>So geht das Spiel</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese">
+        <p>Du machst mit Frau Yıldız die Abnahme der Halle. Ihr geht Feld für Feld durch die Halle.</p>
+        <p>In jedem Feld schaust du genau hin. Ist an der <b>Konstruktion</b> alles richtig? Dann geh <b>weiter</b>.</p>
+        <p>Siehst du einen <b>Fehler</b>? Dann <b>melde ihn</b> und sag, was falsch ist.</p>
+        <p>Schaffst du <b>8 Felder</b> hintereinander richtig, erreichst du das <b>Hallentor</b>. Liegst du falsch, beginnt die Abnahme wieder bei Feld 0.</p>
+        <p class="nur-std">Achtung: Lampe, Kisten und Laufkatze wechseln. Das sind keine Fehler. Nur Fehler an Stützen, Binder, Pfetten, Wandriegeln und Stößen zählen.</p>
+        <p class="nur-b">Lampe, Kisten und Kran ändern sich. Das ist kein Fehler.</p>
+      </div>
+      <p><b>So sieht ein richtiges Feld aus:</b></p>
+      <svg class="zeichnung" id="refSvg" viewBox="0 0 600 380" role="img" aria-label="Richtiges Hallenfeld mit Beschriftung"></svg>
+      <details class="tipp auto" open><summary>📋 Prüfliste: Darauf achtest du</summary><ul id="regeln1"></ul></details>
+      <button class="btn primary" id="los">Abnahme starten</button>
+      <p class="punkte" id="rekord" hidden></p>
+    </div>
+  </section>
+
+  <!-- Spiel -->
+  <section id="spiel">
+    <div class="card">
+      <h2><span id="feldTitel">Feld 0</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="feldText">Schau dir das Feld genau an. Ist alles richtig?</p></div>
+      <div class="schritte" id="schritte" aria-label="Fortschritt"></div>
+      <svg class="zeichnung" id="hSvg" viewBox="0 0 600 380" role="img" aria-label="Hallenfeld"></svg>
+      <details class="tipp"><summary>💡 Tipp: Prüfliste</summary><ul id="regeln2"></ul></details>
+      <div class="wahl" id="entscheid">
+        <button id="bWeiter">✔ Alles richtig: weiter</button>
+        <button id="bMelden">⚠ Fehler melden</button>
+      </div>
+      <div class="aufg" id="frage" hidden>
+        <p><b>Was ist falsch?</b> Tippe an.</p>
+        <div class="wahl" id="fWahl"></div>
+      </div>
+      <div class="aufg" id="info" hidden></div>
+      <button class="btn primary" id="bNext" hidden>Weiter</button>
+    </div>
+  </section>
+
+  <!-- Ziel -->
+  <section id="ziel">
+    <div class="card">
+      <h2><span>Hallentor erreicht!</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese">
+        <p class="gross">Die Abnahme ist geschafft.</p>
+        <p id="zielText"></p>
+        <p>Frau Yıldız sagt: „Gut hingeschaut. So prüfen wir jede Halle vor der Übergabe.“</p>
+      </div>
+      <button class="btn primary" id="nochmal">Noch eine Abnahme</button>
+    </div>
+  </section>
+
+  <p><a class="btn" href="woche5.html" style="display:inline-block;text-decoration:none">Übungen Woche 5</a>
+     <a class="btn" href="woche5-plus.html" style="display:inline-block;text-decoration:none">Mehr üben</a>
+     <a class="btn" href="index.html" style="display:inline-block;text-decoration:none">Startseite</a></p>
+  <footer>
+    Lernspiel zum Arbeitsheft „Neue Produktionshalle“, Teil 2, Woche 5 · Hallen-Check v1.0 · Fiktiver Betrieb, Werte vereinfacht wie im Heft.<br>
+    Diese Seite speichert nur deine Einstellung „Standard / Leicht lesen“ und deinen Rekord in deinem Browser. Es werden keine Daten gesendet.
+  </footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const misch = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const ZIEL = 8;
+
+// ---------- Modus ----------
+function setModus(b) {
+  document.body.classList.toggle("b", b);
+  $("mB").setAttribute("aria-pressed", b); $("mStd").setAttribute("aria-pressed", !b);
+  try { localStorage.setItem("lf9a-modus", b ? "b" : "std"); } catch (e) {}
+  document.querySelectorAll("details.auto").forEach(d => d.open = b || d.id === "");
+}
+$("mStd").onclick = () => setModus(false); $("mB").onclick = () => setModus(true);
+(function () { const u = new URLSearchParams(location.search).get("fassung"); let m = null; try { m = localStorage.getItem("lf9a-modus"); } catch (e) {} setModus(u ? u.toLowerCase() === "b" : m === "b"); })();
+
+// ---------- Vorlesen ----------
+function sag(t) {
+  if (!("speechSynthesis" in window)) return; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = document.body.classList.contains("b") ? 0.85 : 1;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de")); if (v) u.voice = v; speechSynthesis.speak(u);
+}
+document.querySelectorAll(".vor").forEach(b => {
+  if (!("speechSynthesis" in window)) { b.hidden = true; return; }
+  b.onclick = () => { const c = b.closest(".card").cloneNode(true); c.querySelectorAll("button,svg,details,.schritte").forEach(x => x.remove()); sag(c.textContent.replace(/\s+/g, " ")); };
+});
+
+// ---------- Regeln ----------
+const REGELN = [
+  "Stützen sind <b>HEA</b>-Profile (breit, knicken schwer aus).",
+  "Wandriegel sind <b>U</b>-Profile (glatte Seite für die Wand).",
+  "Jede Stütze steht mit einer <b>Fußplatte</b> auf dem Fundament.",
+  "Der Binder besteht nur aus <b>Dreiecken</b>: Obergurt, Untergurt, Pfosten, Diagonalen.",
+  "Die <b>Pfetten</b> liegen in gleichem Abstand auf jedem Knoten.",
+  "Obergurt bekommt <b>Druck</b>, Untergurt bekommt <b>Zug</b>.",
+  "Ein <b>Trägerstoß</b> liegt nahe am Auflager, nie in der Mitte."];
+["regeln1", "regeln2"].forEach(id => $(id).innerHTML = REGELN.map(r => `<li>${r}</li>`).join(""));
+
+// ---------- Fehler (Anomalien) ----------
+const FEHLER = {
+  stuetzeIPE: {t: "Eine Stütze ist ein IPE. Stützen sind HEA.", e: "Die Stütze hat das Schild „IPE 200“. Ein IPE ist schmal und knickt leichter aus. Stützen sind breite HEA-Profile."},
+  riegelIPE: {t: "Ein Wandriegel ist ein IPE. Wandriegel sind U-Profile.", e: "Am Wandriegel steht „IPE 140“. Wandriegel sind U-Profile, weil man die Wand an der glatten Seite gut befestigen kann."},
+  fussplatte: {t: "Eine Stütze hat keine Fußplatte.", e: "Eine Stütze steht ohne Fußplatte auf dem Fundament. Die Fußplatte verteilt die Last und wird mit dem Fundament verankert."},
+  diagonale: {t: "Im Binder fehlt eine Diagonale.", e: "Im Binder fehlt eine Diagonale. Dort ist ein Viereck statt Dreiecken. Ein Viereck kann sich verschieben. Ein Fachwerk braucht Dreiecke."},
+  pfette: {t: "Eine Pfette fehlt. Die Abstände sind nicht gleich.", e: "Auf einem Knoten fehlt eine Pfette. Dann ist der Abstand doppelt so groß. Die Dachhaut und die Nachbarpfetten werden überlastet."},
+  zugDruck: {t: "Zug und Druck sind vertauscht.", e: "Die Schilder sind vertauscht. Das Dach drückt von oben: Der Obergurt wird gestaucht (Druck), der Untergurt wird gedehnt (Zug)."},
+  stossMitte: {t: "Der Trägerstoß liegt in der Mitte.", e: "Im Detail liegt der Stoß genau in der Mitte. Dort ist das Biegemoment am größten. Der Stoß gehört nahe an ein Auflager."},
+  untergurt: {t: "Dem Binder fehlt der Untergurt.", e: "Der Untergurt fehlt. Ohne ihn gibt es keine geschlossenen Dreiecke, und der Binder drückt die Stützen nach außen. Der Untergurt nimmt den Zug auf."}};
+const HARMLOS = ["Die Lampe ist aus.", "Die Laufkatze steht woanders.", "Auf dem Boden stehen Kisten."];
+
+// ---------- Zeichnen ----------
+const S = "#1F2937";
+function zeichne(svg, z, beschriften) {
+  const L = 80, R = 520, Y = 150, F = 300, H = 64, n = 8, f = (R - L) / n;
+  const yo = x => Y - H * (1 - Math.abs(x - F) / (F - L));
+  let s = "";
+  const line = (x1, y1, x2, y2, w = 3, c = S) => s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const txt = (x, y, t, o = {}) => s += `<text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="${o.fs || 13}" text-anchor="${o.a || "middle"}" fill="${o.c || S}" font-weight="${o.b ? "bold" : "normal"}">${t}</text>`;
+  const schild = (x, y, t, c = "#FFFFFF") => { const w = t.length * 7.2 + 10; s += `<rect x="${x - w / 2}" y="${y - 12}" width="${w}" height="17" rx="3" fill="${c}" stroke="${S}" stroke-width="1"/>`; txt(x, y + 1, t, {fs: 12, b: true}); };
+  // Hintergrund, Lampe
+  s += `<rect x="0" y="0" width="600" height="380" fill="${z.lampe ? "#FFFBEA" : "#F4F6F8"}"/>`;
+  if (z.lampe) s += `<circle cx="${z.lampeX}" cy="40" r="26" fill="#FDE68A" opacity=".55"/>`;
+  s += `<rect x="${z.lampeX - 9}" y="30" width="18" height="8" rx="2" fill="${z.lampe ? "#F59E0B" : "#9CA3AF"}" stroke="${S}"/>`;
+  // Boden, Fundamente
+  s += `<rect x="20" y="300" width="560" height="34" fill="#E7E2D6"/>`;
+  [L, R].forEach(x => s += `<rect x="${x - 24}" y="300" width="48" height="30" fill="#C9C3B5" stroke="${S}" stroke-width="1.5"/>`);
+  // Stützen
+  [L, R].forEach((x, i) => {
+    const ohne = z.fehler === "fussplatte" && z.seite === i;
+    s += `<rect x="${x - 9}" y="${Y}" width="18" height="${ohne ? 144 : 146}" fill="#1F4E79" stroke="${S}" stroke-width="1.5"/>`;
+    if (!ohne) s += `<rect x="${x - 17}" y="294" width="34" height="6" fill="#4B5563" stroke="${S}"/>`;
+    else s += `<line x1="${x - 12}" y1="297" x2="${x + 12}" y2="297" stroke="#B45309" stroke-width="1" stroke-dasharray="3 3"/>`;
+    schild(x + (i ? 48 : -48), 205, z.fehler === "stuetzeIPE" && z.seite === i ? "IPE 200" : "HEA 200");
+    // Wandriegel
+    [215, 260].forEach((y, k) => { const xr = i ? x + 9 : x - 19; s += `<rect x="${xr}" y="${y}" width="10" height="14" fill="#9CA3AF" stroke="${S}"/>`; });
+    schild(x + (i ? 48 : -48), 270, z.fehler === "riegelIPE" && z.seite === i ? "IPE 140" : "U 140", "#F3F4F6");
+  });
+  // Binder
+  if (z.fehler !== "untergurt") line(L, Y, R, Y);
+  line(L, Y, F, Y - H); line(F, Y - H, R, Y);
+  const knoten = [];
+  for (let k = 1; k < n; k++) { const x = L + k * f; knoten.push(x); line(x, Y, x, yo(x), 1.8); }
+  const diags = [[1, 2], [2, 3], [3, 4], [7, 6], [6, 5], [5, 4]];
+  diags.forEach(([a, b], j) => { if (z.fehler === "diagonale" && j === z.diag) return; const xa = L + a * f, xb = L + b * f; line(xa, yo(xa), xb, Y, 1.4); });
+  // Pfetten
+  [L, ...knoten, R].forEach((x, k) => { if (z.fehler === "pfette" && k === z.pf) return; s += `<rect x="${x - 6}" y="${yo(x) - 13}" width="12" height="12" fill="#C2410C" stroke="${S}"/>`; });
+  // Zug/Druck-Schilder
+  const tausch = z.fehler === "zugDruck";
+  schild(190, yo(190) - 26, tausch ? "Zug" : "Druck", "#FDF1E3");
+  schild(300, Y + 22, tausch ? "Druck" : "Zug", "#EAF4EA");
+  // Laufkatze (harmlos)
+  const kx = z.katze;
+  s += `<rect x="${kx - 8}" y="${Y + 4}" width="16" height="12" fill="#9CA3AF" stroke="${S}"/><line x1="${kx}" y1="${Y + 16}" x2="${kx}" y2="${Y + 60}" stroke="${S}" stroke-width="1.4"/><path d="M${kx} ${Y + 60} q 6 0 6 6 q 0 6 -6 6" fill="none" stroke="${S}" stroke-width="2"/>`;
+  // Kisten (harmlos)
+  z.kisten.forEach(x => s += `<rect x="${x}" y="272" width="28" height="22" fill="#D6B98C" stroke="${S}"/><rect x="${x + 6}" y="254" width="20" height="18" fill="#E5CFA6" stroke="${S}"/>`);
+  // Detail Trägerstoß
+  const dx = 140, dy = 336, dw = 320;
+  s += `<rect x="${dx - 10}" y="${dy - 4}" width="${dw + 20}" height="44" fill="#FFFFFF" stroke="${S}" stroke-width="1" rx="4"/>`;
+  txt(dx + dw / 2, dy + 9, "Detail: Pfette mit Stoß", {fs: 11});
+  s += `<rect x="${dx}" y="${dy + 16}" width="${dw}" height="8" fill="#9CA3AF" stroke="${S}"/>`;
+  s += `<path d="M${dx} ${dy + 24} l-7 10 h14 z M${dx + dw} ${dy + 24} l-7 10 h14 z" fill="white" stroke="${S}"/>`;
+  const sx = z.fehler === "stossMitte" ? dx + dw / 2 : dx + dw * z.stossPos;
+  s += `<line x1="${sx}" y1="${dy + 12}" x2="${sx}" y2="${dy + 28}" stroke="#C2410C" stroke-width="3"/>`;
+  txt(sx + 18, dy + 23, "Stoß", {fs: 10, c: "#C2410C", b: true});
+  // Feldnummer
+  s += `<rect x="530" y="14" width="56" height="30" rx="4" fill="#1F4E79"/>`; txt(558, 35, beschriften ? "Feld" : `Feld ${z.nr}`, {fs: 13, c: "#FFFFFF", b: true});
+  if (beschriften) {
+    txt(L - 48, 190, "Stütze", {fs: 12, b: true}); txt(R + 48, 258, "Wandriegel", {fs: 12, b: true});
+    txt(F, Y - H - 30, "Binder (Fachwerk)", {fs: 12, b: true}); txt(122, 86, "Pfette", {fs: 12, b: true, c: "#C2410C"});
+    txt(L - 50, 293, "Fußplatte", {fs: 11});
+  }
+  svg.innerHTML = s;
+}
+
+// ---------- Spielablauf ----------
+let feld = 0, akt = null, letzter = null, rekord = 0, fehlerGesehen = new Set();
+try { rekord = +localStorage.getItem("lf9a-hallencheck") || 0; } catch (e) {}
+function neueSzene(nr) {
+  const z = {nr, lampe: Math.random() < .6, lampeX: rnd([160, 300, 440]), katze: rnd([170, 230, 370, 430]), kisten: misch([[150], [400], [150, 420], [], [220]])[0],
+    stossPos: rnd([0.2, 0.25, 0.78, 0.8]), seite: rnd([0, 1]), diag: Math.floor(Math.random() * 6), pf: 1 + Math.floor(Math.random() * 7), fehler: null};
+  // Feld 0 ist immer richtig; sonst ca. 50 % Fehler, nie zweimal derselbe hintereinander
+  if (nr > 0 && Math.random() < 0.5) { let f; do { f = rnd(Object.keys(FEHLER)); } while (f === letzter); z.fehler = f; letzter = f; }
+  return z;
+}
+function zeige(id) { document.querySelectorAll("section").forEach(s => s.classList.toggle("aktiv", s.id === id)); window.scrollTo(0, 0); if (window.speechSynthesis) speechSynthesis.cancel(); }
+function fortschritt() { $("schritte").innerHTML = Array.from({length: ZIEL}, (_, i) => `<span class="${i < feld ? "ok" : ""}">${i + 1}</span>`).join(""); }
+function runde() {
+  akt = neueSzene(feld); zeichne($("hSvg"), akt, false);
+  $("feldTitel").textContent = `Feld ${feld} von ${ZIEL}`;
+  $("feldText").textContent = feld === 0 ? "Du stehst am Anfang der Halle. Schau genau hin. Ist an der Konstruktion alles richtig?" : "Nächstes Feld. Ist an der Konstruktion alles richtig?";
+  ["frage", "info"].forEach(x => $(x).hidden = true); $("bNext").hidden = true; $("entscheid").hidden = false; fortschritt();
+}
+function info(html, gut) { $("info").innerHTML = html; $("info").hidden = false; $("info").className = "aufg " + (gut ? "gut" : "hinweis"); $("entscheid").hidden = true; $("bNext").hidden = false; }
+$("bWeiter").onclick = () => {
+  if (!akt.fehler) { feld++; if (feld >= ZIEL) return ende(); info("Stimmt, hier ist alles in Ordnung. Weiter zum nächsten Feld.", true); }
+  else { const f = FEHLER[akt.fehler]; fehlerGesehen.add(akt.fehler); zeichne($("hSvg"), akt, false); markiere(); feld = 0;
+    info(`<b>Hier war ein Fehler.</b> ${f.e}<br>Frau Yıldız: „Das hätte der Abnahme nicht standgehalten. Wir fangen wieder bei Feld 0 an.“`, false); }
+};
+$("bMelden").onclick = () => {
+  if (!akt.fehler) { feld = 0; info(`<b>Hier war alles richtig.</b> Lampe, Kisten und Laufkatze ändern sich, das sind keine Fehler. Prüf nur die Konstruktion. Wir fangen wieder bei Feld 0 an.`, false); return; }
+  // Fehler richtig erkannt: Warum-Frage, erste Antwort zählt
+  $("entscheid").hidden = true; $("frage").hidden = false;
+  const andere = misch(Object.keys(FEHLER).filter(k => k !== akt.fehler)).slice(0, 2).map(k => FEHLER[k].t);
+  const opts = misch([FEHLER[akt.fehler].t, ...andere, rnd(HARMLOS)]);
+  $("fWahl").innerHTML = ""; let beantwortet = false;
+  opts.forEach(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => {
+    if (beantwortet) return; beantwortet = true;
+    const ok = o === FEHLER[akt.fehler].t; b.className = ok ? "ok" : "falsch"; fehlerGesehen.add(akt.fehler); markiere();
+    if (ok) { feld++; if (feld >= ZIEL) return ende(); info(`<b>Richtig gemeldet!</b> ${FEHLER[akt.fehler].e}<br>Der Fehler wird behoben. Weiter zum nächsten Feld.`, true); }
+    else info(`Du hast gemerkt, dass etwas nicht stimmt. Aber der Grund war ein anderer: ${FEHLER[akt.fehler].e}<br>Du bleibst auf Feld ${feld}.`, false);
+  }; $("fWahl").appendChild(b); });
+};
+function markiere() { // Fehlerstelle sichtbar machen
+  const pos = {stuetzeIPE: [akt.seite ? 568 : 32, 205], riegelIPE: [akt.seite ? 568 : 32, 270], fussplatte: [akt.seite ? 520 : 80, 296], diagonale: [80 + 55 * ([1.5, 2.5, 3.5, 6.5, 5.5, 4.5][akt.diag]), 130],
+    pfette: [80 + 55 * akt.pf, 95], zugDruck: [245, 140], stossMitte: [300, 356], untergurt: [300, 150]}[akt.fehler];
+  $("hSvg").insertAdjacentHTML("beforeend", `<circle cx="${pos[0]}" cy="${pos[1]}" r="26" fill="none" stroke="#B45309" stroke-width="4" stroke-dasharray="6 4"/>`);
+}
+$("bNext").onclick = runde;
+function ende() {
+  rekord = Math.max(rekord, ZIEL); try { localStorage.setItem("lf9a-hallencheck", rekord); } catch (e) {}
+  $("zielText").textContent = `Du hast ${ZIEL} Felder hintereinander richtig geprüft. Unterwegs hast du ${fehlerGesehen.size} von ${Object.keys(FEHLER).length} Fehlerarten gesehen.`;
+  zeige("ziel");
+}
+$("los").onclick = () => { feld = 0; fehlerGesehen = new Set(); zeige("spiel"); runde(); };
+$("nochmal").onclick = () => $("los").onclick();
+zeichne($("refSvg"), {nr: 0, lampe: true, lampeX: 300, katze: 370, kisten: [400], stossPos: 0.2, seite: 0, diag: 0, pf: 1, fehler: null}, true);
+if (rekord) { $("rekord").hidden = false; $("rekord").textContent = "Du hast das Hallentor schon erreicht."; }
+</script>
+</body>
+</html>
