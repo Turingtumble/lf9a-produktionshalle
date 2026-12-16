@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Abnahme-Gang: Produktionshalle · LF 9a Woche 5</title>
+<title>Abnahme-Gang: Produktionshalle · LF 9a Woche 5</title><link rel="icon" type="image/svg+xml" href="img/piktogramm.svg">
 <script src="vendor/three.min.js"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -255,7 +255,7 @@ function show(html) { card.innerHTML = html + `<p class="small" style="margin-to
 function hide() { ov.classList.add('hide'); paused = false; last = performance.now(); if (window.speechSynthesis) speechSynthesis.cancel() }
 function msg(t, sub, ms = 2200) { const m = $('msg'); m.innerHTML = t + (sub ? `<small>${sub}</small>` : ''); m.style.opacity = 1; clearTimeout(msg.t); msg.t = setTimeout(() => m.style.opacity = 0, ms) }
 const REGEL = `<div class="regel"><span>🏗️</span><span>Du gehst durch den Gang der neuen Halle. An der Wand hängen <b>sechs Plakate</b>: Rechenzettel, Zeichnungen, Stücklisten.</span><span>🔍</span><span>Manchmal hat Timo auf <b>einem</b> Plakat einen <b>Fehler</b> gemacht.</span><span>↩️</span><span>Fehler gesehen? <b>Dreh um</b> und geh zurück: „Zurück in die Werkstatt“. Dann sagst du, <b>welches Plakat</b> falsch war und <b>warum</b>.</span><span>⬆️</span><span>Alles richtig? <b>Geh weiter</b> zur Freigabe.</span><span>8️⃣</span><span>Richtig entschieden: Die Achse zählt hoch. Falsch: zurück auf <b>Achse 0</b>. Bei Achse 8 ist die Halle abgenommen.</span></div>`;
-function menu() { show(`<h1>🏗️ Abnahme-Gang: Produktionshalle</h1><p>Frau Yıldız schickt dich zur <b>Abnahme</b>. Bevor der Kunde kommt, prüfst du alle Unterlagen in der neuen Halle. Doch der Gang hört nicht auf: Immer wieder landest du an derselben Achse. Nur wer genau hinschaut, kommt zur Freigabe.</p>
+function menu() { show(`<h1><img src="img/piktogramm.svg" alt="" class="pikto" style="height:1.25em;width:1.25em;vertical-align:-0.28em;margin-right:0.45em;border-radius:22%;box-shadow:0 0 0 2px rgba(255,255,255,.85)">Abnahme-Gang: Produktionshalle</h1><p>Frau Yıldız schickt dich zur <b>Abnahme</b>. Bevor der Kunde kommt, prüfst du alle Unterlagen in der neuen Halle. Doch der Gang hört nicht auf: Immer wieder landest du an derselben Achse. Nur wer genau hinschaut, kommt zur Freigabe.</p>
   <div class="wozu"><b>Wozu?</b> Prüfen gehört zum Beruf: Zeichnung, Stückliste und Rechnung gegen die Regel halten und entscheiden: „geht so raus“ oder „zurück in die Werkstatt“.</div>
   <h2>So geht's</h2>${REGEL}
   <p class="small" style="margin:6px 0">Stimmung: <button class="b alt klein" id="stm">${FR ? '☀️ hell' : '🌙 dämmrig'} · wechseln</button> ${FR ? '' : `<button class="b alt klein" id="flk">Flackern: ${flackern ? 'an' : 'aus'}</button>`}</p>

@@ -12,3 +12,5 @@ Interaktive Übungen zum Arbeitsheft „Neue Produktionshalle“ (LF 9a, Metallb
 - `die-halle-steht.html`: Spiel „Die Halle steht“ (Band 1, Pythagoras an der 3D-Stahlhalle, braucht Internet für three.js); `?alle=1` schaltet alle Level frei
 
 Jede Seite hat den Umschalter „Standard / Leicht lesen“ (auch über `?fassung=b`). Die Seiten senden keine Daten. Sie speichern nur diese Einstellung im Browser.
+- `zufall.html`: Zufallsgenerator „Wer ist dran?“ für die Leitfragen (Nummern 1 bis n, ohne Wiederholung, keine Namen)
+- `img/piktogramm.svg`: gemeinsames Piktogramm Metallbau/Stahlbau (Stahlhalle mit Fachwerkbinder und Stahlprofil) für alle Übungen und Spiele, auch als Favicon
