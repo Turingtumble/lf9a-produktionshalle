@@ -4,7 +4,8 @@ Interaktive Übungen zum Arbeitsheft „Neue Produktionshalle“ (LF 9a, Metallb
 
 - `index.html`: Startseite
 - `teil1-testtraining.html`: Teil 1 „Fit für den Test: Block 1“
-- `woche5.html`: Woche 5 „Die Träger“
+- `woche5.html`: Woche 5 „Die Träger“ (Direktlink auf eine Übung: `woche5.html#s1` … `#s5`)
+- `woche5-plus.html`: Woche 5 „Mehr üben“: Profil-Vergleich, Zug oder Druck, Gehrung, Pfette wählen, Reihenfolge Trägerstoß, Fachwörter (Direktlink `#p1` … `#p6`)
 - `entdecken-pythagoras.html`: Technische Mathematik zum Entdecken, Band 1 „Der Winkel-Trick“ (Pythagoras), passend zur gleichnamigen Mappe
 - `die-halle-steht.html`: Spiel „Die Halle steht“ (Band 1, Pythagoras an der 3D-Stahlhalle, braucht Internet für three.js); `?alle=1` schaltet alle Level frei
 

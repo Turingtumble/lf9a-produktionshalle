@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Woche 5: Die Träger · Mehr üben</title>
+<style>
+:root{color-scheme:light;--blue:#1F4E79;--ink:#1F2937;--grey:#595959;--lblue:#EEF4FA;--green:#1B5E20;--lgreen:#EAF4EA;--orange:#B45309;--lorange:#FDF1E3;--lgrey:#F2F2F2;--bg:#FFFFFF;--card:#FFFFFF;--line:#D1D5DB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.5}
+header{background:var(--blue);color:#fff;padding:12px 16px}
+header h1{font-size:1.25em;margin:0}
+header p{margin:2px 0 0;font-size:.85em;opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:12px 16px 40px}
+.modus{display:flex;gap:6px;margin:10px 0}
+.modus button,.nav button,.btn{font:inherit;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:44px}
+.modus button[aria-pressed=true],.nav button[aria-current=true]{background:var(--blue);color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.nav button{font-size:.9em;padding:6px 10px}
+.btn.primary{background:var(--blue);color:#fff}
+section{display:none}
+section.aktiv{display:block}
+.card{background:var(--lblue);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.card h2{font-size:1.1em;color:var(--blue);margin:0 0 6px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.vor{font:inherit;font-size:.8em;border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:16px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.aufg{background:#fff;border-radius:8px;padding:10px 12px;margin:8px 0}
+label{display:block;margin:8px 0 2px;font-weight:bold}
+input[type=text]{font:inherit;width:9em;padding:8px;border:2px solid var(--line);border-radius:6px}
+input.ok{border-color:#2E7D32;background:#F1F8F1}
+input.falsch{border-color:var(--orange);background:#FFF7ED}
+.fb{min-height:1.4em;margin:4px 0;font-weight:bold}
+.fb.ok{color:var(--green)} .fb.falsch{color:var(--orange)}
+details{background:var(--lorange);border-radius:8px;padding:8px 12px;margin:8px 0}
+details.tipp{background:#FFF8DC;margin:4px 0 10px;padding:4px 10px}
+details summary{cursor:pointer;color:var(--orange);font-weight:bold}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
+.frac>span:last-child{padding:0 .2em}
+.wahl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.wahl button{font:inherit;min-height:44px;min-width:56px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+.wahl button.ok{border-color:#2E7D32;background:var(--lgreen)}
+.wahl button.falsch{border-color:var(--orange);background:var(--lorange)}
+svg{max-width:100%;height:auto;display:block;margin:6px auto}
+table.t10{border-collapse:collapse;font-size:.85em;width:100%;background:#fff}
+table.t10 th{background:var(--blue);color:#fff;padding:4px}
+table.t10 td{border:1px solid var(--line);padding:4px;text-align:center}
+table.t10 td.spalte{background:#FFF3E0}
+table.t10 td.wahlbar{cursor:pointer}
+table.t10 td.ok{background:var(--lgreen);font-weight:bold}
+table.t10 td.falsch{background:var(--lorange)}
+.tabwrap{overflow-x:auto}
+input[type=range]{width:100%;height:36px}
+.gross{font-size:1.3em;font-weight:bold;color:var(--blue)}
+.punkte{background:var(--lgreen);color:var(--green);border-radius:8px;padding:6px 10px;display:inline-block;margin-top:6px}
+footer{font-size:.8em;color:var(--grey);margin-top:24px}
+/* Leicht lesen */
+body.b{font-size:21px;line-height:1.75;letter-spacing:.02em}
+body.b .wrap{max-width:640px}
+body.b .nur-std{display:none}
+body.b .vor{font-size:.9em;padding:6px 14px}
+body:not(.b) .nur-b{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Woche 5: Die Träger · Mehr üben</h1>
+  <p>Neue Produktionshalle · Teil 2 · Metallbau Sauerland GmbH</p>
+</header>
+<div class="wrap">
+  <div class="modus" role="group" aria-label="Darstellung">
+    <button id="mStd" aria-pressed="true">Standard</button>
+    <button id="mB" aria-pressed="false">Leicht lesen</button>
+  </div>
+  <p class="nur-b">Tipp: Drück auf <b>🔊 Vorlesen</b>. Dann hörst du die Aufgabe.</p>
+  <nav class="nav" aria-label="Übungen">
+    <button data-s="p1" aria-current="true">1 Profil-Vergleich</button>
+    <button data-s="p2">2 Zug oder Druck</button>
+    <button data-s="p3">3 Gehrung</button>
+    <button data-s="p4">4 Pfette wählen</button>
+    <button data-s="p5">5 Reihenfolge Stoß</button>
+    <button data-s="p6">6 Fachwörter</button>
+  </nav>
+
+  <!-- 1 Profil-Vergleich (zu Aufgabe 5.2) -->
+  <section id="p1" class="aktiv">
+    <div class="card">
+      <h2><span>1 IPE oder HEA?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="aText"></p></div>
+      <div class="tabwrap"><table class="t10" id="aTab"></table></div>
+      <div class="aufg">
+        <label for="aE1" id="aL1"></label><input type="text" id="aE1" inputmode="decimal" autocomplete="off">
+<details class="tipp auto"><summary>💡 Tipp</summary><p>Lies m' und Wy in der Tabelle oben ab. Rechne <span class="frac" data-say="W y geteilt durch m Strich"><span>Wy</span><span>m'</span></span>: Wy oben, m' unten. Runden ist erlaubt.</p></details>
+        <label for="aE2" id="aL2"></label><input type="text" id="aE2" inputmode="decimal" autocomplete="off">
+<details class="tipp auto"><summary>💡 Tipp</summary><p>Genauso wie oben: Wy geteilt durch m'.</p></details>
+        <div class="fb" id="aFb1" aria-live="polite"></div>
+        <button class="btn" id="aPruef">Prüfen</button>
+      </div>
+      <div class="aufg"><p><b>Besser als Träger?</b></p><div class="wahl" id="aTr"></div><details class="tipp auto"><summary>💡 Tipp</summary><p>Der größere Wert bei Wy durch m' trägt Biegung besser. Das ist der bessere Träger.</p></details>
+        <p><b>Besser als Stütze?</b></p><div class="wahl" id="aSt"></div><details class="tipp auto"><summary>💡 Tipp</summary><p>Schau auf die Breite b. Ein breites Profil knickt schwerer aus.</p></details>
+        <div class="fb" id="aFb2" aria-live="polite"></div></div>
+      <button class="btn" id="aLoes">Lösung zeigen</button> <button class="btn primary" id="aNeu">Neues Paar</button>
+      <div class="aufg" id="aLoesung" hidden></div>
+      <div class="punkte" id="aPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <!-- 2 Zug oder Druck (zu Aufgabe 5.4) -->
+  <section id="p2">
+    <div class="card">
+      <h2><span>2 Zug oder Druck?</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p>Das Dach drückt von oben auf den Binder. Schau auf den <b>orangen</b> Stab.</p><p class="gross" id="zFrage"></p></div>
+      <svg class="zeichnung" id="zSvg" viewBox="0 0 560 210" role="img" aria-label="Fachwerkbinder mit markiertem Stab"></svg>
+      <div class="wahl" id="zWahl"></div>
+      <div class="fb" id="zFb" aria-live="polite"></div>
+      <div class="aufg" id="zInfo" hidden></div>
+      <details class="tipp auto"><summary>💡 Tipp</summary><p>Leg ein Lineal auf zwei Bücher. Drück in der Mitte. Oben wird es gestaucht: <b>Druck</b>. Unten wird es gedehnt: <b>Zug</b>. Die Stäbe innen bekommen je nach Lage Zug oder Druck.</p></details>
+      <button class="btn primary" id="zNeu">Nächster Stab</button>
+      <div class="punkte" id="zPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <!-- 3 Gehrung (zu Aufgabe 5.5) -->
+  <section id="p3">
+    <div class="card">
+      <h2><span>3 Gehrung am First</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="gText"></p></div>
+      <svg class="zeichnung" id="gSvg" viewBox="0 0 560 220" role="img" aria-label="Sparren am First mit senkrechter Schnittkante"></svg>
+      <div class="aufg">
+        <label for="gE1">a) Dachneigung α in Grad </label><input type="text" id="gE1" inputmode="decimal" autocomplete="off"><details class="tipp auto"><summary>💡 Tipp</summary><p>tan α = <span class="frac" data-say="Höhe geteilt durch halbe Breite"><span>Höhe</span><span>halbe Breite</span></span>. Danach tan⁻¹ drücken (SHIFT, dann tan). Rechner auf DEG.</p></details>
+        <label for="gE2">b) Winkel zwischen Schnittkante und Sparren in Grad</label><input type="text" id="gE2" inputmode="decimal" autocomplete="off"><details class="tipp auto"><summary>💡 Tipp</summary><p>Die Schnittkante steht senkrecht. Rechne 90° − α.</p></details>
+        <div class="fb" id="gFb" aria-live="polite"></div>
+        <button class="btn" id="gPruef">Prüfen</button>
+      </div>
+      <button class="btn" id="gLoes">Lösung zeigen</button> <button class="btn primary" id="gNeu">Neuer Binder</button>
+      <div class="aufg" id="gLoesung" hidden></div>
+      <div class="punkte" id="gPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <!-- 4 Pfette wählen (zu Aufgabe 5.7) -->
+  <section id="p4">
+    <div class="card">
+      <h2><span>4 Die Pfette auswählen</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p id="pText"></p></div>
+      <div class="aufg">
+        <label for="pE1">a) Last q auf eine Pfette in kN/m</label><input type="text" id="pE1" inputmode="decimal" autocomplete="off"><details class="tipp auto"><summary>💡 Tipp</summary><p>Erst Eigengewicht + Schnee zusammenzählen. Dann mal Pfettenabstand. Ohne 1,35 und ohne 1,5!</p></details>
+        <div class="fb" id="pFb1" aria-live="polite"></div>
+        <button class="btn" id="pPruef">Prüfen</button>
+      </div>
+      <div class="aufg"><p><b>b) Wähle das kleinste IPE.</b> Tippe in der Tabelle auf das Feld.</p>
+        <details class="tipp auto"><summary>💡 Tipp</summary><p>Die orange Spalte ist deine Stützweite. Lies von oben nach unten. Das erste Profil mit Wert ≥ q ist richtig.</p></details>
+        <div class="tabwrap"><table class="t10" id="pTab"></table></div>
+        <div class="fb" id="pFb2" aria-live="polite"></div></div>
+      <button class="btn" id="pLoes">Lösung zeigen</button> <button class="btn primary" id="pNeu">Neue Pfette</button>
+      <div class="aufg" id="pLoesung" hidden></div>
+      <div class="punkte" id="pPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <!-- 5 Reihenfolge Trägerstoß (zu Aufgabe 5.11) -->
+  <section id="p5">
+    <div class="card">
+      <h2><span>5 Reihenfolge beim Trägerstoß</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="lese"><p>Tippe die Arbeitsschritte in der richtigen Reihenfolge an. Was machst du zuerst?</p></div>
+      <div class="wahl" id="rWahl"></div>
+      <ol id="rListe" class="aufg"></ol>
+      <div class="fb" id="rFb" aria-live="polite"></div>
+      <details class="tipp auto"><summary>💡 Tipp</summary><p>Erst wird geschnitten, dann wird die Fuge vorbereitet. Vor dem Schweißen werden die Teile ausgerichtet und geheftet. Ganz am Ende wird geprüft.</p></details>
+      <button class="btn" id="rLoes">Lösung zeigen</button> <button class="btn primary" id="rNeu">Neu mischen</button>
+      <div class="aufg" id="rLoesung" hidden></div>
+      <div class="punkte" id="rPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <!-- 6 Fachwörter -->
+  <section id="p6">
+    <div class="card">
+      <h2><span>6 Fachwörter üben</span><button class="vor">🔊 Vorlesen</button></h2>
+      <div class="modus" role="group" aria-label="Übungsart">
+        <button id="wM1" aria-pressed="true">Was passt?</button>
+        <button id="wM2" aria-pressed="false">Hör genau</button>
+      </div>
+      <div class="lese"><p id="wAnl"></p><p class="gross" id="wFrage"></p></div>
+      <button class="btn" id="wHoer" hidden>🔊 Wort anhören</button>
+      <div class="wahl" id="wWahl"></div>
+      <details class="tipp auto" id="wTipp"><summary>💡 Tipp</summary><p id="wTippText"></p></details>
+      <div class="fb" id="wFb" aria-live="polite"></div>
+      <div class="aufg" id="wInfo" hidden></div>
+      <button class="btn primary" id="wNeu">Nächstes Wort</button>
+      <div class="punkte" id="wPunkte">Richtig: 0 von 0</div>
+    </div>
+  </section>
+
+  <p><a class="btn" href="woche5.html" style="display:inline-block;text-decoration:none">← Zu den Übungen 1 bis 5 (Woche 5)</a>
+     <a class="btn" href="index.html" style="display:inline-block;text-decoration:none">Startseite</a></p>
+  <footer>
+    Übungsseite zum Arbeitsheft „Neue Produktionshalle“, Teil 2, Woche 5 · Mehr üben · v1.0 · Werte vereinfacht wie im Heft (Tabellen T1 und T10).<br>
+    Diese Seite speichert nur deine Einstellung „Standard / Leicht lesen“ in deinem Browser. Es werden keine Daten gesendet.
+  </footer>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const rnd = arr => arr[Math.floor(Math.random() * arr.length)];
+const misch = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const fmt = (x, d = 1) => x.toLocaleString("de-DE", {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/\./g, " ");
+const zahl = s => { s = String(s).trim().replace(/[\s  °]/g, "").replace(/kN\/m|kN|m/g, ""); if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); return s === "" ? NaN : Number(s); };
+const frac = (a, b) => `<span class="frac" data-say="${a} geteilt durch ${b}"><span>${a}</span><span>${b}</span></span>`;
+// Gerundete und auch falsch gerundete Werte gelten als richtig (Vorgabe Herr Schobert, 16.12.2026)
+const nah = (v, w, tol = 0) => {
+  if (isNaN(v)) return false;
+  if (Math.abs(v - w) <= Math.max(tol, Math.abs(w) * 0.015, 0.051)) return true;
+  // auf 0 bis 3 Stellen gerundet, abgeschnitten oder aufgerundet
+  for (let d = 0; d <= 3; d++) { const k = 10 ** d; for (const f of [Math.round, Math.floor, Math.ceil]) if (Math.abs(v - f(w * k) / k) < 1e-9) return true; }
+  return false;
+};
+const zaehler = {};
+function punkte(id, ok) { const z = zaehler[id] = zaehler[id] || {r: 0, n: 0}; z.n++; if (ok) z.r++; $(id).textContent = `Richtig: ${z.r} von ${z.n}`; }
+function fb(id, ok, t) { $(id).textContent = t; $(id).className = "fb " + (ok ? "ok" : "falsch"); }
+// Erst Tipp, beim 2. Fehler Lösung mit Erklärung
+const fehler = {};
+function zweiterFehler(k, ok, zeige) { if (ok) return; fehler[k] = (fehler[k] || 0) + 1; if (fehler[k] >= 2) { zeige(); fehler[k] = 0; } }
+function markiere(inp, ok) { inp.className = ok ? "ok" : "falsch"; }
+
+// ---------- Modus ----------
+function setModus(b) {
+  document.body.classList.toggle("b", b);
+  $("mB").setAttribute("aria-pressed", b); $("mStd").setAttribute("aria-pressed", !b);
+  try { localStorage.setItem("lf9a-modus", b ? "b" : "std"); } catch (e) {}
+  document.querySelectorAll("details.auto").forEach(d => d.open = b);
+}
+$("mStd").onclick = () => setModus(false);
+$("mB").onclick = () => setModus(true);
+(function () {
+  const u = new URLSearchParams(location.search).get("fassung");
+  let m = null; try { m = localStorage.getItem("lf9a-modus"); } catch (e) {}
+  setModus(u ? u.toLowerCase() === "b" : m === "b");
+})();
+
+// ---------- Navigation ----------
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".nav button").forEach(x => x.removeAttribute("aria-current"));
+  b.setAttribute("aria-current", "true");
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("aktiv", s.id === b.dataset.s));
+  if (window.speechSynthesis) speechSynthesis.cancel();
+});
+(function () {
+  const z = (location.hash || "").slice(1) || new URLSearchParams(location.search).get("s");
+  const b = z && document.querySelector(`.nav button[data-s="${z}"]`); if (b) b.click();
+})();
+
+// ---------- Vorlesen ----------
+function sprechText(el) {
+  const c = el.cloneNode(true);
+  c.querySelectorAll(".frac").forEach(f => f.replaceWith(" " + f.dataset.say + " "));
+  c.querySelectorAll("button").forEach(b => b.remove());
+  return c.textContent.replace(/·/g, " mal ").replace(/²/g, " hoch 2 ").replace(/≥/g, " größer oder gleich ").replace(/α/g, " Alpha ").replace(/m'/g, "m Strich").replace(/\s+/g, " ").trim();
+}
+function sag(t) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = document.body.classList.contains("b") ? 0.8 : 0.95;
+  const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("de")); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+document.querySelectorAll(".vor").forEach(b => {
+  if (!("speechSynthesis" in window)) { b.hidden = true; return; }
+  b.onclick = () => sag(sprechText(b.closest(".card").querySelector(".lese")));
+});
+
+// ---------- Tabellen ----------
+const T1 = {"HEA 120": [19.9, 106, 120], "HEA 140": [24.7, 155, 140], "HEA 160": [30.4, 220, 160], "HEA 200": [42.3, 389, 200],
+  "IPE 160": [15.8, 109, 82], "IPE 200": [22.4, 194, 100], "IPE 240": [30.7, 324, 120], "IPE 300": [42.2, 557, 150]};
+const SW = [4, 5, 6, 7, 8, 9, 10, 12];
+const T10 = {"IPE 160": [7.2, 3.7, 2.1, 1.3, 0.9, 0.6, 0.4, 0.2], "IPE 200": [15.5, 8.3, 4.8, 3.0, 2.0, 1.4, 1.0, 0.6],
+  "IPE 240": [25.9, 16.5, 9.6, 6.0, 4.0, 2.8, 2.0, 1.2], "IPE 300": [44.5, 28.5, 19.8, 13.1, 8.7, 6.1, 4.4, 2.6],
+  "IPE 360": [72.3, 46.2, 32.1, 23.6, 17.0, 11.9, 8.7, 5.0], "IPE 450": [120.0, 76.8, 53.3, 39.1, 30.0, 23.7, 18.1, 10.4],
+  "IPE 600": [245.6, 157.1, 109.1, 80.1, 61.4, 48.5, 39.2, 27.2]};
+
+// ---------- 1 Profil-Vergleich ----------
+const PAARE = [["IPE 200", "HEA 140"], ["IPE 240", "HEA 160"], ["IPE 160", "HEA 120"], ["IPE 300", "HEA 200"]];
+let aP = null, aFertig = {};
+function aNeu() {
+  fehler["a"] = 0;
+  let n; do { n = rnd(PAARE); } while (aP && n === aP && PAARE.length > 1); aP = n; aFertig = {};
+  const [i, h] = misch(n);
+  aP.reihe = [i, h];
+  $("aText").innerHTML = `Beide Profile wiegen ungefähr gleich viel. Welches ist besser als Träger? Welches ist besser als Stütze? Rechne zuerst ${frac("Wy", "m'")} für beide Profile.`;
+  $("aTab").innerHTML = "<tr><th>Profil</th><th>b in mm</th><th>m' in kg/m</th><th>Wy in cm³</th></tr>" +
+    aP.reihe.map(p => `<tr><th>${p}</th><td>${T1[p][2]}</td><td>${fmt(T1[p][0])}</td><td>${T1[p][1]}</td></tr>`).join("");
+  aP.reihe.forEach((p, k) => { $("aL" + (k + 1)).innerHTML = `${frac("Wy", "m'")} für ${p} =`; const e = $("aE" + (k + 1)); e.value = ""; e.className = ""; });
+  ["aFb1", "aFb2"].forEach(x => { $(x).textContent = ""; $(x).className = "fb"; }); $("aLoesung").hidden = true;
+  ["aTr", "aSt"].forEach(id => { $(id).innerHTML = ""; aP.reihe.forEach(p => { const b = document.createElement("button"); b.textContent = p; b.onclick = () => aWahl(id, p, b); $(id).appendChild(b); }); });
+}
+const aWert = p => Math.round(T1[p][1] / T1[p][0] * 10) / 10;
+$("aPruef").onclick = () => {
+  let alle = true;
+  aP.reihe.forEach((p, k) => { const e = $("aE" + (k + 1)); const ok = nah(zahl(e.value), T1[p][1] / T1[p][0]); markiere(e, ok); alle = alle && ok; });
+  if (!aFertig.r) punkte("aPunkte", alle); aFertig.r = true;
+  fb("aFb1", alle, alle ? "Richtig gerechnet!" : "Noch nicht ganz. Teile Wy durch m' (nicht umgekehrt).");
+  zweiterFehler("a", alle, () => $("aLoes").onclick());
+};
+function aWahl(id, p, b) {
+  const ipe = aP.reihe.find(x => x.startsWith("IPE")), hea = aP.reihe.find(x => x.startsWith("HEA"));
+  const ok = id === "aTr" ? p === ipe : p === hea; b.className = ok ? "ok" : "falsch";
+  if (!aFertig[id]) punkte("aPunkte", ok); aFertig[id] = true;
+  fb("aFb2", ok, ok ? (id === "aTr" ? `Ja. ${ipe} hat das größere ${"Wy je kg"}: Es trägt Biegung besser.` : `Ja. ${hea} ist breiter. Es knickt schwerer aus.`)
+    : (id === "aTr" ? "Nein. Als Träger zählt: größeres Wy je kg Stahl." : "Nein. Als Stütze zählt: breit, damit es nicht ausknickt."));
+}
+$("aLoes").onclick = () => {
+  const ipe = aP.reihe.find(x => x.startsWith("IPE")), hea = aP.reihe.find(x => x.startsWith("HEA"));
+  $("aLoesung").innerHTML = aP.reihe.map(p => `${p}: ${frac(T1[p][1], fmt(T1[p][0]))} = <b>${fmt(aWert(p))}</b>`).join("<br>") +
+    `<br>Träger: <b>${ipe}</b> (größerer Wert) · Stütze: <b>${hea}</b> (breiter)`;
+  $("aLoesung").hidden = false;
+};
+$("aNeu").onclick = aNeu; aNeu();
+
+// ---------- 2 Zug oder Druck ----------
+const ZS = [
+  {n: "Obergurt (Sparren)", r: "Druck", info: "Der Obergurt liegt oben. Oben wird gestaucht. Er bekommt Druck."},
+  {n: "Untergurt", r: "Zug", info: "Der Untergurt liegt unten. Unten wird gedehnt. Er bekommt Zug."},
+  {n: "Pfosten", r: "je nach Lage", info: "Pfosten und Diagonalen bekommen je nach Lage Zug oder Druck."},
+  {n: "Diagonale", r: "je nach Lage", info: "Pfosten und Diagonalen bekommen je nach Lage Zug oder Druck."}];
+let zA = null, zFertig = false;
+function zZeichne(teil) {
+  const L = 40, R = 520, Y = 160, F = 280, H = 70, n = 6, f = (R - L) / n;
+  const yo = x => Y - H * (1 - Math.abs(x - F) / (F - L));
+  const st = (x1, y1, x2, y2, an) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${an ? "#C2410C" : "#1F2937"}" stroke-width="${an ? 7 : 3}" stroke-linecap="round"/>`;
+  let s = "";
+  s += st(L, Y, R, Y, teil === "Untergurt");
+  s += st(L, Y, F, Y - H, teil.startsWith("Obergurt")) + st(F, Y - H, R, Y, teil.startsWith("Obergurt"));
+  for (let k = 1; k < n; k++) { const x = L + k * f; s += st(x, Y, x, yo(x), teil === "Pfosten" && k === 2); }
+  [[1, 2], [2, 3], [5, 4], [4, 3]].forEach(([a, b], j) => { const xa = L + a * f, xb = L + b * f; s += st(xa, yo(xa), xb, Y, teil === "Diagonale" && j === 1); });
+  for (let x = 70; x <= 490; x += 60) s += `<line x1="${x}" y1="10" x2="${x}" y2="${yo(x) - 10}" stroke="#6B7280" stroke-width="1.5"/><path d="M${x - 5} ${yo(x) - 16} L${x} ${yo(x) - 8} L${x + 5} ${yo(x) - 16}" fill="#6B7280"/>`;
+  s += `<path d="M${L} ${Y} l-12 20 h24 z" fill="white" stroke="#1F2937" stroke-width="2"/><path d="M${R} ${Y} l-12 20 h24 z" fill="white" stroke="#1F2937" stroke-width="2"/>`;
+  s += `<text x="280" y="205" text-anchor="middle" font-family="Arial" font-size="14" fill="#6B7280">Last vom Dach drückt von oben</text>`;
+  $("zSvg").innerHTML = s;
+}
+function zNeu() {
+  let n; do { n = rnd(ZS); } while (zA && n === zA); zA = n; zFertig = false;
+  zZeichne(n.n); $("zFrage").textContent = `${n.n}: Zug oder Druck?`; $("zFb").textContent = ""; $("zInfo").hidden = true;
+  $("zWahl").innerHTML = ""; ["Zug", "Druck", "je nach Lage"].forEach(x => { const b = document.createElement("button"); b.textContent = x; b.onclick = () => {
+    const ok = x === n.r; b.className = ok ? "ok" : "falsch"; if (!zFertig) punkte("zPunkte", ok); zFertig = true;
+    fb("zFb", ok, ok ? "Richtig!" : "Leider nicht. Lies die Erklärung."); $("zInfo").textContent = n.info; $("zInfo").hidden = false; }; $("zWahl").appendChild(b); });
+}
+$("zNeu").onclick = zNeu; zNeu();
+
+// ---------- 3 Gehrung ----------
+let gA = null, gFertig = false;
+function gNeu() {
+  fehler["g"] = 0;
+  const B = rnd([8, 10, 12, 14, 16, 18]), h = rnd([1200, 1500, 1600, 1800, 2000, 2400]);
+  const al = Math.atan(h / (B * 500)) * 180 / Math.PI;
+  gA = {B, h, al: Math.round(al * 100) / 100, g: Math.round((90 - al) * 100) / 100}; gFertig = false;
+  $("gText").innerHTML = `Ein Binder ist <b>${B} m</b> breit. Die Firsthöhe ist <b>${h.toLocaleString("de-DE").replace(/\./g, " ")} mm</b>. Am First wird der Sparren senkrecht abgeschnitten. Berechne die Dachneigung α und den Winkel zwischen Schnittkante und Sparren.`;
+  ["gE1", "gE2"].forEach(x => { $(x).value = ""; $(x).className = ""; }); $("gFb").textContent = ""; $("gLoesung").hidden = true;
+  const L = 60, F = 400, Y = 180, H = Math.max(40, Math.min(150, (F - L) * h / (B * 500)));
+  $("gSvg").innerHTML = `<line x1="${L}" y1="${Y}" x2="${F}" y2="${Y}" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <line x1="${L}" y1="${Y}" x2="${F}" y2="${Y - H}" stroke="#1F2937" stroke-width="10" stroke-linecap="round"/>
+    <line x1="${F}" y1="${Y - H - 25}" x2="${F}" y2="${Y + 10}" stroke="#C2410C" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M${L + 60} ${Y} A60 60 0 0 0 ${L + 60 * Math.cos(Math.atan(H / (F - L)))} ${Y - 60 * Math.sin(Math.atan(H / (F - L)))}" fill="none" stroke="#1F4E79" stroke-width="2"/>
+    <text x="${L + 70}" y="${Y - 8}" font-family="Arial" font-size="18" fill="#1F4E79">α</text>
+    <text x="${F - 30}" y="${Y - H + 30}" font-family="Arial" font-size="22" font-weight="bold" fill="#C2410C">?</text>
+    <text x="${F + 10}" y="${Y - H - 8}" font-family="Arial" font-size="15" fill="#C2410C">Schnittkante</text>
+    <text x="${(L + F) / 2}" y="${Y + 25}" text-anchor="middle" font-family="Arial" font-size="15" fill="#6B7280">halbe Breite = ${(B * 500).toLocaleString("de-DE").replace(/\./g, " ")} mm</text>
+    <text x="${F + 10}" y="${Y - H / 2 + 20}" font-family="Arial" font-size="15" fill="#6B7280">Höhe ${h.toLocaleString("de-DE").replace(/\./g, " ")} mm</text>`;
+}
+$("gPruef").onclick = () => {
+  const o1 = nah(zahl($("gE1").value), gA.al), o2 = nah(zahl($("gE2").value), gA.g);
+  markiere($("gE1"), o1); markiere($("gE2"), o2); if (!gFertig) punkte("gPunkte", o1 && o2); gFertig = true;
+  zweiterFehler("g", o1 && o2, () => $("gLoes").onclick());
+  fb("gFb", o1 && o2, o1 && o2 ? "Beides richtig!" : (!o1 ? "Prüf α: tan α = Höhe geteilt durch halbe Breite. Rechner auf DEG?" : "α stimmt. Der Winkel an der Schnittkante ist 90° − α."));
+};
+$("gLoes").onclick = () => {
+  $("gLoesung").innerHTML = `tan α = ${frac(gA.h.toLocaleString("de-DE").replace(/\./g, " "), (gA.B * 500).toLocaleString("de-DE").replace(/\./g, " "))} → α = <b>${fmt(gA.al, 2)}°</b><br>Winkel an der Schnittkante = 90° − ${fmt(gA.al, 2)}° = <b>${fmt(gA.g, 2)}°</b>`;
+  $("gLoesung").hidden = false;
+};
+$("gNeu").onclick = gNeu; gNeu();
+
+// ---------- 4 Pfette ----------
+let pA = null, pFertig = {};
+function pNeu() {
+  fehler["p"] = 0;
+  const a = rnd([1.5, 2, 2.5, 3]), l = rnd([4, 5, 6, 7]), g = rnd([0.45, 0.5, 0.6, 0.7]), s = rnd([0.52, 0.65, 0.85]);
+  const q = Math.round((g + s) * a * 100) / 100, si = SW.indexOf(l);
+  const p = Object.keys(T10).find(k => T10[k][si] >= q);
+  pA = {a, l, g, s, q, si, p}; pFertig = {};
+  $("pText").innerHTML = `Abstand der Pfetten: <b>${fmt(a, 1)} m</b>. Stützweite: <b>${l} m</b>. Eigengewicht: <b>${fmt(g, 2)} kN/m²</b>. Schnee: <b>${fmt(s, 2)} kN/m²</b>. Berechne die Last q. Wähle dann das kleinste IPE.`;
+  $("pE1").value = ""; $("pE1").className = ""; ["pFb1", "pFb2"].forEach(x => { $(x).textContent = ""; $(x).className = "fb"; }); $("pLoesung").hidden = true;
+  let h = "<tr><th>Profil</th>" + SW.map(x => `<th>${x} m</th>`).join("") + "</tr>";
+  Object.keys(T10).forEach(k => { h += `<tr><th>${k}</th>` + T10[k].map((v, j) => `<td class="wahlbar${j === si ? " spalte" : ""}" data-p="${k}" data-j="${j}">${fmt(v)}</td>`).join("") + "</tr>"; });
+  $("pTab").innerHTML = h;
+  $("pTab").querySelectorAll("td").forEach(td => td.onclick = () => {
+    const ok = td.dataset.p === pA.p && +td.dataset.j === pA.si; td.className = "wahlbar " + (ok ? "ok" : "falsch");
+    if (!pFertig.t) punkte("pPunkte", ok); pFertig.t = true;
+    let t = ok ? `Richtig! ${pA.p} trägt ${fmt(T10[pA.p][pA.si])} kN/m ≥ ${fmt(pA.q, 2)} kN/m.` :
+      (+td.dataset.j !== pA.si ? `Falsche Spalte. Die Stützweite ist ${pA.l} m.` :
+       (T10[td.dataset.p][pA.si] < pA.q ? `${td.dataset.p} ist zu schwach: ${fmt(T10[td.dataset.p][pA.si])} < ${fmt(pA.q, 2)}.` : `${td.dataset.p} trägt, ist aber nicht das kleinste Profil.`));
+    fb("pFb2", ok, t);
+  });
+}
+$("pPruef").onclick = () => {
+  const v = zahl($("pE1").value), ok = nah(v, pA.q); markiere($("pE1"), ok);
+  if (!pFertig.q) punkte("pPunkte", ok); pFertig.q = true;
+  let t = ok ? "Richtig!" : (Math.abs(v - pA.q * 1.5) < 0.2 || Math.abs(v - pA.q * 1.35) < 0.2 ? "Ohne Sicherheitsbeiwert rechnen! Die Sicherheit ist schon in T10." : "Noch nicht. Erst Eigengewicht + Schnee, dann mal Pfettenabstand.");
+  fb("pFb1", ok, t);
+  zweiterFehler("p", ok, () => $("pLoes").onclick());
+};
+$("pLoes").onclick = () => {
+  $("pLoesung").innerHTML = `q = (${fmt(pA.g, 2)} + ${fmt(pA.s, 2)}) kN/m² · ${fmt(pA.a, 1)} m = <b>${fmt(pA.q, 2)} kN/m</b><br>Spalte ${pA.l} m, von oben gelesen: erstes Profil mit Wert ≥ q ist <b>${pA.p}</b> (${fmt(T10[pA.p][pA.si])} kN/m).`;
+  $("pLoesung").hidden = false;
+};
+$("pNeu").onclick = pNeu; pNeu();
+
+// ---------- 5 Reihenfolge ----------
+const RF = ["rechtwinklig sägen", "Fuge vorbereiten (anfasen)", "Teile fluchtend ausrichten", "heften", "durchschweißen", "Naht prüfen"];
+let rI = 0, rFehler = 0;
+function rNeu() {
+  rI = 0; rFehler = 0; $("rListe").innerHTML = ""; $("rFb").textContent = ""; $("rLoesung").hidden = true;
+  $("rWahl").innerHTML = ""; misch(RF).forEach(x => { const b = document.createElement("button"); b.textContent = x; b.onclick = () => {
+    if (b.disabled) return;
+    if (x === RF[rI]) { b.className = "ok"; b.disabled = true; const li = document.createElement("li"); li.textContent = x; $("rListe").appendChild(li); rI++;
+      if (rI === RF.length) { punkte("rPunkte", rFehler === 0); fb("rFb", true, rFehler === 0 ? "Super, alles ohne Fehler!" : `Geschafft! Fehlversuche: ${rFehler}.`); }
+      else fb("rFb", true, "Richtig. Was kommt danach?");
+    } else { rFehler++; b.className = "falsch"; setTimeout(() => { if (!b.disabled) b.className = ""; }, 700); fb("rFb", false, "Das kommt später. Was kommt jetzt?"); }
+  }; $("rWahl").appendChild(b); });
+}
+$("rLoes").onclick = () => { $("rLoesung").innerHTML = RF.map((x, i) => `${i + 1}. ${x}`).join("<br>"); $("rLoesung").hidden = false; };
+$("rNeu").onclick = rNeu; rNeu();
+
+// ---------- 6 Fachwörter ----------
+const WO = [
+  {w: "der Binder", s: "Bin·der", e: "Träger, der das Dach von Wand zu Wand trägt", f: ["der Binda", "der Bintder"]},
+  {w: "die Pfette", s: "Pfet·te", e: "Träger auf den Bindern; trägt die Dachhaut", f: ["die Fette", "die Pfete"]},
+  {w: "die Stütze", s: "Stüt·ze", e: "steht senkrecht und trägt die Binder", f: ["die Stüze", "die Stütse"]},
+  {w: "der Sparren", s: "Spar·ren", e: "schräger Stab vom Auflager bis zum First", f: ["der Sparen", "der Spahren"]},
+  {w: "der Pfosten", s: "Pfos·ten", e: "senkrechter Stab im Fachwerk", f: ["der Fosten", "der Pfossten"]},
+  {w: "die Diagonale", s: "Di·a·go·na·le", e: "schräger Stab im Fachwerk", f: ["die Diagonahle", "die Digonale"]},
+  {w: "der Untergurt", s: "Un·ter·gurt", e: "unterer, waagerechter Stab vom Fachwerk", f: ["der Untagurt", "der Untergurd"]},
+  {w: "das Auflager", s: "Auf·la·ger", e: "Stelle, auf der ein Träger liegt", f: ["das Auflaga", "das Aufflager"]},
+  {w: "die Stützweite", s: "Stütz·wei·te", e: "Abstand der Auflager von einem Träger", f: ["die Stüzweite", "die Stützweide"]},
+  {w: "das Biegemoment", s: "Bie·ge·mo·ment", e: "So stark biegt eine Last den Träger.", f: ["das Bigemoment", "das Biegemomend"]},
+  {w: "der Freischnitt", s: "Frei·schnitt", e: "runder Ausschnitt im Steg, damit sich Nähte nicht kreuzen", f: ["der Freischnit", "der Fraischnitt"]},
+  {w: "der Stoß", s: "Stoß", e: "Stelle, an der zwei Teile verbunden werden", f: ["der Stos", "der Stohs"]},
+  {w: "das Widerstandsmoment", s: "Wi·der·stands·mo·ment", e: "sagt, wie gut ein Profil gegen Biegung hält", f: ["das Wiederstandsmoment", "das Widerstansmoment"]},
+  {w: "fluchtend", s: "fluch·tend", e: "in einer Linie", f: ["fluchent", "fluchtent"]}];
+let wModus = 1, wA = null, wFertig = false;
+function wSetModus(m) { wModus = m; $("wM1").setAttribute("aria-pressed", m === 1); $("wM2").setAttribute("aria-pressed", m === 2); wNeu(); }
+$("wM1").onclick = () => wSetModus(1); $("wM2").onclick = () => wSetModus(2);
+function wNeu() {
+  let n; do { n = rnd(WO); } while (wA && n === wA); wA = n; wFertig = false;
+  $("wFb").textContent = ""; $("wInfo").hidden = true; $("wWahl").innerHTML = "";
+  $("wTippText").textContent = wModus === 1 ? `Das Wort hat ${n.s.split("·").length} Silbe(n). Es beginnt mit „${n.w.split(" ").pop().slice(0, 2)}…“.` : `Sprich das Wort in Silben: ${n.s}`;
+  let opts;
+  if (wModus === 1) {
+    $("wAnl").textContent = "Lies die Erklärung. Welches Wort passt?"; $("wFrage").textContent = n.e; $("wHoer").hidden = true;
+    opts = misch([n.w, ...misch(WO.filter(x => x !== n)).slice(0, 3).map(x => x.w)]);
+  } else {
+    $("wAnl").textContent = "Hör dir das Wort an. Welches Wort ist richtig geschrieben?"; $("wFrage").textContent = "";
+    $("wHoer").hidden = !("speechSynthesis" in window); if ($("wHoer").hidden) $("wFrage").textContent = n.e;
+    opts = misch([n.w, ...n.f]);
+  }
+  opts.forEach(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => {
+    const ok = o === n.w; b.className = ok ? "ok" : "falsch"; if (!wFertig) punkte("wPunkte", ok);
+    if (ok) { wFertig = true; fb("wFb", true, "Richtig!"); $("wInfo").innerHTML = `<b>${n.w}</b> · Silben: <b>${n.s}</b><br>${n.e}`; $("wInfo").hidden = false; sag(n.w); }
+    else fb("wFb", false, "Noch nicht. Versuch es noch einmal.");
+  }; $("wWahl").appendChild(b); });
+}
+$("wHoer").onclick = () => sag(wA.w);
+$("wNeu").onclick = wNeu; wNeu();
+</script>
+</body>
+</html>
