@@ -217,6 +217,9 @@ const frac = (a, b) => `<span class="frac" data-say="${a} geteilt durch ${b}"><s
 const zaehler = {};
 function punkte(id, ok) { const z = zaehler[id] = zaehler[id] || {r: 0, n: 0}; z.n++; if (ok) z.r++; $(id).textContent = `Richtig: ${z.r} von ${z.n}`; }
 function fb(id, ok, t) { $(id).textContent = t; $(id).className = "fb " + (ok ? "ok" : "falsch"); }
+// Erst Tipp, beim 2. Fehler Lösung mit Erklärung
+const fehler = {};
+function zweiterFehler(k, ok, zeige) { if (ok) return; fehler[k] = (fehler[k] || 0) + 1; if (fehler[k] >= 2) { zeige(); fehler[k] = 0; } }
 function markiere(inp, ok) { inp.className = ok ? "ok" : "falsch"; }
 
 // ---------- Modus ----------
@@ -278,6 +281,7 @@ const T10 = {"IPE 160": [7.2, 3.7, 2.1, 1.3, 0.9, 0.6, 0.4, 0.2], "IPE 200": [15
 const PAARE = [["IPE 200", "HEA 140"], ["IPE 240", "HEA 160"], ["IPE 160", "HEA 120"], ["IPE 300", "HEA 200"]];
 let aP = null, aFertig = {};
 function aNeu() {
+  fehler["a"] = 0;
   let n; do { n = rnd(PAARE); } while (aP && n === aP && PAARE.length > 1); aP = n; aFertig = {};
   const [i, h] = misch(n);
   aP.reihe = [i, h];
@@ -294,6 +298,7 @@ $("aPruef").onclick = () => {
   aP.reihe.forEach((p, k) => { const e = $("aE" + (k + 1)); const ok = Math.abs(zahl(e.value) - aWert(p)) <= 0.051; markiere(e, ok); alle = alle && ok; });
   if (!aFertig.r) punkte("aPunkte", alle); aFertig.r = true;
   fb("aFb1", alle, alle ? "Richtig gerechnet!" : "Noch nicht ganz. Teile Wy durch m' (nicht umgekehrt) und runde auf eine Stelle.");
+  zweiterFehler("a", alle, () => $("aLoes").onclick());
 };
 function aWahl(id, p, b) {
   const ipe = aP.reihe.find(x => x.startsWith("IPE")), hea = aP.reihe.find(x => x.startsWith("HEA"));
@@ -343,6 +348,7 @@ $("zNeu").onclick = zNeu; zNeu();
 // ---------- 3 Gehrung ----------
 let gA = null, gFertig = false;
 function gNeu() {
+  fehler["g"] = 0;
   const B = rnd([8, 10, 12, 14, 16, 18]), h = rnd([1200, 1500, 1600, 1800, 2000, 2400]);
   const al = Math.atan(h / (B * 500)) * 180 / Math.PI;
   gA = {B, h, al: Math.round(al * 100) / 100, g: Math.round((90 - al) * 100) / 100}; gFertig = false;
@@ -362,6 +368,7 @@ function gNeu() {
 $("gPruef").onclick = () => {
   const o1 = Math.abs(zahl($("gE1").value) - gA.al) <= 0.02, o2 = Math.abs(zahl($("gE2").value) - gA.g) <= 0.02;
   markiere($("gE1"), o1); markiere($("gE2"), o2); if (!gFertig) punkte("gPunkte", o1 && o2); gFertig = true;
+  zweiterFehler("g", o1 && o2, () => $("gLoes").onclick());
   fb("gFb", o1 && o2, o1 && o2 ? "Beides richtig!" : (!o1 ? "Prüf α: tan α = Höhe geteilt durch halbe Breite. Rechner auf DEG?" : "α stimmt. Der Winkel an der Schnittkante ist 90° − α."));
 };
 $("gLoes").onclick = () => {
@@ -373,6 +380,7 @@ $("gNeu").onclick = gNeu; gNeu();
 // ---------- 4 Pfette ----------
 let pA = null, pFertig = {};
 function pNeu() {
+  fehler["p"] = 0;
   const a = rnd([1.5, 2, 2.5, 3]), l = rnd([4, 5, 6, 7]), g = rnd([0.45, 0.5, 0.6, 0.7]), s = rnd([0.52, 0.65, 0.85]);
   const q = Math.round((g + s) * a * 100) / 100, si = SW.indexOf(l);
   const p = Object.keys(T10).find(k => T10[k][si] >= q);
@@ -396,6 +404,7 @@ $("pPruef").onclick = () => {
   if (!pFertig.q) punkte("pPunkte", ok); pFertig.q = true;
   let t = ok ? "Richtig!" : (Math.abs(v - pA.q * 1.5) < 0.2 || Math.abs(v - pA.q * 1.35) < 0.2 ? "Ohne Sicherheitsbeiwert rechnen! Die Sicherheit ist schon in T10." : "Noch nicht. Erst Eigengewicht + Schnee, dann mal Pfettenabstand.");
   fb("pFb1", ok, t);
+  zweiterFehler("p", ok, () => $("pLoes").onclick());
 };
 $("pLoes").onclick = () => {
   $("pLoesung").innerHTML = `q = (${fmt(pA.g, 2)} + ${fmt(pA.s, 2)}) kN/m² · ${fmt(pA.a, 1)} m = <b>${fmt(pA.q, 2)} kN/m</b><br>Spalte ${pA.l} m, von oben gelesen: erstes Profil mit Wert ≥ q ist <b>${pA.p}</b> (${fmt(T10[pA.p][pA.si])} kN/m).`;
