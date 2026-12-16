@@ -42,6 +42,8 @@ details summary{cursor:pointer;color:var(--orange);font-weight:bold}
 .wahl button.ok{border-color:#2E7D32;background:var(--lgreen)}
 .wahl button.falsch{border-color:var(--orange);background:var(--lorange)}
 svg{max-width:100%;height:auto;display:block;margin:6px auto}
+table.prot{border-collapse:collapse;width:100%;margin:8px 0;background:#fff}table.prot td,table.prot th{border:1px solid var(--line);padding:5px 8px;text-align:left}table.prot th{background:var(--blue);color:#fff}
+@media print{header,footer,button,.btn{display:none!important}section{display:none!important}section#ziel{display:block!important}}
 table.t10{border-collapse:collapse;font-size:.85em;width:100%;background:#fff}
 table.t10 th{background:var(--blue);color:#fff;padding:4px}
 table.t10 td{border:1px solid var(--line);padding:4px;text-align:center}
@@ -126,9 +128,10 @@ body:not(.b) .nur-b{display:none}
       <div class="lese">
         <p class="gross">Die Abnahme ist geschafft.</p>
         <p id="zielText"></p>
+        <div id="protokoll"></div>
         <p>Frau Yıldız sagt: „Gut hingeschaut. So prüfen wir jede Halle vor der Übergabe.“</p>
       </div>
-      <button class="btn primary" id="nochmal">Noch eine Abnahme</button>
+      <button class="btn primary" id="nochmal">Noch eine Abnahme</button> <button class="btn" id="drucken">🖨️ Protokoll drucken</button>
     </div>
   </section>
 
@@ -257,7 +260,7 @@ function zeichne(svg, z, beschriften) {
 }
 
 // ---------- Spielablauf ----------
-let feld = 0, akt = null, letzter = null, rekord = 0, fehlerGesehen = new Set();
+let feld = 0, akt = null, letzter = null, rekord = 0, fehlerGesehen = new Set(), fehlent = 0, gemeldet = [], t0 = Date.now();
 try { rekord = +localStorage.getItem("lf9a-hallencheck") || 0; } catch (e) {}
 function neueSzene(nr) {
   const z = {nr, lampe: Math.random() < .6, lampeX: rnd([160, 300, 440]), katze: rnd([170, 230, 370, 430]), kisten: misch([[150], [400], [150, 420], [], [220]])[0],
@@ -277,11 +280,11 @@ function runde() {
 function info(html, gut) { $("info").innerHTML = html; $("info").hidden = false; $("info").className = "aufg " + (gut ? "gut" : "hinweis"); $("entscheid").hidden = true; $("bNext").hidden = false; }
 $("bWeiter").onclick = () => {
   if (!akt.fehler) { feld++; if (feld >= ZIEL) return ende(); info("Stimmt, hier ist alles in Ordnung. Weiter zum nächsten Feld.", true); }
-  else { const f = FEHLER[akt.fehler]; fehlerGesehen.add(akt.fehler); zeichne($("hSvg"), akt, false); markiere(); feld = 0;
+  else { fehlent++; const f = FEHLER[akt.fehler]; fehlerGesehen.add(akt.fehler); zeichne($("hSvg"), akt, false); markiere(); feld = 0;
     info(`<b>Hier war ein Fehler.</b> ${f.e}<br>Frau Yıldız: „Das hätte der Abnahme nicht standgehalten. Wir fangen wieder bei Feld 0 an.“`, false); }
 };
 $("bMelden").onclick = () => {
-  if (!akt.fehler) { feld = 0; info(`<b>Hier war alles richtig.</b> Lampe, Kisten und Laufkatze ändern sich, das sind keine Fehler. Prüf nur die Konstruktion. Wir fangen wieder bei Feld 0 an.`, false); return; }
+  if (!akt.fehler) { fehlent++; feld = 0; info(`<b>Hier war alles richtig.</b> Lampe, Kisten und Laufkatze ändern sich, das sind keine Fehler. Prüf nur die Konstruktion. Wir fangen wieder bei Feld 0 an.`, false); return; }
   // Fehler richtig erkannt: Warum-Frage, erste Antwort zählt
   $("entscheid").hidden = true; $("frage").hidden = false;
   const andere = misch(Object.keys(FEHLER).filter(k => k !== akt.fehler)).slice(0, 2).map(k => FEHLER[k].t);
@@ -290,8 +293,8 @@ $("bMelden").onclick = () => {
   opts.forEach(o => { const b = document.createElement("button"); b.textContent = o; b.onclick = () => {
     if (beantwortet) return; beantwortet = true;
     const ok = o === FEHLER[akt.fehler].t; b.className = ok ? "ok" : "falsch"; fehlerGesehen.add(akt.fehler); markiere();
-    if (ok) { feld++; if (feld >= ZIEL) return ende(); info(`<b>Richtig gemeldet!</b> ${FEHLER[akt.fehler].e}<br>Der Fehler wird behoben. Weiter zum nächsten Feld.`, true); }
-    else info(`Du hast gemerkt, dass etwas nicht stimmt. Aber der Grund war ein anderer: ${FEHLER[akt.fehler].e}<br>Du bleibst auf Feld ${feld}.`, false);
+    if (ok) { gemeldet.push(FEHLER[akt.fehler].t); feld++; if (feld >= ZIEL) return ende(); info(`<b>Richtig gemeldet!</b> ${FEHLER[akt.fehler].e}<br>Der Fehler wird behoben. Weiter zum nächsten Feld.`, true); }
+    else { fehlent++; info(`Du hast gemerkt, dass etwas nicht stimmt. Aber der Grund war ein anderer: ${FEHLER[akt.fehler].e}<br>Du bleibst auf Feld ${feld}.`, false); }
   }; $("fWahl").appendChild(b); });
 };
 function markiere() { // Fehlerstelle sichtbar machen
@@ -303,9 +306,18 @@ $("bNext").onclick = runde;
 function ende() {
   rekord = Math.max(rekord, ZIEL); try { localStorage.setItem("lf9a-hallencheck", rekord); } catch (e) {}
   $("zielText").textContent = `Du hast ${ZIEL} Felder hintereinander richtig geprüft. Unterwegs hast du ${fehlerGesehen.size} von ${Object.keys(FEHLER).length} Fehlerarten gesehen.`;
+  const sec = Math.round((Date.now() - t0) / 1000), d = new Date();
+  $("protokoll").innerHTML = `<table class="prot"><tr><th colspan="2">Abnahmeprotokoll · Metallbau Sauerland GmbH · Produktionshalle</th></tr>
+    <tr><td>Datum</td><td>${d.toLocaleDateString("de-DE")}, ${d.toLocaleTimeString("de-DE", {hour: "2-digit", minute: "2-digit"})} Uhr</td></tr>
+    <tr><td>Zeit</td><td>${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")} min</td></tr>
+    <tr><td>Fehlentscheide</td><td>${fehlent}</td></tr>
+    <tr><td>Richtig gemeldete Mängel</td><td>${gemeldet.length ? gemeldet.join("<br>") : "keine"}</td></tr>
+    <tr><td>Abgenommen von</td><td>______________________ (Name selbst eintragen)</td></tr></table>
+    <p style="font-size:.85em">Zeig das Protokoll beim Vorzeigen. Gespeichert wird kein Name.</p>`;
   zeige("ziel");
 }
-$("los").onclick = () => { feld = 0; fehlerGesehen = new Set(); zeige("spiel"); runde(); };
+$("drucken").onclick = () => print();
+$("los").onclick = () => { feld = 0; fehlerGesehen = new Set(); fehlent = 0; gemeldet = []; t0 = Date.now(); zeige("spiel"); runde(); };
 $("nochmal").onclick = () => $("los").onclick();
 zeichne($("refSvg"), {nr: 0, lampe: true, lampeX: 300, katze: 370, kisten: [400], stossPos: 0.2, seite: 0, diag: 0, pf: 1, fehler: null}, true);
 if (rekord) { $("rekord").hidden = false; $("rekord").textContent = "Du hast das Hallentor schon erreicht."; }

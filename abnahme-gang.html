@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Abnahme-Gang: Produktionshalle · LF 9a Woche 5</title>
+<script src="vendor/three.min.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:Arial,"Helvetica Neue",sans-serif;color:#f4f4f0;user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+body.fr #vig{background:none}
+#hud{position:fixed;left:14px;top:calc(10px + env(safe-area-inset-top));pointer-events:none;font-size:15px;background:rgba(10,20,40,.72);border-radius:6px;padding:7px 12px;line-height:1.45;border-left:5px solid #e8b400}
+#hud b{color:#ffd84a}
+#tools{position:fixed;right:14px;top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;z-index:5}
+#tools button{background:rgba(10,20,40,.78);color:#fff;border:2px solid rgba(255,255,255,.55);border-radius:6px;padding:7px 11px;font-size:14px;font-weight:700}
+#kh{position:fixed;left:14px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;opacity:.8;pointer-events:none;text-shadow:0 1px 3px #000}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.6);pointer-events:none}
+.ov{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,10,20,.74);z-index:10;padding:16px}
+.ov.hide{display:none}
+.card{background:#f7f6f0;color:#1d2430;border-radius:6px;max-width:680px;width:100%;padding:22px 24px;box-shadow:0 12px 40px rgba(0,0,0,.6);max-height:92vh;overflow:auto;border-top:8px solid #1f4e79;user-select:text;-webkit-user-select:text}
+.card h1{font-size:27px;margin:0 0 6px}
+.card h2{font-size:19px;margin:12px 0 8px}
+.card p{margin:8px 0;line-height:1.45;font-size:17px}
+body.b .card p,body.b .regel,body.b .card li{font-size:19px;line-height:1.6}
+.small{font-size:14px!important;opacity:.85}
+.wozu{background:#eef3ff;border-left:5px solid #1f4e79;padding:8px 12px;margin:10px 0;font-size:15.5px;line-height:1.4}
+.regel{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:16px;margin:10px 0;align-items:center}
+.regel span:nth-child(odd){font-size:24px;text-align:center}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.b{background:#1f4e79;color:#fff;border:0;border-radius:5px;padding:12px 18px;font-size:17px;font-weight:700}
+.b.alt{background:transparent;color:#1d2430;border:2px solid #1d2430}
+.b.klein{padding:5px 12px;font-size:14px}
+.lvl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:12px}
+.lvl button,.wahl button{text-align:left;background:#fff;border:2px solid #c9cfdb;border-radius:6px;padding:10px 12px;color:#1d2430;font-size:15px;line-height:1.35}
+.lvl button b{display:block;font-size:17px}
+.lvl button:hover,.wahl button:hover{border-color:#1f4e79}
+.wahl{display:grid;gap:8px;margin-top:10px}
+.wahl.nr{grid-template-columns:repeat(3,1fr)}
+.wahl.nr button{text-align:center;font-size:20px;font-weight:700;padding:14px}
+.rv{display:flex;gap:14px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.rv img{width:270px;max-width:100%;border:3px solid #b04a00;border-radius:4px}
+.rv div{flex:1;min-width:200px;font-size:16px;line-height:1.45}
+.gross img{width:100%;border:2px solid #1d2430;border-radius:4px;background:#fff}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;z-index:6}
+#msg{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);font-size:clamp(26px,5vw,52px);font-weight:900;color:#ffd84a;text-shadow:0 3px 0 #000,0 0 22px rgba(0,0,0,.6);pointer-events:none;opacity:0;transition:opacity .4s;text-align:center;z-index:7}
+#msg small{display:block;font-size:.4em;font-weight:600;color:#fff;margin-top:8px}
+table.prot{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}
+table.prot td,table.prot th{border:1px solid #9aa3b2;padding:5px 8px;text-align:left}
+table.prot th{background:#1f4e79;color:#fff}
+#joy{position:fixed;left:22px;bottom:calc(26px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:rgba(10,20,40,.35);border:2px solid rgba(255,255,255,.5);display:none;z-index:4}
+#joy i{position:absolute;left:38px;top:38px;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.85)}
+body.touch #joy{display:block}
+body.touch #kh{display:none}
+@media print{body{overflow:visible;background:#fff}#c,#vig,#hud,#tools,#kh,#cross,#joy,#fade,#msg,.btns{display:none!important}.ov{position:static;background:none;padding:0}.card{box-shadow:none;max-height:none;border-top:0}}
+</style></head><body>
+<canvas id="c"></canvas><div id="vig"></div><div id="cross"></div>
+<div id="hud"></div>
+<div id="tools"><button id="tZoom" title="Nächstes Plakat groß zeigen (Leertaste)">🔍 Groß</button><button id="tMenu" title="Menü (M)">☰ Menü</button></div>
+<div id="kh">W A S D laufen · Maus ziehen = umschauen · Umschalt = rennen · Leertaste = Plakat groß · M = Menü</div>
+<div id="joy"><i></i></div>
+<div id="fade"></div><div id="msg"></div>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+<script>
+// Abnahme-Gang: Produktionshalle (LF 9a, Woche 5 „Die Träger“)
+// Spielprinzip „Gang-Schleife, Abweichungen erkennen“; Grundlage: „Der endlose Gang“ (Projekt Lernspiele, Hannes Schobert).
+// Eigene Gestaltung: Gang in der neuen Stahlhalle der (fiktiven) Metallbau Sauerland GmbH. Keine Schülerdaten; gespeichert werden nur Bestwerte und Einstellungen.
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+const TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+if (TOUCH) document.body.classList.add('touch');
+const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } };
+const LEICHT = Q.has('fassung') ? Q.get('fassung').toLowerCase() === 'b' : ls('lf9a-modus') === 'b';
+if (LEICHT) document.body.classList.add('b');
+const FR = (Q.get('stimmung') || ls('lf9a-stimmung')) === 'freundlich';
+if (FR) document.body.classList.add('fr');
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const de = (x, d) => { const s = d == null ? String(Math.round(x * 100) / 100) : x.toFixed(d); return s.replace('.', ',') };
+const tsd = x => String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const deg = r => r * 180 / Math.PI;
+
+// ---------- Fachdaten (aus Anhang A des Arbeitshefts, vereinfacht) ----------
+const T1 = { 'HEA 120': [114, 120, 19.9], 'HEA 140': [133, 140, 24.7], 'HEA 160': [152, 160, 30.4], 'HEA 200': [190, 200, 42.3],
+  'IPE 160': [160, 82, 15.8], 'IPE 200': [200, 100, 22.4], 'IPE 240': [240, 120, 30.7], 'IPE 300': [300, 150, 42.2], 'IPE 360': [360, 170, 57.1] };
+const T10L = [4, 5, 6, 7, 8, 9, 10, 12];
+const T10 = [['IPE 160', [7.2, 3.7, 2.1, 1.3, 0.9, 0.6, 0.4, 0.2]], ['IPE 200', [15.5, 8.3, 4.8, 3.0, 2.0, 1.4, 1.0, 0.6]], ['IPE 240', [25.9, 16.5, 9.6, 6.0, 4.0, 2.8, 2.0, 1.2]],
+  ['IPE 300', [44.5, 28.5, 19.8, 13.1, 8.7, 6.1, 4.4, 2.6]], ['IPE 360', [72.3, 46.2, 32.1, 23.6, 17.0, 11.9, 8.7, 5.0]], ['IPE 450', [120.0, 76.8, 53.3, 39.1, 30.0, 23.7, 18.1, 10.4]], ['IPE 600', [245.6, 157.1, 109.1, 80.1, 61.4, 48.5, 39.2, 27.2]]];
+
+// ---------- Plakate (Prüfstellen) ----------
+// Jede Vorlage: { kat, le, draw(g,W,H,fehler), expl, grund: [richtig, falsch, falsch] }
+const INK = '#1d2430', BLAU = '#1f4e79', ROT = '#b3261e', GRUEN = '#1e7a35', ORANGE = '#c25a00';
+function frame(g, W, H, kopf, titel, col = BLAU) {
+  g.fillStyle = '#fbfaf5'; g.fillRect(0, 0, W, H); g.fillStyle = col; g.fillRect(0, 0, W, 58);
+  g.fillStyle = '#fff'; g.font = '700 24px Arial'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(kopf, 20, 30);
+  g.fillStyle = INK; g.font = '700 27px Arial'; g.fillText(titel, 20, 92);
+  g.fillStyle = '#8a8f99'; g.font = '14px Arial'; g.fillText('Metallbau Sauerland GmbH · Produktionshalle', 20, H - 16);
+}
+function txt(g, t, x, y, size = 24, col = INK, w = 700, al = 'left') { g.fillStyle = col; g.font = `${w} ${size}px Arial`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(t, x, y); g.textAlign = 'left' }
+function line(g, pts, col = INK, lw = 4) { g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke() }
+function profil(g, x, y, h, b, s) { // I-Querschnitt, Mitte (x,y), Maßstab s px/mm
+  const H = h * s, B = b * s, tf = Math.max(6, 0.07 * H), tw = Math.max(4, 0.05 * H);
+  g.fillStyle = '#5b7da0'; g.strokeStyle = INK; g.lineWidth = 2;
+  g.beginPath(); g.rect(x - B / 2, y - H / 2, B, tf); g.rect(x - B / 2, y + H / 2 - tf, B, tf); g.rect(x - tw / 2, y - H / 2 + tf, tw, H - 2 * tf); g.fill(); g.stroke();
+}
+function binder(g, x0, y0, L, hF, n, opt = {}) { // Satteldach-Binder, n Felder (gerade), liefert Knoten
+  const ug = [], og = [];
+  for (let i = 0; i <= n; i++) { const x = x0 + L * i / n, hh = hF * (1 - Math.abs(i - n / 2) / (n / 2)); ug.push([x, y0]); og.push([x, y0 - hh]) }
+  line(g, ug, opt.ugCol || INK, 5); line(g, og, opt.ogCol || INK, 5);
+  for (let i = 1; i < n; i++) line(g, [ug[i], og[i]], INK, 3);
+  for (let i = 0; i < n; i++) { if (opt.ohne === i) continue; const a = i < n / 2 ? [ug[i], og[i + 1]] : [og[i], ug[i + 1]]; line(g, a, INK, 3) }
+  return { ug, og };
+}
+const GEN = {
+  profil: () => { const k = pick(['120', '140', '160', '200']), ok = 'HEA ' + k, bad = 'IPE ' + (k === '120' || k === '140' ? '160' : k);
+    return { kat: 'Profil der Stütze', le: 'LE 1', draw: (g, W, H, f) => { frame(g, W, H, 'STÜCKLISTE · POS. 3', 'Stütze in Achse B');
+      const p = f ? bad : ok, [h, b] = T1[p]; profil(g, 140, 230, h, b, 0.75); txt(g, 'Querschnitt', 140, 340, 16, '#555', 400, 'center');
+      txt(g, 'Profil:', 290, 175, 26); txt(g, p, 290, 225, 42, BLAU, 800); txt(g, 'Länge 6 000 mm', 290, 275, 22, INK, 400) },
+      expl: `Stützen baut man aus HEA (hier ${ok}): Die Flansche sind fast so breit, wie das Profil hoch ist. So knickt die Stütze schwer aus. Das schmale IPE ist ein Biegeträger.`,
+      grund: ['Stützen sind HEA (breite Flansche), kein schmales IPE.', 'Stützen müssen aus U-Profilen sein.', 'In der Profil-Bezeichnung fehlt die Länge in mm.'] } },
+  sparren: () => { const a = pick([4000, 4500, 5000, 6000, 7500, 9000]), h = pick([1200, 1500, 1800, 2000, 2500]), l = Math.hypot(a, h);
+    return { kat: 'Sparrenlänge', le: 'LE 2', draw: (g, W, H, f) => { frame(g, W, H, 'RECHENZETTEL · TIMO', 'Länge des Sparrens');
+      line(g, [[40, 300], [300, 300], [300, 160], [40, 300]], INK, 4); g.strokeRect(286, 286, 14, 14);
+      txt(g, `a = ${tsd(a)} mm`, 110, 325, 20, INK, 700); txt(g, `h = ${tsd(h)} mm`, 310, 230, 20, INK, 700); txt(g, 'l', 150, 215, 24, BLAU, 800);
+      txt(g, 'Sparren', 340, 150, 22, INK, 400); txt(g, `l = ${tsd(f ? a + h : l)} mm`, 330, 185, 30, BLAU, 800) },
+      expl: `l = √(a² + h²) = √(${tsd(a)}² + ${tsd(h)}²) ≈ ${tsd(l)} mm. Einfach a + h zu rechnen ist zu lang: Die schräge Seite ist immer kürzer als beide Katheten zusammen.`,
+      grund: ['a + h gerechnet statt Pythagoras l = √(a² + h²).', 'Der Sparren muss kürzer sein als a.', 'Die Höhe h zählt doppelt, weil das Dach zwei Seiten hat.'] } },
+  neigung: () => { let a, h, al; do { a = pick([4000, 5000, 6000, 8000, 10000]); h = pick([800, 1000, 1200, 1500, 1800, 2000]); al = deg(Math.atan(h / a)) } while (Math.abs(al - 45) < 3);
+    return { kat: 'Dachneigung', le: 'LE 2', draw: (g, W, H, f) => { frame(g, W, H, 'RECHENZETTEL · TIMO', 'Neigung des Daches');
+      line(g, [[40, 300], [300, 300], [300, 190], [40, 300]], INK, 4); txt(g, `a = ${tsd(a)} mm`, 110, 325, 20); txt(g, `h = ${tsd(h)} mm`, 310, 245, 20);
+      g.strokeStyle = BLAU; g.lineWidth = 3; g.beginPath(); g.arc(40, 300, 70, -Math.atan2(110, 260), 0); g.stroke(); txt(g, 'α', 120, 285, 22, BLAU, 800);
+      txt(g, `α = ${de(f ? 90 - al : al, 1)}°`, 330, 170, 34, BLAU, 800) },
+      expl: `tan α = h / a = ${tsd(h)} / ${tsd(a)}, also α ≈ ${de(al, 1)}°. Wer a und h vertauscht, bekommt ${de(90 - al, 1)}° – das wäre ein sehr steiles Dach.`,
+      grund: ['a und h vertauscht: richtig ist tan α = h / a.', 'Die Neigung muss in Prozent angegeben werden.', 'Hallendächer dürfen höchstens 10° steil sein.'] } },
+  gehrung: () => { const al = pick([10, 12, 15, 18, 20, 22, 25, 30, 35]);
+    return { kat: 'Gehrung am First', le: 'LE 3', draw: (g, W, H, f) => { frame(g, W, H, 'SÄGE-AUFTRAG', 'Sparren am First');
+      const r = al * Math.PI / 180, x1 = 50, y1 = 300, L = 260, x2 = x1 + L * Math.cos(r), y2 = y1 - L * Math.sin(r);
+      line(g, [[x1, y1], [x2, y2]], '#5b7da0', 18); line(g, [[x2, y2 - 34], [x2, y2 + 34]], ROT, 3); line(g, [[x1, y1], [x1 + 90, y1]], '#999', 2);
+      txt(g, `α = ${al}°`, 70, 330, 20, INK, 700); txt(g, 'Schnitt', x2 + 8, y2 - 40, 16, ROT, 700);
+      txt(g, 'Säge einstellen:', 330, 220, 20, INK, 400); txt(g, `${f ? al : 90 - al}°`, 330, 265, 40, BLAU, 800); txt(g, 'zur Sparrenachse', 330, 305, 16, '#555', 400) },
+      expl: `Der Schnitt am First ist senkrecht. Zur Sparrenachse sind das 90° − α = 90° − ${al}° = ${90 - al}°.`,
+      grund: ['Mit α statt mit 90° − α gesägt.', 'Am First sägt man immer 45°.', 'Der Winkel muss verdoppelt werden, weil zwei Sparren zusammenkommen.'] } },
+  zugdruck: () => { const n = pick([4, 6]);
+    return { kat: 'Zug oder Druck', le: 'LE 3', draw: (g, W, H, f) => { frame(g, W, H, 'STATIK-SKIZZE', 'Kräfte im Binder (Last von oben)');
+      binder(g, 50, 300, 410, 120, n, { ogCol: f ? GRUEN : ORANGE, ugCol: f ? ORANGE : GRUEN });
+      for (let i = 1; i < n; i++) { const x = 50 + 410 * i / n; line(g, [[x, 120], [x, 165 - 10]], INK, 2) }
+      txt(g, `Obergurt: ${f ? 'Zug' : 'Druck'}`, 50, 335, 20, f ? GRUEN : ORANGE, 800); txt(g, `Untergurt: ${f ? 'Druck' : 'Zug'}`, 270, 335, 20, f ? ORANGE : GRUEN, 800) },
+      expl: 'Drückt die Last von oben, wird der Obergurt gestaucht (Druck) und der Untergurt gezogen (Zug) – wie bei einem Lineal, das man in der Mitte nach unten biegt.',
+      grund: ['Obergurt und Untergurt vertauscht: oben Druck, unten Zug.', 'Im Fachwerk gibt es nur Zugstäbe.', 'Bei Last von oben tragen die Gurte keine Kraft.'] } },
+  fachwerk: () => { const n = pick([4, 6]);
+    return { kat: 'Fachwerk', le: 'LE 2', draw: (g, W, H, f) => { frame(g, W, H, 'WERKSTATTZEICHNUNG', `Binder B1 · ${n} Felder`);
+      binder(g, 50, 300, 410, 140, n, f ? { ohne: pick([0, 1, n - 2, n - 1]) } : {}); txt(g, 'freigegeben: Frau Yıldız', 290, 340, 16, '#555', 400) },
+      expl: 'Ein Fachwerk besteht nur aus Dreiecken. Ein Viereck ohne Diagonale ist verschieblich: Der Binder kann sich dort verformen.',
+      grund: ['In einem Feld fehlt die Diagonale: ein Viereck statt Dreiecke.', 'Der Binder hat zu viele Pfosten.', 'Der Untergurt müsste gebogen sein.'] } },
+  masse: () => { const p = pick(['IPE 200', 'IPE 240', 'IPE 300', 'IPE 360']), mm = T1[p][2], l = pick([4500, 5500, 6500, 7200, 8400]), m = mm * l / 1000;
+    return { kat: 'Masse des Trägers', le: 'LE 1', draw: (g, W, H, f) => { frame(g, W, H, 'LIEFERSCHEIN · KRAN', 'Gewicht für den Hallenkran');
+      txt(g, `${p}  ·  m' = ${de(mm)} kg/m`, 20, 160, 24); txt(g, `Länge l = ${tsd(l)} mm`, 20, 205, 24);
+      txt(g, 'Masse m =', 20, 270, 28, INK, 400); txt(g, `${f ? tsd(mm * l) : de(m, 1)} kg`, 170, 270, 38, BLAU, 800) },
+      expl: `m = m' · l = ${de(mm)} kg/m · ${de(l / 1000, 1)} m ≈ ${de(m, 1)} kg. Die Länge muss in Meter stehen, sonst wird die Masse 1 000-mal zu groß.`,
+      grund: ['Länge nicht von mm in m umgerechnet: 1 000-mal zu groß.', "m' muss durch die Länge geteilt werden.", 'Die Masse steht in Tabelle T10.'] } },
+  pfette: () => { let e, Lb; do { e = pick([2.0, 2.5, 3.0, 3.5, 4.0]); Lb = pick([5, 6, 7]) } while (e === Lb); const qf = 1.12, q = qf * e, w = qf * Lb;
+    return { kat: 'Last auf der Pfette', le: 'LE 4', draw: (g, W, H, f) => { frame(g, W, H, 'RECHENZETTEL · TIMO', 'Streckenlast q auf eine Pfette');
+      txt(g, 'g + s = 0,60 + 0,52 = 1,12 kN/m²', 20, 150, 22, INK, 400); txt(g, `Pfettenabstand e = ${de(e, 1)} m`, 20, 190, 22, INK, 400); txt(g, `Binderabstand = ${Lb} m`, 20, 230, 22, INK, 400);
+      txt(g, `q = ${de(f ? w : q, 2)} kN/m`, 20, 290, 38, BLAU, 800) },
+      expl: `q = Flächenlast · Pfettenabstand = 1,12 kN/m² · ${de(e, 1)} m ≈ ${de(q, 2)} kN/m. Der Binderabstand ist die Stützweite der Pfette, nicht ihre Lastbreite.`,
+      grund: ['Mit dem Binderabstand statt mit dem Pfettenabstand gerechnet.', 'Den Schnee darf man weglassen.', 'q muss in kN/m² angegeben werden.'] } },
+  t10: () => { const c = ri(1, 5), k = ri(1, 4), lo = T10[k - 1][1][c], hi = T10[k][1][c], q = Math.round((lo + (hi - lo) * (0.25 + Math.random() * 0.5)) * 10) / 10, L = T10L[c];
+    return { kat: 'Tabelle T10', le: 'LE 4', draw: (g, W, H, f) => { frame(g, W, H, 'TRÄGERWAHL · T10', `q = ${de(q, 1)} kN/m · Stützweite ${L} m`);
+      txt(g, 'Profil', 30, 135, 18, '#555', 700); txt(g, `zul. q bei ${L} m`, 200, 135, 18, '#555', 700);
+      for (let i = -1; i <= 1; i++) { const r = T10[k + i]; if (!r) continue; const y = 180 + (i + 1) * 40; txt(g, r[0], 30, y, 22, INK, 700); txt(g, de(r[1][c], 1), 200, y, 22, INK, 400) }
+      const gw = f ? T10[k - 1][0] : T10[k][0]; txt(g, 'gewählt:', 330, 200, 20, INK, 400); txt(g, gw, 330, 245, 36, BLAU, 800) },
+      expl: `Gesucht ist das kleinste Profil mit zul. q ≥ ${de(q, 1)} kN/m. ${T10[k - 1][0]} trägt nur ${de(lo, 1)}, ${T10[k][0]} trägt ${de(hi, 1)} – also ${T10[k][0]}. Die Sicherheit steckt schon in T10.`,
+      grund: ['Der Tabellenwert ist kleiner als q: Das Profil ist zu schwach.', 'Man muss immer das größte Profil der Tabelle nehmen.', 'q hätte vorher mit 1,5 malgenommen werden müssen.'] } },
+  stoss: () => { const L = pick([8, 9, 10, 12]), x = pick([0.18, 0.2, 0.22, 0.25]) * L;
+    return { kat: 'Lage des Trägerstoßes', le: 'LE 6', draw: (g, W, H, f) => { frame(g, W, H, 'MONTAGEPLAN', `Träger auf zwei Stützen · l = ${L} m`);
+      const x0 = 50, x1 = 460, y = 220; g.fillStyle = '#5b7da0'; g.fillRect(x0, y - 12, x1 - x0, 24); g.strokeStyle = INK; g.lineWidth = 2; g.strokeRect(x0, y - 12, x1 - x0, 24);
+      for (const xs of [x0 + 8, x1 - 8]) { g.fillStyle = INK; g.beginPath(); g.moveTo(xs, y + 12); g.lineTo(xs - 16, y + 40); g.lineTo(xs + 16, y + 40); g.closePath(); g.fill() }
+      const xp = f ? L / 2 : x, px = x0 + (x1 - x0) * xp / L; line(g, [[px, y - 30], [px, y + 30]], ROT, 5); txt(g, 'Stoß', px, y - 45, 18, ROT, 800, 'center');
+      txt(g, `Stoß bei ${de(xp, 1)} m vom Auflager`, 50, 300, 22, INK, 700) },
+      expl: `Ein Stoß gehört dorthin, wo das Biegemoment klein ist: nahe am Auflager (hier etwa ${de(x, 1)} m). In der Mitte (${de(L / 2, 1)} m) ist das Moment am größten.`,
+      grund: ['Stoß in Feldmitte, wo das Biegemoment am größten ist.', 'Ein Stoß muss genau über der Stütze liegen.', 'Ein Träger darf nie gestoßen werden.'] } }
+};
+const STUFEN = [
+  { id: 1, nr: 'Stufe 1', t: 'Hallenteile und Fachwerk', s: 'LE 1–3: Profile, Sparren, Neigung, Gehrung, Zug/Druck, Fachwerk', gens: ['profil', 'sparren', 'neigung', 'gehrung', 'zugdruck', 'fachwerk'] },
+  { id: 2, nr: 'Stufe 2', t: 'Träger, Lasten, Stoß', s: 'LE 1–6: Masse, Pfettenlast, Tabelle T10, Trägerstoß, Sparren, Profile', gens: ['masse', 'pfette', 't10', 'stoss', 'sparren', 'profil'] },
+  { id: 3, nr: 'Stufe 3', t: 'Ganze Woche 5', s: 'Alles gemischt, wie in der Prüfung', gens: Object.keys(GEN) }];
+function drawPoster(p, fehler) { const c = document.createElement('canvas'); c.width = 512; c.height = 384; p.draw(c.getContext('2d'), 512, 384, fehler); return c }
+
+// ---------- Szene: Gang durch die neue Stahlhalle ----------
+const cv = $('c'), R = new THREE.WebGLRenderer({ canvas: cv, antialias: !TOUCH }); R.setPixelRatio(Math.min(devicePixelRatio || 1, TOUCH ? 1.5 : 2));
+cv.addEventListener('webglcontextlost', e => { e.preventDefault(); show('<h1>Grafik neu laden</h1><p>Die Grafikkarte hat das Bild verloren. Bitte lade die Seite neu.</p><div class="btns"><button class="b" onclick="location.reload()">Neu laden</button></div>') });
+const scene = new THREE.Scene(), BG = FR ? 0xdfe5ea : 0x0a0b0d; scene.background = new THREE.Color(BG); scene.fog = new THREE.Fog(BG, FR ? 18 : 6, FR ? 46 : 26);
+const cam = new THREE.PerspectiveCamera(70, 1, 0.05, 90);
+const AMB = new THREE.AmbientLight(FR ? 0xffffff : 0xffe2b0, FR ? 0.6 : 0.36), HEM = new THREE.HemisphereLight(FR ? 0xf4f8ff : 0xffe7c0, FR ? 0x8a8f96 : 0x1a1714, FR ? 0.5 : 0.42); scene.add(AMB, HEM);
+let flackern = !FR && ls('lf9a-flackern') !== 'aus';
+setInterval(() => { const f = flackern && Math.random() < 0.06 ? 0.35 + Math.random() * 0.3 : 1; AMB.intensity = (FR ? 0.6 : 0.36) * f; HEM.intensity = (FR ? 0.5 : 0.42) * f }, 120);
+const resize = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix() }; addEventListener('resize', resize); resize();
+function ctex(w, h, f, rx = 1, ry = 1) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 4; return t }
+const L = 34, Wd = 4.2, Hh = 4.6, Z0 = 3, Z1 = -L, mid = (Z0 + Z1) / 2, len = Z0 - Z1;
+const blechT = ctex(256, 256, (g, w, h) => { g.fillStyle = FR ? '#dfe3e7' : '#5d6166'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 32) { const gr = g.createLinearGradient(x, 0, x + 32, 0); gr.addColorStop(0, 'rgba(0,0,0,.18)'); gr.addColorStop(0.3, 'rgba(255,255,255,.18)'); gr.addColorStop(0.6, 'rgba(0,0,0,.05)'); gr.addColorStop(1, 'rgba(0,0,0,.2)'); g.fillStyle = gr; g.fillRect(x, 0, 32, h) } if (!FR) for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(60,40,20,${Math.random() * 0.15})`; g.fillRect(Math.random() * w, Math.random() * h, 3, 6) } }, len / 2, 1);
+const betonT = ctex(256, 256, (g, w, h) => { g.fillStyle = FR ? '#b9b7b0' : '#5a5853'; g.fillRect(0, 0, w, h); for (let i = 0; i < 7000; i++) { g.fillStyle = `rgba(${pick(['255,255,255', '0,0,0', '160,150,130'])},${Math.random() * 0.12})`; g.fillRect(Math.random() * w, Math.random() * h, 2, 2) } g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2; g.strokeRect(0, 0, w, h) }, 2, len / 4);
+const wallM = new THREE.MeshLambertMaterial({ map: blechT }), stahlM = new THREE.MeshLambertMaterial({ color: FR ? 0x3f6f9a : 0x2f4a63 }), dark = new THREE.MeshBasicMaterial({ color: FR ? 0xf2f4f6 : 0x040506 });
+for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(len, Hh), wallM); w.position.set(s * Wd / 2, Hh / 2, mid); w.rotation.y = -s * Math.PI / 2; scene.add(w);
+  const gelb = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.1), new THREE.MeshBasicMaterial({ color: FR ? 0xf0c419 : 0x6b5a14 })); gelb.rotation.x = -Math.PI / 2; gelb.position.set(s * (Wd / 2 - 0.45), 0.005, mid); scene.add(gelb) }
+{ const f = new THREE.Mesh(new THREE.PlaneGeometry(Wd, len), new THREE.MeshLambertMaterial({ map: betonT })); f.rotation.x = -Math.PI / 2; f.position.set(0, 0, mid); scene.add(f);
+  const c = new THREE.Mesh(new THREE.PlaneGeometry(Wd, len), new THREE.MeshLambertMaterial({ color: FR ? 0xc9ced4 : 0x1d1e20 })); c.rotation.x = Math.PI / 2; c.position.set(0, Hh, mid); scene.add(c);
+  for (const z of [Z0, Z1]) { const d = new THREE.Mesh(new THREE.PlaneGeometry(Wd, Hh), dark); d.position.set(0, Hh / 2, z); d.rotation.y = z > 0 ? Math.PI : 0; scene.add(d) } }
+// HEA-Stützen an beiden Wänden und Fachwerkbinder unter dem Dach (alle 4 m)
+function box(w, h, d, m, x, y, z, ry = 0) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.rotation.y = ry; scene.add(b); return b }
+for (let z = Z0 - 2; z > Z1; z -= 4) {
+  for (const s of [-1, 1]) { const x = s * (Wd / 2 - 0.12); box(0.22, Hh, 0.02, stahlM, x, Hh / 2, z - 0.1); box(0.22, Hh, 0.02, stahlM, x, Hh / 2, z + 0.1); box(0.02, Hh, 0.2, stahlM, x, Hh / 2, z); box(0.36, 0.03, 0.36, stahlM, x, 0.015, z) }
+  const yU = Hh - 0.75; box(Wd, 0.1, 0.08, stahlM, 0, yU, z);
+  const gurt = (x1, y1, x2, y2, t) => { const l = Math.hypot(x2 - x1, y2 - y1), b = box(l, t, 0.07, stahlM, (x1 + x2) / 2, (y1 + y2) / 2, z); b.rotation.z = Math.atan2(y2 - y1, x2 - x1) };
+  const top = Hh - 0.08; gurt(-Wd / 2, yU, 0, top, 0.1); gurt(0, top, Wd / 2, yU, 0.1);
+  for (const s of [-1, 1]) { const xm = s * Wd / 4, ym = yU + (top - yU) / 2; gurt(xm, yU, xm, ym, 0.05); gurt(s * Wd / 2 * 0.98, yU, xm, ym, 0.05); gurt(xm, yU, 0, top, 0.05) }
+}
+for (let z = Z0 - 4; z > Z1; z -= 4) { const l = new THREE.Mesh(new THREE.CircleGeometry(0.28, 16), new THREE.MeshBasicMaterial({ color: FR ? 0xffffff : 0xffc46b })); l.rotation.x = Math.PI / 2; l.position.set(0, Hh - 0.8, z); scene.add(l) }
+// Schilder
+function signTex(lines, bg = BLAU, fg = '#fff') { return ctex(1024, 256, (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 92px Arial'; g.fillText(lines[0], w / 2, lines[1] ? 100 : h / 2); if (lines[1]) { g.font = '600 50px Arial'; g.fillText(lines[1], w / 2, 196) } }) }
+const signM = new THREE.MeshBasicMaterial({ map: signTex(['ACHSE 0']) });
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), signM); sign.position.set(0, 2.9, -3.2); scene.add(sign);
+{ const r = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.55), new THREE.MeshBasicMaterial({ map: signTex(['Mangel gesehen? Umkehren!', 'Alles in Ordnung? Weiter zur Freigabe.'], '#fbfaf5', INK) })); r.position.set(-Wd / 2 + 0.03, 1.8, 1.0); r.rotation.y = Math.PI / 2; scene.add(r);
+  const b = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.55), new THREE.MeshBasicMaterial({ map: signTex(['↓  ZURÜCK IN DIE WERKSTATT'], ROT) })); b.position.set(0, 3.0, Z0 - 0.05); b.rotation.y = Math.PI; scene.add(b);
+  const v = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.55), new THREE.MeshBasicMaterial({ map: signTex(['FREIGABE  ↑'], GRUEN) })); v.position.set(0, 3.0, Z1 + 0.05); scene.add(v) }
+// Kisten, Gitterbox und Schweißwagen als Hallen-Ausstattung
+{ const holz = new THREE.MeshLambertMaterial({ color: 0x9a6b3a }), grau = new THREE.MeshLambertMaterial({ color: 0x55595f }), rot = new THREE.MeshLambertMaterial({ color: 0x9e2a22 });
+  box(0.8, 0.6, 1.0, holz, Wd / 2 - 0.7, 0.3, -7.2); box(0.6, 0.5, 0.6, holz, Wd / 2 - 0.65, 0.85, -7.3);
+  box(0.9, 0.8, 1.1, grau, -Wd / 2 + 0.75, 0.4, -19.5); box(0.5, 0.9, 0.5, rot, Wd / 2 - 0.6, 0.45, -23.4) }
+// Plakatplätze (Prüfstellen 1–6)
+const SLOTS = [[-1, -5], [1, -9], [-1, -13], [1, -17], [-1, -21], [1, -25]];
+const posters = SLOTS.map(([s, z], i) => { const g = new THREE.Group(); g.position.set(s * (Wd / 2 - 0.04), 1.55, z); g.rotation.y = -s * Math.PI / 2; scene.add(g);
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(1.86, 1.42, 0.04), new THREE.MeshLambertMaterial({ color: 0x8a8f96 })); g.add(fr);
+  const m = new THREE.MeshBasicMaterial({ color: 0xffffff }), p = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 1.32), m); p.position.z = 0.025; g.add(p);
+  const nr = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.3), new THREE.MeshBasicMaterial({ map: ctex(128, 96, (q, w, h) => { q.fillStyle = '#e8b400'; q.fillRect(0, 0, w, h); q.fillStyle = INK; q.font = '800 64px Arial'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(String(i + 1), w / 2, h / 2 + 3) }) }));
+  nr.position.set(0, 0.92, 0.03); g.add(nr); return { g, m, z } });
+
+// ---------- Spielzustand ----------
+const KEY = 'lf9a-abnahmegang-v1'; let SAVE = { best: {} }; try { SAVE = Object.assign(SAVE, JSON.parse(ls(KEY) || '{}')) } catch (e) { }
+const store = () => ls(KEY, JSON.stringify(SAVE));
+let G = null; const P = { x: 0, z: 0, yaw: 0, pitch: 0, bob: 0 }, keys = new Set(), joy = { x: 0, y: 0 };
+let paused = true, last = performance.now();
+function newLoop() { const gens = shuffle(G.st.gens), anomaly = Math.random() < 0.5 ? ri(0, posters.length - 1) : -1;
+  G.cur = posters.map((pp, i) => { const p = GEN[gens[i % gens.length]](), f = i === anomaly, c = drawPoster(p, f); if (pp.m.map) pp.m.map.dispose(); pp.m.map = new THREE.CanvasTexture(c); pp.m.map.anisotropy = 4; pp.m.needsUpdate = true; return { p, c } });
+  G.anomaly = anomaly; signM.map.dispose(); signM.map = signTex([`ACHSE ${G.n}`, G.n ? `noch ${8 - G.n} bis zur Freigabe` : 'Prüf die sechs Plakate']); signM.needsUpdate = true;
+  P.x = 0; P.z = 0; P.yaw = 0; P.pitch = 0 }
+function hud() { $('hud').innerHTML = `<b>ACHSE ${G.n}</b> von 8 · ${G.st.nr}<br><span style="font-size:13px">Richtig entschieden: ${G.ok} · Fehlentscheide: ${G.err}</span>` }
+
+// ---------- Overlays ----------
+const ov = $('ov'), card = $('card');
+function show(html) { card.innerHTML = html + `<p class="small" style="margin-top:12px"><button class="b alt klein" id="vorlesen">🔊 Vorlesen</button></p>`; ov.classList.remove('hide'); paused = true; keys.clear(); joy.x = joy.y = 0;
+  $('vorlesen').onclick = () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(card.innerText.replace('🔊 Vorlesen', '')); u.lang = 'de-DE'; u.rate = LEICHT ? 0.85 : 1; speechSynthesis.speak(u) } }
+function hide() { ov.classList.add('hide'); paused = false; last = performance.now(); if (window.speechSynthesis) speechSynthesis.cancel() }
+function msg(t, sub, ms = 2200) { const m = $('msg'); m.innerHTML = t + (sub ? `<small>${sub}</small>` : ''); m.style.opacity = 1; clearTimeout(msg.t); msg.t = setTimeout(() => m.style.opacity = 0, ms) }
+const REGEL = `<div class="regel"><span>🏗️</span><span>Du gehst durch den Gang der neuen Halle. An der Wand hängen <b>sechs Plakate</b>: Rechenzettel, Zeichnungen, Stücklisten.</span><span>🔍</span><span>Manchmal hat Timo auf <b>einem</b> Plakat einen <b>Fehler</b> gemacht.</span><span>↩️</span><span>Fehler gesehen? <b>Dreh um</b> und geh zurück: „Zurück in die Werkstatt“. Dann sagst du, <b>welches Plakat</b> falsch war und <b>warum</b>.</span><span>⬆️</span><span>Alles richtig? <b>Geh weiter</b> zur Freigabe.</span><span>8️⃣</span><span>Richtig entschieden: Die Achse zählt hoch. Falsch: zurück auf <b>Achse 0</b>. Bei Achse 8 ist die Halle abgenommen.</span></div>`;
+function menu() { show(`<h1>🏗️ Abnahme-Gang: Produktionshalle</h1><p>Frau Yıldız schickt dich zur <b>Abnahme</b>. Bevor der Kunde kommt, prüfst du alle Unterlagen in der neuen Halle. Doch der Gang hört nicht auf: Immer wieder landest du an derselben Achse. Nur wer genau hinschaut, kommt zur Freigabe.</p>
+  <div class="wozu"><b>Wozu?</b> Prüfen gehört zum Beruf: Zeichnung, Stückliste und Rechnung gegen die Regel halten und entscheiden: „geht so raus“ oder „zurück in die Werkstatt“.</div>
+  <h2>So geht's</h2>${REGEL}
+  <p class="small" style="margin:6px 0">Stimmung: <button class="b alt klein" id="stm">${FR ? '☀️ hell' : '🌙 dämmrig'} · wechseln</button> ${FR ? '' : `<button class="b alt klein" id="flk">Flackern: ${flackern ? 'an' : 'aus'}</button>`}</p>
+  <h2>Wähle deine Stufe</h2><div class="lvl">${STUFEN.map((s, i) => `<button data-s="${i}"><b>${s.nr} · ${s.t}</b>${s.s}${SAVE.best[s.id] ? '<br><span class="small">✓ schon abgenommen</span>' : ''}</button>`).join('')}</div>
+  <p class="small">${TOUCH ? 'Joystick links: laufen · rechts wischen: umschauen · 🔍 Groß: Plakat groß zeigen' : 'W A S D oder Pfeiltasten: laufen · Maus ziehen: umschauen · Umschalt: rennen · Leertaste: Plakat groß · M: Menü'}</p>`);
+  card.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { audio(); start(STUFEN[+b.dataset.s]) });
+  $('stm').onclick = () => { ls('lf9a-stimmung', FR ? 'spannend' : 'freundlich'); const u = new URL(location.href); u.searchParams.delete('stimmung'); location.href = u.toString() };
+  const fl = $('flk'); if (fl) fl.onclick = () => { flackern = !flackern; ls('lf9a-flackern', flackern ? 'an' : 'aus'); fl.textContent = 'Flackern: ' + (flackern ? 'an' : 'aus') } }
+function start(st) { G = { st, n: 0, ok: 0, err: 0, t0: performance.now(), busy: false, maengel: [], fehlent: [] }; newLoop(); hud(); hide(); msg('ACHSE 0', 'Prüf die Plakate. Fehler? Umkehren!', 2800) }
+function richtig(an) { G.ok++; G.n++; tone(660, 0.15, 'triangle', 0.12); setTimeout(() => tone(990, 0.25, 'triangle', 0.1), 110); if (an) G.maengel.push(`Achse ${G.n}: ${an.p.kat} (${an.p.le})`);
+  if (G.n >= 8) return win(); newLoop(); hud(); hide(); $('fade').style.opacity = 0; G.busy = false; msg(`ACHSE ${G.n}`, an ? `Gut erkannt: ${an.p.kat} war falsch.` : 'Richtig: alles stimmte.', 2200) }
+function falsch(html) { G.err++; G.n = 0; tone(140, 0.5, 'sawtooth', 0.1, 70);
+  show(`<h1>Zurück auf Achse 0</h1>${html}<div class="btns"><button class="b" id="go">Neuer Versuch (neue Zahlen)</button><button class="b alt" id="mn">Menü</button></div>`);
+  $('go').onclick = () => { newLoop(); hud(); hide(); $('fade').style.opacity = 0; G.busy = false }; $('mn').onclick = () => { $('fade').style.opacity = 0; G.busy = false; menu() } }
+function soRichtig(an, extra = '') { const ex = an.p.expl; G.fehlent.push(an.p.kat);
+  return `${extra}<div class="rv"><img src="${an.c.toDataURL()}" alt="Plakat ${G.anomaly + 1}: ${esc(an.p.kat)}"><div><b>Plakat ${G.anomaly + 1}: ${esc(an.p.kat)}</b> (${an.p.le})<br><b>Der Fehler:</b> ${esc(an.p.grund[0])}<br><b>So wäre es richtig:</b> ${esc(ex)}</div></div>` }
+function decide(back) { if (G.busy) return; G.busy = true; $('fade').style.opacity = 1;
+  setTimeout(() => { const an = G.anomaly >= 0 ? G.cur[G.anomaly] : null;
+    if (!back) { if (!an) return richtig(null); return falsch(soRichtig(an, '<p>Du bist zur Freigabe gegangen – aber ein Plakat hatte einen Fehler:</p>')) }
+    if (!an) { G.fehlent.push('umgekehrt, obwohl alles stimmte'); return falsch('<p>Du bist umgekehrt – aber diesmal stimmten <b>alle</b> Plakate. Auch das musst du erkennen: Unnötige Nacharbeit kostet Zeit.</p>') }
+    // Umgekehrt und es gab einen Fehler: Stelle nennen, dann Grund wählen (erste Antwort zählt)
+    show(`<h1>Wo war der Mangel?</h1><p>Du bist umgekehrt. Auf welchem Plakat war der Fehler? Die gelbe Nummer steht oben am Plakat.</p><div class="wahl nr">${[1, 2, 3, 4, 5, 6].map(n => `<button data-p="${n - 1}">Plakat ${n}</button>`).join('')}</div>`);
+    card.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { const p = +b.dataset.p;
+      if (p !== G.anomaly) return falsch(soRichtig(an, `<p>Plakat ${p + 1} war in Ordnung. Der Fehler war auf einem anderen Plakat:</p>`));
+      const gr = shuffle(an.p.grund.map((t, i) => ({ t, i })));
+      show(`<h1>Richtig: Plakat ${p + 1}</h1><p>Was ist dort falsch? Deine erste Antwort zählt.</p><div class="rv"><img src="${an.c.toDataURL()}" alt="Plakat ${p + 1}"></div><div class="wahl">${gr.map(o => `<button data-g="${o.i}">${esc(o.t)}</button>`).join('')}</div>`);
+      card.querySelectorAll('[data-g]').forEach(bb => bb.onclick = () => { if (+bb.dataset.g === 0) richtig(an); else falsch(soRichtig(an, '<p>Das Plakat stimmt, aber der Grund nicht.</p>')) }) }) }, 380) }
+function zeit() { const s = Math.round((performance.now() - G.t0) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} min` }
+function win() { SAVE.best[G.st.id] = 1; store(); $('fade').style.opacity = 0; G.busy = false; const d = new Date();
+  show(`<h1>✅ Halle abgenommen!</h1><p>Frau Yıldız unterschreibt: „Saubere Arbeit. So kann die Halle an den Kunden.“</p>
+  <h2>Abnahmeprotokoll</h2><table class="prot"><tr><th colspan="2">Metallbau Sauerland GmbH · Produktionshalle · LF 9a Woche 5</th></tr>
+  <tr><td>Stufe</td><td>${G.st.nr} · ${G.st.t}</td></tr><tr><td>Datum</td><td>${d.toLocaleDateString('de-DE')}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr</td></tr>
+  <tr><td>Zeit</td><td>${zeit()}</td></tr><tr><td>Fehlentscheide</td><td>${G.err}${G.fehlent.length ? ': ' + esc([...new Set(G.fehlent)].join(', ')) : ''}</td></tr>
+  <tr><td>Gefundene Mängel</td><td>${G.maengel.length ? G.maengel.map(esc).join('<br>') : 'keine (alle Achsen waren in Ordnung)'}</td></tr>
+  <tr><td>Abgenommen von</td><td>______________________ (Name selbst eintragen)</td></tr></table>
+  <p class="small">Zeig das Protokoll beim Vorzeigen oder drucke es aus. Gespeichert wird kein Name.</p>
+  <div class="btns"><button class="b" id="dr">🖨️ Drucken</button><button class="b alt" id="mn">Menü</button></div>`);
+  $('mn').onclick = () => menu(); $('dr').onclick = () => print();
+  try { parent !== window && parent.postMessage({ abnahmegang: 1, stufe: G.st.id, fehler: G.err }, '*') } catch (e) { } }
+function zoom() { if (!G || paused) return; let best = null, bd = 1e9; posters.forEach((pp, i) => { const d = Math.abs(pp.z - P.z); if (d < bd) { bd = d; best = i } });
+  if (best == null || bd > 4) { msg('Kein Plakat in der Nähe', 'Geh näher an ein Plakat heran.', 1500); return }
+  const c = G.cur[best].c; show(`<h1>Plakat ${best + 1}</h1><div class="gross"><img src="${c.toDataURL()}" alt="Plakat ${best + 1}: ${esc(G.cur[best].p.kat)}"></div><div class="btns"><button class="b" id="zu">Weiter prüfen (Leertaste)</button></div>`);
+  $('zu').onclick = hide }
+$('tZoom').onclick = () => { if (!ov.classList.contains('hide') && $('zu')) hide(); else zoom() };
+$('tMenu').onclick = () => { if (G) { G.busy = false; $('fade').style.opacity = 0 } menu() };
+
+// ---------- Audio ----------
+let AC = null;
+function audio() { if (AC) { if (AC.state === 'suspended') AC.resume(); return } try { AC = new (window.AudioContext || window.webkitAudioContext)(); if (FR) return; const g = AC.createGain(); g.gain.value = 0.02; const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260; lp.connect(g); g.connect(AC.destination);
+  const buf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = AC.createBufferSource(); n.buffer = buf; n.loop = true; n.connect(lp); n.start() } catch (e) { } }
+function tone(f, d, type = 'sine', v = 0.12, f2) { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.05) }
+
+// ---------- Steuerung ----------
+addEventListener('keydown', e => { audio(); const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); if (!ov.classList.contains('hide') && $('zu')) { hide(); return } if (ov.classList.contains('hide')) zoom(); return }
+  if (!ov.classList.contains('hide')) return; if (k === 'm' || k === 'escape') { menu(); return } keys.add(k); if (k.startsWith('arrow')) e.preventDefault() });
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase())); addEventListener('blur', () => keys.clear());
+let look = null;
+cv.addEventListener('pointerdown', e => { audio(); if (paused) return; if (TOUCH && e.clientX < innerWidth * 0.4) return; look = { id: e.pointerId, x: e.clientX, y: e.clientY }; try { cv.setPointerCapture(e.pointerId) } catch (_) { } });
+cv.addEventListener('pointermove', e => { if (!look || e.pointerId !== look.id) return; const f = e.pointerType === 'touch' ? 0.006 : 0.0045; P.yaw -= (e.clientX - look.x) * f; P.pitch = Math.max(-1.1, Math.min(1.1, P.pitch - (e.clientY - look.y) * f)); look.x = e.clientX; look.y = e.clientY });
+const lu = e => { if (look && e.pointerId === look.id) look = null }; cv.addEventListener('pointerup', lu); cv.addEventListener('pointercancel', lu);
+{ const jb = $('joy'), kn = jb.firstElementChild; let id = null;
+  const mv = e => { const r = jb.getBoundingClientRect(), R2 = r.width / 2; let x = (e.clientX - r.left - R2) / R2, y = (e.clientY - r.top - R2) / R2; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l } joy.x = x; joy.y = y; kn.style.transform = `translate(${x * R2 * 0.5}px,${y * R2 * 0.5}px)` };
+  jb.addEventListener('pointerdown', e => { audio(); id = e.pointerId; jb.setPointerCapture(id); mv(e); e.preventDefault() }); jb.addEventListener('pointermove', e => { if (e.pointerId === id) mv(e) });
+  const up = () => { id = null; joy.x = joy.y = 0; kn.style.transform = '' }; jb.addEventListener('pointerup', up); jb.addEventListener('pointercancel', up) }
+function loop(now) { requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused && G && !G.busy) { let f = 0, s = 0; if (keys.has('w') || keys.has('arrowup')) f++; if (keys.has('s') || keys.has('arrowdown')) f--; if (keys.has('d')) s++; if (keys.has('a')) s--;
+    if (keys.has('arrowleft') || keys.has('q')) P.yaw += dt * 2.2; if (keys.has('arrowright') || keys.has('e')) P.yaw -= dt * 2.2; f -= joy.y; s += joy.x;
+    const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l } const sp = (keys.has('shift') ? 5.2 : 3.0) * dt, fx = -Math.sin(P.yaw), fz = -Math.cos(P.yaw);
+    P.x += (fx * f - fz * s) * sp; P.z += (fz * f + fx * s) * sp; P.x = Math.max(-Wd / 2 + 0.5, Math.min(Wd / 2 - 0.5, P.x)); P.bob += Math.min(1, l) * dt * 9;
+    if (P.z < Z1 + 1.2) decide(false); else if (P.z > Z0 - 0.4) decide(true) }
+  cam.position.set(P.x, 1.62 + Math.sin(P.bob) * 0.025, P.z); cam.rotation.set(P.pitch, P.yaw, 0, 'YXZ'); R.render(scene, cam) }
+window.__AG = { get G() { return G }, get paused() { return paused }, P, start, STUFEN, decide, GEN, drawPoster, menu, zoom };
+menu(); requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
