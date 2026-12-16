@@ -32,6 +32,7 @@ input.falsch{border-color:var(--orange);background:#FFF7ED}
 .fb{min-height:1.4em;margin:4px 0;font-weight:bold}
 .fb.ok{color:var(--green)} .fb.falsch{color:var(--orange)}
 details{background:var(--lorange);border-radius:8px;padding:8px 12px;margin:8px 0}
+details.tipp{background:#FFF8DC;margin:4px 0 10px;padding:4px 10px}
 details summary{cursor:pointer;color:var(--orange);font-weight:bold}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15}
 .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
@@ -89,16 +90,15 @@ body:not(.b) .nur-b{display:none}
       <div class="tabwrap"><table class="t10" id="aTab"></table></div>
       <div class="aufg">
         <label for="aE1" id="aL1"></label><input type="text" id="aE1" inputmode="decimal" autocomplete="off">
+<details class="tipp auto"><summary>💡 Tipp</summary><p>Lies m' und Wy in der Tabelle oben ab. Rechne <span class="frac" data-say="W y geteilt durch m Strich"><span>Wy</span><span>m'</span></span>: Wy oben, m' unten. Runden ist erlaubt.</p></details>
         <label for="aE2" id="aL2"></label><input type="text" id="aE2" inputmode="decimal" autocomplete="off">
+<details class="tipp auto"><summary>💡 Tipp</summary><p>Genauso wie oben: Wy geteilt durch m'.</p></details>
         <div class="fb" id="aFb1" aria-live="polite"></div>
         <button class="btn" id="aPruef">Prüfen</button>
       </div>
-      <div class="aufg"><p><b>Besser als Träger?</b></p><div class="wahl" id="aTr"></div>
-        <p><b>Besser als Stütze?</b></p><div class="wahl" id="aSt"></div>
+      <div class="aufg"><p><b>Besser als Träger?</b></p><div class="wahl" id="aTr"></div><details class="tipp auto"><summary>💡 Tipp</summary><p>Der größere Wert bei Wy durch m' trägt Biegung besser. Das ist der bessere Träger.</p></details>
+        <p><b>Besser als Stütze?</b></p><div class="wahl" id="aSt"></div><details class="tipp auto"><summary>💡 Tipp</summary><p>Schau auf die Breite b. Ein breites Profil knickt schwerer aus.</p></details>
         <div class="fb" id="aFb2" aria-live="polite"></div></div>
-      <details class="auto"><summary>Hilfe: Schritt für Schritt</summary>
-        <p>1. Lies in der Tabelle m' und Wy ab.</p><p>2. Rechne <span class="frac" data-say="W y geteilt durch m Strich"><span>Wy</span><span>m'</span></span>. Du darfst runden.</p>
-        <p>3. Der größere Wert ist besser gegen Biegung, also als <b>Träger</b>.</p><p>4. Das <b>breitere</b> Profil knickt schwerer aus. Es ist besser als <b>Stütze</b>.</p></details>
       <button class="btn" id="aLoes">Lösung zeigen</button> <button class="btn primary" id="aNeu">Neues Paar</button>
       <div class="aufg" id="aLoesung" hidden></div>
       <div class="punkte" id="aPunkte">Richtig: 0 von 0</div>
@@ -114,7 +114,7 @@ body:not(.b) .nur-b{display:none}
       <div class="wahl" id="zWahl"></div>
       <div class="fb" id="zFb" aria-live="polite"></div>
       <div class="aufg" id="zInfo" hidden></div>
-      <details class="auto"><summary>Hilfe</summary><p>Leg ein Lineal auf zwei Bücher. Drück in der Mitte. Oben wird es gestaucht: <b>Druck</b>. Unten wird es gedehnt: <b>Zug</b>. Die Stäbe innen bekommen je nach Lage Zug oder Druck.</p></details>
+      <details class="tipp auto"><summary>💡 Tipp</summary><p>Leg ein Lineal auf zwei Bücher. Drück in der Mitte. Oben wird es gestaucht: <b>Druck</b>. Unten wird es gedehnt: <b>Zug</b>. Die Stäbe innen bekommen je nach Lage Zug oder Druck.</p></details>
       <button class="btn primary" id="zNeu">Nächster Stab</button>
       <div class="punkte" id="zPunkte">Richtig: 0 von 0</div>
     </div>
@@ -127,15 +127,11 @@ body:not(.b) .nur-b{display:none}
       <div class="lese"><p id="gText"></p></div>
       <svg class="zeichnung" id="gSvg" viewBox="0 0 560 220" role="img" aria-label="Sparren am First mit senkrechter Schnittkante"></svg>
       <div class="aufg">
-        <label for="gE1">a) Dachneigung α in Grad </label><input type="text" id="gE1" inputmode="decimal" autocomplete="off">
-        <label for="gE2">b) Winkel zwischen Schnittkante und Sparren in Grad</label><input type="text" id="gE2" inputmode="decimal" autocomplete="off">
+        <label for="gE1">a) Dachneigung α in Grad </label><input type="text" id="gE1" inputmode="decimal" autocomplete="off"><details class="tipp auto"><summary>💡 Tipp</summary><p>tan α = <span class="frac" data-say="Höhe geteilt durch halbe Breite"><span>Höhe</span><span>halbe Breite</span></span>. Danach tan⁻¹ drücken (SHIFT, dann tan). Rechner auf DEG.</p></details>
+        <label for="gE2">b) Winkel zwischen Schnittkante und Sparren in Grad</label><input type="text" id="gE2" inputmode="decimal" autocomplete="off"><details class="tipp auto"><summary>💡 Tipp</summary><p>Die Schnittkante steht senkrecht. Rechne 90° − α.</p></details>
         <div class="fb" id="gFb" aria-live="polite"></div>
         <button class="btn" id="gPruef">Prüfen</button>
       </div>
-      <details class="auto"><summary>Hilfe: Schritt für Schritt</summary>
-        <p>1. Halbe Breite = <span class="frac" data-say="Breite geteilt durch 2"><span>Breite</span><span>2</span></span>.</p>
-        <p>2. tan α = <span class="frac" data-say="Höhe geteilt durch halbe Breite"><span>Höhe</span><span>halbe Breite</span></span>. Dann tan⁻¹ drücken (Rechner auf DEG).</p>
-        <p>3. Die Schnittkante steht senkrecht. Im Dreieck sind die Winkel zusammen 180°. Der Winkel an der Schnittkante ist 90° − α.</p></details>
       <button class="btn" id="gLoes">Lösung zeigen</button> <button class="btn primary" id="gNeu">Neuer Binder</button>
       <div class="aufg" id="gLoesung" hidden></div>
       <div class="punkte" id="gPunkte">Richtig: 0 von 0</div>
@@ -148,17 +144,14 @@ body:not(.b) .nur-b{display:none}
       <h2><span>4 Die Pfette auswählen</span><button class="vor">🔊 Vorlesen</button></h2>
       <div class="lese"><p id="pText"></p></div>
       <div class="aufg">
-        <label for="pE1">a) Last q auf eine Pfette in kN/m</label><input type="text" id="pE1" inputmode="decimal" autocomplete="off">
+        <label for="pE1">a) Last q auf eine Pfette in kN/m</label><input type="text" id="pE1" inputmode="decimal" autocomplete="off"><details class="tipp auto"><summary>💡 Tipp</summary><p>Erst Eigengewicht + Schnee zusammenzählen. Dann mal Pfettenabstand. Ohne 1,35 und ohne 1,5!</p></details>
         <div class="fb" id="pFb1" aria-live="polite"></div>
         <button class="btn" id="pPruef">Prüfen</button>
       </div>
       <div class="aufg"><p><b>b) Wähle das kleinste IPE.</b> Tippe in der Tabelle auf das Feld.</p>
+        <details class="tipp auto"><summary>💡 Tipp</summary><p>Die orange Spalte ist deine Stützweite. Lies von oben nach unten. Das erste Profil mit Wert ≥ q ist richtig.</p></details>
         <div class="tabwrap"><table class="t10" id="pTab"></table></div>
         <div class="fb" id="pFb2" aria-live="polite"></div></div>
-      <details class="auto"><summary>Hilfe: Schritt für Schritt</summary>
-        <p>1. Zähl die Flächenlasten zusammen: Eigengewicht + Schnee.</p>
-        <p>2. q = Flächenlast · Pfettenabstand. Ohne 1,35 und ohne 1,5!</p>
-        <p>3. Such in T10 die Spalte der Stützweite. Lies von oben nach unten. Das erste Profil mit Wert ≥ q ist richtig.</p></details>
       <button class="btn" id="pLoes">Lösung zeigen</button> <button class="btn primary" id="pNeu">Neue Pfette</button>
       <div class="aufg" id="pLoesung" hidden></div>
       <div class="punkte" id="pPunkte">Richtig: 0 von 0</div>
@@ -173,7 +166,7 @@ body:not(.b) .nur-b{display:none}
       <div class="wahl" id="rWahl"></div>
       <ol id="rListe" class="aufg"></ol>
       <div class="fb" id="rFb" aria-live="polite"></div>
-      <details class="auto"><summary>Hilfe</summary><p>Erst wird geschnitten, dann wird die Fuge vorbereitet. Vor dem Schweißen werden die Teile ausgerichtet und geheftet. Ganz am Ende wird geprüft.</p></details>
+      <details class="tipp auto"><summary>💡 Tipp</summary><p>Erst wird geschnitten, dann wird die Fuge vorbereitet. Vor dem Schweißen werden die Teile ausgerichtet und geheftet. Ganz am Ende wird geprüft.</p></details>
       <button class="btn" id="rLoes">Lösung zeigen</button> <button class="btn primary" id="rNeu">Neu mischen</button>
       <div class="aufg" id="rLoesung" hidden></div>
       <div class="punkte" id="rPunkte">Richtig: 0 von 0</div>
@@ -191,6 +184,7 @@ body:not(.b) .nur-b{display:none}
       <div class="lese"><p id="wAnl"></p><p class="gross" id="wFrage"></p></div>
       <button class="btn" id="wHoer" hidden>🔊 Wort anhören</button>
       <div class="wahl" id="wWahl"></div>
+      <details class="tipp auto" id="wTipp"><summary>💡 Tipp</summary><p id="wTippText"></p></details>
       <div class="fb" id="wFb" aria-live="polite"></div>
       <div class="aufg" id="wInfo" hidden></div>
       <button class="btn primary" id="wNeu">Nächstes Wort</button>
@@ -458,6 +452,7 @@ $("wM1").onclick = () => wSetModus(1); $("wM2").onclick = () => wSetModus(2);
 function wNeu() {
   let n; do { n = rnd(WO); } while (wA && n === wA); wA = n; wFertig = false;
   $("wFb").textContent = ""; $("wInfo").hidden = true; $("wWahl").innerHTML = "";
+  $("wTippText").textContent = wModus === 1 ? `Das Wort hat ${n.s.split("·").length} Silbe(n). Es beginnt mit „${n.w.split(" ").pop().slice(0, 2)}…“.` : `Sprich das Wort in Silben: ${n.s}`;
   let opts;
   if (wModus === 1) {
     $("wAnl").textContent = "Lies die Erklärung. Welches Wort passt?"; $("wFrage").textContent = n.e; $("wHoer").hidden = true;
