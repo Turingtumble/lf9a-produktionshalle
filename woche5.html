@@ -155,7 +155,7 @@ body:not(.b) .nur-b{display:none}
   </section>
 
   <footer>
-    Übungsseite zum Arbeitsheft „Neue Produktionshalle“, Teil 2, Woche 5 · v1.1 · Werte vereinfacht wie im Heft (Tabelle T10).<br>
+    Übungsseite zum Arbeitsheft „Neue Produktionshalle“, Teil 2, Woche 5 · v1.2 · Werte vereinfacht wie im Heft (Tabelle T10).<br>
     Diese Seite speichert nur deine Einstellung „Standard / Leicht lesen“ in deinem Browser. Es werden keine Daten gesendet.
   </footer>
 </div>
@@ -169,6 +169,14 @@ const fmt = (x, d = 1) => x.toLocaleString("de-DE", {minimumFractionDigits: d, m
 const g = v => v.toLocaleString("de-DE", {maximumFractionDigits: 1}).replace(/\./g, "\u202F");
 const zahl = s => { s = String(s).trim().replace(/[\s\u202F\u00A0]/g, ""); if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, ""); return s === "" ? NaN : Number(s); };
 const frac = (a, b) => `<span class="frac" data-say="${a} geteilt durch ${b}"><span>${a}</span><span>${b}</span></span>`;
+// Gerundete und auch falsch gerundete Werte gelten als richtig (Vorgabe Herr Schobert, 16.12.2026)
+const nah = (v, w, tol = 0) => {
+  if (isNaN(v)) return false;
+  if (Math.abs(v - w) <= Math.max(tol, Math.abs(w) * 0.015, 0.051)) return true;
+  // auf 0 bis 3 Stellen gerundet, abgeschnitten oder aufgerundet
+  for (let d = 0; d <= 3; d++) { const k = 10 ** d; for (const f of [Math.round, Math.floor, Math.ceil]) if (Math.abs(v - f(w * k) / k) < 1e-9) return true; }
+  return false;
+};
 const zaehler = {};
 function punkte(id, ok) { const z = zaehler[id] = zaehler[id] || {r: 0, n: 0}; z.n++; if (ok) z.r++; $(id).textContent = `Richtig: ${z.r} von ${z.n}`; }
 
@@ -273,8 +281,8 @@ function fNeu() {
     d.innerHTML = `<label for="f${i}">${a.l}</label><input type="text" inputmode="decimal" id="f${i}" autocomplete="off"> <button class="btn">Prüfen</button><div class="fb"></div><details class="auto"><summary>Schritt-für-Schritt-Hilfe</summary><p>${a.h}</p></details><details><summary>Lösung zeigen</summary><p>${a.s}</p></details>`;
     const inp = d.querySelector("input"), fb = d.querySelector(".fb");
     const pr = () => { const v = zahl(inp.value); if (isNaN(v)) { fb.textContent = "Gib eine Zahl ein."; fb.className = "fb falsch"; return; }
-      const ok = Math.abs(v - a.w) <= a.tol; inp.className = ok ? "ok" : "falsch";
-      fb.textContent = ok ? `Richtig: ${fmt(a.w, i === 1 ? 2 : 1)}` : (Math.abs(v - a.w) / a.w < 0.05 ? "Fast. Prüfe das Runden." : "Noch nicht. Schau in die Hilfe."); fb.className = "fb " + (ok ? "ok" : "falsch"); };
+      const ok = nah(v, a.w, a.tol); inp.className = ok ? "ok" : "falsch";
+      fb.textContent = ok ? `Richtig! Genau: ${fmt(a.w, i === 1 ? 2 : 1)}` : (Math.abs(v - a.w) / a.w < 0.05 ? "Fast. Prüfe deine Rechnung noch einmal." : "Noch nicht. Schau in die Hilfe."); fb.className = "fb " + (ok ? "ok" : "falsch"); };
     d.querySelector("button").onclick = pr; inp.onkeydown = e => { if (e.key === "Enter") pr(); };
     d.querySelector("details.auto").open = document.body.classList.contains("b");
     $("fAufg").appendChild(d);
@@ -319,7 +327,7 @@ function tNeu() {
   $("tText").innerHTML = txt; $("tRech").innerHTML = rech; $("tHilfeText").innerHTML = `<p>${hilfe}</p><p>Die Sicherheit ist in T10 schon drin. Nicht mit 1,35 oder 1,5 malnehmen.</p>`;
   $("tHilfe").open = document.body.classList.contains("b");
   $("tFb").textContent = ""; $("tFb").className = "fb";
-  if (rech) $("tqB").onclick = () => { const v = zahl($("tq").value), ok = Math.abs(v - q) <= 0.011;
+  if (rech) $("tqB").onclick = () => { const v = zahl($("tq").value), ok = nah(v, q);
     $("tq").className = ok ? "ok" : "falsch"; $("tqFb").textContent = ok ? "Richtig. Jetzt in der Tabelle suchen." : "Noch nicht: Flächenlast mal Pfettenabstand."; $("tqFb").className = "fb " + (ok ? "ok" : "falsch"); };
   tTabelle(); tA.fertig = false;
   if (!ziel) { $("tFb").innerHTML = "Achtung: Hier reicht kein IPE aus der Tabelle. Tippe auf „Kein IPE reicht“."; }

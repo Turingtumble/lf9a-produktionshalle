@@ -97,7 +97,7 @@ body:not(.b) .nur-b{display:none}
         <p><b>Besser als Stütze?</b></p><div class="wahl" id="aSt"></div>
         <div class="fb" id="aFb2" aria-live="polite"></div></div>
       <details class="auto"><summary>Hilfe: Schritt für Schritt</summary>
-        <p>1. Lies in der Tabelle m' und Wy ab.</p><p>2. Rechne <span class="frac" data-say="W y geteilt durch m Strich"><span>Wy</span><span>m'</span></span>. Runde auf eine Stelle nach dem Komma.</p>
+        <p>1. Lies in der Tabelle m' und Wy ab.</p><p>2. Rechne <span class="frac" data-say="W y geteilt durch m Strich"><span>Wy</span><span>m'</span></span>. Du darfst runden.</p>
         <p>3. Der größere Wert ist besser gegen Biegung, also als <b>Träger</b>.</p><p>4. Das <b>breitere</b> Profil knickt schwerer aus. Es ist besser als <b>Stütze</b>.</p></details>
       <button class="btn" id="aLoes">Lösung zeigen</button> <button class="btn primary" id="aNeu">Neues Paar</button>
       <div class="aufg" id="aLoesung" hidden></div>
@@ -127,7 +127,7 @@ body:not(.b) .nur-b{display:none}
       <div class="lese"><p id="gText"></p></div>
       <svg class="zeichnung" id="gSvg" viewBox="0 0 560 220" role="img" aria-label="Sparren am First mit senkrechter Schnittkante"></svg>
       <div class="aufg">
-        <label for="gE1">a) Dachneigung α in Grad (2 Stellen nach dem Komma)</label><input type="text" id="gE1" inputmode="decimal" autocomplete="off">
+        <label for="gE1">a) Dachneigung α in Grad </label><input type="text" id="gE1" inputmode="decimal" autocomplete="off">
         <label for="gE2">b) Winkel zwischen Schnittkante und Sparren in Grad</label><input type="text" id="gE2" inputmode="decimal" autocomplete="off">
         <div class="fb" id="gFb" aria-live="polite"></div>
         <button class="btn" id="gPruef">Prüfen</button>
@@ -148,7 +148,7 @@ body:not(.b) .nur-b{display:none}
       <h2><span>4 Die Pfette auswählen</span><button class="vor">🔊 Vorlesen</button></h2>
       <div class="lese"><p id="pText"></p></div>
       <div class="aufg">
-        <label for="pE1">a) Last q auf eine Pfette in kN/m (2 Stellen nach dem Komma)</label><input type="text" id="pE1" inputmode="decimal" autocomplete="off">
+        <label for="pE1">a) Last q auf eine Pfette in kN/m</label><input type="text" id="pE1" inputmode="decimal" autocomplete="off">
         <div class="fb" id="pFb1" aria-live="polite"></div>
         <button class="btn" id="pPruef">Prüfen</button>
       </div>
@@ -214,6 +214,14 @@ const misch = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).ma
 const fmt = (x, d = 1) => x.toLocaleString("de-DE", {minimumFractionDigits: d, maximumFractionDigits: d}).replace(/\./g, " ");
 const zahl = s => { s = String(s).trim().replace(/[\s  °]/g, "").replace(/kN\/m|kN|m/g, ""); if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); return s === "" ? NaN : Number(s); };
 const frac = (a, b) => `<span class="frac" data-say="${a} geteilt durch ${b}"><span>${a}</span><span>${b}</span></span>`;
+// Gerundete und auch falsch gerundete Werte gelten als richtig (Vorgabe Herr Schobert, 16.12.2026)
+const nah = (v, w, tol = 0) => {
+  if (isNaN(v)) return false;
+  if (Math.abs(v - w) <= Math.max(tol, Math.abs(w) * 0.015, 0.051)) return true;
+  // auf 0 bis 3 Stellen gerundet, abgeschnitten oder aufgerundet
+  for (let d = 0; d <= 3; d++) { const k = 10 ** d; for (const f of [Math.round, Math.floor, Math.ceil]) if (Math.abs(v - f(w * k) / k) < 1e-9) return true; }
+  return false;
+};
 const zaehler = {};
 function punkte(id, ok) { const z = zaehler[id] = zaehler[id] || {r: 0, n: 0}; z.n++; if (ok) z.r++; $(id).textContent = `Richtig: ${z.r} von ${z.n}`; }
 function fb(id, ok, t) { $(id).textContent = t; $(id).className = "fb " + (ok ? "ok" : "falsch"); }
@@ -295,9 +303,9 @@ function aNeu() {
 const aWert = p => Math.round(T1[p][1] / T1[p][0] * 10) / 10;
 $("aPruef").onclick = () => {
   let alle = true;
-  aP.reihe.forEach((p, k) => { const e = $("aE" + (k + 1)); const ok = Math.abs(zahl(e.value) - aWert(p)) <= 0.051; markiere(e, ok); alle = alle && ok; });
+  aP.reihe.forEach((p, k) => { const e = $("aE" + (k + 1)); const ok = nah(zahl(e.value), T1[p][1] / T1[p][0]); markiere(e, ok); alle = alle && ok; });
   if (!aFertig.r) punkte("aPunkte", alle); aFertig.r = true;
-  fb("aFb1", alle, alle ? "Richtig gerechnet!" : "Noch nicht ganz. Teile Wy durch m' (nicht umgekehrt) und runde auf eine Stelle.");
+  fb("aFb1", alle, alle ? "Richtig gerechnet!" : "Noch nicht ganz. Teile Wy durch m' (nicht umgekehrt).");
   zweiterFehler("a", alle, () => $("aLoes").onclick());
 };
 function aWahl(id, p, b) {
@@ -366,7 +374,7 @@ function gNeu() {
     <text x="${F + 10}" y="${Y - H / 2 + 20}" font-family="Arial" font-size="15" fill="#6B7280">Höhe ${h.toLocaleString("de-DE").replace(/\./g, " ")} mm</text>`;
 }
 $("gPruef").onclick = () => {
-  const o1 = Math.abs(zahl($("gE1").value) - gA.al) <= 0.02, o2 = Math.abs(zahl($("gE2").value) - gA.g) <= 0.02;
+  const o1 = nah(zahl($("gE1").value), gA.al), o2 = nah(zahl($("gE2").value), gA.g);
   markiere($("gE1"), o1); markiere($("gE2"), o2); if (!gFertig) punkte("gPunkte", o1 && o2); gFertig = true;
   zweiterFehler("g", o1 && o2, () => $("gLoes").onclick());
   fb("gFb", o1 && o2, o1 && o2 ? "Beides richtig!" : (!o1 ? "Prüf α: tan α = Höhe geteilt durch halbe Breite. Rechner auf DEG?" : "α stimmt. Der Winkel an der Schnittkante ist 90° − α."));
@@ -400,7 +408,7 @@ function pNeu() {
   });
 }
 $("pPruef").onclick = () => {
-  const v = zahl($("pE1").value), ok = Math.abs(v - pA.q) <= 0.011; markiere($("pE1"), ok);
+  const v = zahl($("pE1").value), ok = nah(v, pA.q); markiere($("pE1"), ok);
   if (!pFertig.q) punkte("pPunkte", ok); pFertig.q = true;
   let t = ok ? "Richtig!" : (Math.abs(v - pA.q * 1.5) < 0.2 || Math.abs(v - pA.q * 1.35) < 0.2 ? "Ohne Sicherheitsbeiwert rechnen! Die Sicherheit ist schon in T10." : "Noch nicht. Erst Eigengewicht + Schnee, dann mal Pfettenabstand.");
   fb("pFb1", ok, t);
