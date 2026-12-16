@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zufallsgenerator · Wer ist dran?</title><link rel="icon" type="image/svg+xml" href="img/piktogramm.svg">
+<style>
+  :root { --blau: #1F4E79; --orange: #E8730C; --ink: #1B2A38; --hell: #EEF2F6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; }
+  header { background: var(--blau); color: #fff; padding: 14px 24px; }
+  header h1 { margin: 0; font-size: 1.5rem; }
+  header p { margin: 4px 0 0; opacity: .85; }
+  main { max-width: 900px; margin: 0 auto; padding: 24px; text-align: center; }
+  .zahl { font-size: clamp(120px, 28vw, 260px); font-weight: 800; color: var(--blau); line-height: 1; margin: 20px 0 6px; min-height: 1em; }
+  .zahl.roll { color: #9aa7b4; }
+  .info { font-size: 1.3rem; min-height: 1.6em; }
+  button { font: inherit; font-size: 1.4rem; font-weight: 700; border: 0; border-radius: 12px; padding: 16px 34px; cursor: pointer; }
+  .los { background: var(--orange); color: #fff; font-size: 1.8rem; padding: 20px 60px; margin: 18px 0; }
+  .los:disabled { background: #b8c2cc; cursor: default; }
+  .klein { background: var(--hell); color: var(--ink); font-size: 1rem; padding: 10px 18px; }
+  .einst { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 1.1rem; }
+  input { font: inherit; font-size: 1.2rem; width: 5em; padding: 8px; border: 2px solid #c9d3dd; border-radius: 8px; text-align: center; }
+  .liste { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+  .liste span { width: 46px; height: 46px; line-height: 46px; border-radius: 50%; background: var(--hell); font-weight: 700; }
+  .liste span.weg { background: var(--blau); color: #fff; }
+  .hinweis { margin-top: 26px; color: #5a6673; font-size: .95rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1><img src="img/piktogramm.svg" alt="" class="pikto" style="height:1.25em;width:1.25em;vertical-align:-0.28em;margin-right:0.45em;border-radius:22%;box-shadow:0 0 0 2px rgba(255,255,255,.85)">Wer ist dran?</h1>
+  <p>Zufallsgenerator für die Leitfragen · jeder kommt einmal dran</p>
+</header>
+<main>
+  <div class="zahl" id="zahl" aria-live="polite">?</div>
+  <div class="info" id="info">Drück auf „Ziehen“.</div>
+  <button class="los" id="los">🎲 Ziehen</button>
+  <div class="einst">
+    <label for="anz">Anzahl Schüler:</label>
+    <input id="anz" type="number" min="2" max="40" value="20">
+    <button class="klein" id="neu">Neue Runde</button>
+  </div>
+  <div class="liste" id="liste" aria-label="Nummern"></div>
+  <p class="hinweis">Jede Nummer steht für einen Platz oder eine Nummer in der Klassenliste. Gezogene Nummern kommen erst in der nächsten Runde wieder dran.<br>Es werden keine Namen gespeichert.</p>
+</main>
+<script>
+const KEY = 'lf9a-zufall-v1';
+const $ = id => document.getElementById(id);
+let st = JSON.parse(localStorage.getItem(KEY) || 'null') || { n: 20, weg: [] };
+function save() { localStorage.setItem(KEY, JSON.stringify(st)); }
+function zeige() {
+  $('anz').value = st.n;
+  $('liste').innerHTML = Array.from({ length: st.n }, (_, i) => `<span class="${st.weg.includes(i + 1) ? 'weg' : ''}">${i + 1}</span>`).join('');
+  const rest = st.n - st.weg.length;
+  $('los').disabled = rest === 0;
+  if (rest === 0) $('info').textContent = 'Alle waren dran. Starte eine neue Runde.';
+}
+function neu() { const n = Math.max(2, Math.min(40, parseInt($('anz').value, 10) || 20)); st = { n, weg: [] }; save(); $('zahl').textContent = '?'; $('info').textContent = 'Neue Runde. Drück auf „Ziehen“.'; zeige(); }
+function ziehen() {
+  const frei = Array.from({ length: st.n }, (_, i) => i + 1).filter(x => !st.weg.includes(x));
+  if (!frei.length) return;
+  const wahl = frei[Math.floor(Math.random() * frei.length)];
+  $('los').disabled = true; $('zahl').classList.add('roll'); let k = 0;
+  const t = setInterval(() => {
+    $('zahl').textContent = frei[Math.floor(Math.random() * frei.length)];
+    if (++k > 14) { clearInterval(t); $('zahl').classList.remove('roll'); $('zahl').textContent = wahl;
+      st.weg.push(wahl); save(); $('info').textContent = `Nummer ${wahl} ist dran. Noch ${st.n - st.weg.length} übrig.`; zeige(); }
+  }, 70);
+}
+$('los').addEventListener('click', ziehen);
+$('neu').addEventListener('click', neu);
+$('anz').addEventListener('change', neu);
+document.addEventListener('keydown', e => { if (e.code === 'Space' && !$('los').disabled && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); ziehen(); } });
+zeige();
+</script>
+</body>
+</html>
