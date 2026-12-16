@@ -140,9 +140,9 @@ const GEN = {
       const r = al * Math.PI / 180, x1 = 50, y1 = 300, L = 260, x2 = x1 + L * Math.cos(r), y2 = y1 - L * Math.sin(r);
       line(g, [[x1, y1], [x2, y2]], '#5b7da0', 18); line(g, [[x2, y2 - 34], [x2, y2 + 34]], ROT, 3); line(g, [[x1, y1], [x1 + 90, y1]], '#999', 2);
       txt(g, `α = ${al}°`, 70, 330, 20, INK, 700); txt(g, 'Schnitt', x2 + 8, y2 - 40, 16, ROT, 700);
-      txt(g, 'Säge einstellen:', 330, 220, 20, INK, 400); txt(g, `${f ? al : 90 - al}°`, 330, 265, 40, BLAU, 800); txt(g, 'zur Sparrenachse', 330, 305, 16, '#555', 400) },
-      expl: `Der Schnitt am First ist senkrecht. Zur Sparrenachse sind das 90° − α = 90° − ${al}° = ${90 - al}°.`,
-      grund: ['Mit α statt mit 90° − α gesägt.', 'Am First sägt man immer 45°.', 'Der Winkel muss verdoppelt werden, weil zwei Sparren zusammenkommen.'] } },
+      txt(g, 'Schnittwinkel:', 330, 220, 20, INK, 400); txt(g, `${f ? al : 90 - al}°`, 330, 265, 40, BLAU, 800); txt(g, 'zur Sparrenachse', 330, 305, 16, '#555', 400) },
+      expl: `Der Schnitt am First ist senkrecht. Zur Sparrenachse sind das 90° − α = 90° − ${al}° = ${90 - al}°. Achtung an der Gehrungssäge: Steht 0° für den geraden Schnitt, stellt man dort α = ${al}° ein.`,
+      grund: ['α statt 90° − α als Winkel zur Sparrenachse angegeben.', 'Am First sägt man immer 45°.', 'Der Winkel muss verdoppelt werden, weil zwei Sparren zusammenkommen.'] } },
   zugdruck: () => { const n = pick([4, 6]);
     return { kat: 'Zug oder Druck', le: 'LE 3', draw: (g, W, H, f) => { frame(g, W, H, 'STATIK-SKIZZE', 'Kräfte im Binder (Last von oben)');
       binder(g, 50, 300, 410, 120, n, { ogCol: f ? GRUEN : ORANGE, ugCol: f ? ORANGE : GRUEN });
@@ -180,7 +180,7 @@ const GEN = {
       for (const xs of [x0 + 8, x1 - 8]) { g.fillStyle = INK; g.beginPath(); g.moveTo(xs, y + 12); g.lineTo(xs - 16, y + 40); g.lineTo(xs + 16, y + 40); g.closePath(); g.fill() }
       const xp = f ? L / 2 : x, px = x0 + (x1 - x0) * xp / L; line(g, [[px, y - 30], [px, y + 30]], ROT, 5); txt(g, 'Stoß', px, y - 45, 18, ROT, 800, 'center');
       txt(g, `Stoß bei ${de(xp, 1)} m vom Auflager`, 50, 300, 22, INK, 700) },
-      expl: `Ein Stoß gehört dorthin, wo das Biegemoment klein ist: nahe am Auflager (hier etwa ${de(x, 1)} m). In der Mitte (${de(L / 2, 1)} m) ist das Moment am größten.`,
+      expl: `Beim Träger auf zwei Stützen gehört der Stoß dorthin, wo das Biegemoment klein ist: nahe am Auflager (hier etwa ${de(x, 1)} m). In der Mitte (${de(L / 2, 1)} m) ist das Moment am größten.`,
       grund: ['Stoß in Feldmitte, wo das Biegemoment am größten ist.', 'Ein Stoß muss genau über der Stütze liegen.', 'Ein Träger darf nie gestoßen werden.'] } }
 };
 const STUFEN = [

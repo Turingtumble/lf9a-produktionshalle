@@ -180,7 +180,7 @@ const REGELN = [
   "Der Binder besteht nur aus <b>Dreiecken</b>: Obergurt, Untergurt, Pfosten, Diagonalen.",
   "Die <b>Pfetten</b> liegen in gleichem Abstand auf jedem Knoten.",
   "Obergurt bekommt <b>Druck</b>, Untergurt bekommt <b>Zug</b>.",
-  "Ein <b>Trägerstoß</b> liegt nahe am Auflager, nie in der Mitte."];
+  "Beim Träger auf zwei Auflagern liegt der <b>Stoß</b> nahe am Auflager, nicht in der Mitte."];
 ["regeln1", "regeln2"].forEach(id => $(id).innerHTML = REGELN.map(r => `<li>${r}</li>`).join(""));
 
 // ---------- Fehler (Anomalien) ----------
@@ -191,7 +191,7 @@ const FEHLER = {
   diagonale: {t: "Im Binder fehlt eine Diagonale.", e: "Im Binder fehlt eine Diagonale. Dort ist ein Viereck statt Dreiecken. Ein Viereck kann sich verschieben. Ein Fachwerk braucht Dreiecke."},
   pfette: {t: "Eine Pfette fehlt. Die Abstände sind nicht gleich.", e: "Auf einem Knoten fehlt eine Pfette. Dann ist der Abstand doppelt so groß. Die Dachhaut und die Nachbarpfetten werden überlastet."},
   zugDruck: {t: "Zug und Druck sind vertauscht.", e: "Die Schilder sind vertauscht. Das Dach drückt von oben: Der Obergurt wird gestaucht (Druck), der Untergurt wird gedehnt (Zug)."},
-  stossMitte: {t: "Der Trägerstoß liegt in der Mitte.", e: "Im Detail liegt der Stoß genau in der Mitte. Dort ist das Biegemoment am größten. Der Stoß gehört nahe an ein Auflager."},
+  stossMitte: {t: "Der Trägerstoß liegt in der Mitte.", e: "Im Detail liegt der Stoß genau in der Mitte. Dort ist das Biegemoment am größten. Beim Träger auf zwei Auflagern gehört der Stoß nahe an ein Auflager."},
   untergurt: {t: "Dem Binder fehlt der Untergurt.", e: "Der Untergurt fehlt. Ohne ihn gibt es keine geschlossenen Dreiecke, und der Binder drückt die Stützen nach außen. Der Untergurt nimmt den Zug auf."}};
 const HARMLOS = ["Die Lampe ist aus.", "Die Laufkatze steht woanders.", "Auf dem Boden stehen Kisten."];
 
@@ -243,7 +243,7 @@ function zeichne(svg, z, beschriften) {
   // Detail Trägerstoß
   const dx = 140, dy = 336, dw = 320;
   s += `<rect x="${dx - 10}" y="${dy - 4}" width="${dw + 20}" height="44" fill="#FFFFFF" stroke="${S}" stroke-width="1" rx="4"/>`;
-  txt(dx + dw / 2, dy + 9, "Detail: Pfette mit Stoß", {fs: 11});
+  txt(dx + dw / 2, dy + 9, "Detail: Pfette auf zwei Bindern, mit Stoß", {fs: 11});
   s += `<rect x="${dx}" y="${dy + 16}" width="${dw}" height="8" fill="#9CA3AF" stroke="${S}"/>`;
   s += `<path d="M${dx} ${dy + 24} l-7 10 h14 z M${dx + dw} ${dy + 24} l-7 10 h14 z" fill="white" stroke="${S}"/>`;
   const sx = z.fehler === "stossMitte" ? dx + dw / 2 : dx + dw * z.stossPos;

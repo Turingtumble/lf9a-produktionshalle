@@ -362,7 +362,7 @@ let sA = null;
 function sNeu() {
   const l = rnd([10, 12, 14, 16]), m = rnd([6, 8].filter(v => v < l && 3 * v >= l));
   sA = {l, m, best: (l - m) / 2};
-  $("sText").innerHTML = `Ein Träger ist <b>${l} m</b> lang. Er wird aus <b>drei Teilen</b> geschweißt. Kein Teil darf länger als <b>${m} m</b> sein. Die beiden Randteile sind gleich lang. Wo liegt der Stoß am besten?`;
+  $("sText").innerHTML = `Ein Träger liegt auf <b>zwei Auflagern</b> (Einfeldträger) und ist <b>${l} m</b> lang. Er wird aus <b>drei Teilen</b> geschweißt. Kein Teil darf länger als <b>${m} m</b> sein. Die beiden Randteile sind gleich lang. Wo liegt der Stoß am besten?`;
   const r = $("sReg"); r.max = l / 2 - 0.5; r.value = Math.min(l / 2 - 0.5, 1); $("sFb").textContent = ""; sZeichne();
 }
 function sZeichne() {
@@ -397,7 +397,7 @@ $("sNeu").onclick = sNeu; sNeu();
 const Q = [
   {f: "Warum nimmt man für Stützen meist ein HEA-Profil?", a: ["Es ist breit und knickt nicht so leicht aus.", "Es ist am leichtesten.", "Es ist hoch und schmal.", "Es lässt sich am besten schweißen."], r: 0,
    e: "HEA ist breit. Breite Profile knicken nicht so leicht aus. Für Träger nimmt man IPE, weil es hoch ist."},
-  {f: "Ein Träger hat 8 m Stützweite. Der Stoß liegt 1 m vom Auflager. Wie viel Prozent vom größten Moment wirken am Stoß?", a: ["25 %", "44 %", "75 %", "100 %"], r: 1,
+  {f: "Ein Träger auf zwei Auflagern hat 8 m Stützweite. Der Stoß liegt 1 m vom Auflager. Wie viel Prozent vom größten Moment wirken am Stoß?", a: ["25 %", "44 %", "75 %", "100 %"], r: 1,
    e: `${frac("4 · 1 · 7", "8²")} = ${frac("28", "64")} = 0,44, also 44 %.`},
   {f: "Pfettenabstand 3 m, Flächenlast 1,2 kN/m². Wie groß ist q?", a: ["0,4 kN/m", "1,2 kN/m", "3,6 kN/m", "4,2 kN/m"], r: 2,
    e: "q = Flächenlast · Pfettenabstand = 1,2 · 3 = 3,6 kN/m."},
